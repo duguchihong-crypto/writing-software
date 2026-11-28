@@ -1,6 +1,6 @@
 /* ==================================================
    首页设置弹窗
-   文件：page-js/home-settings.js
+   文件：mode/js/settings.js
 
    功能：
    1. 打开设置弹窗
@@ -19,7 +19,9 @@
        获取 HTML 元素
     ================================================== */
 
-    const settingsElement = document.getElementById("home-settings");
+    const settingsElement = document.getElementById(
+        "home-settings"
+    );
 
     const settingsDialog = document.getElementById(
         "home-settings-dialog"
@@ -29,6 +31,10 @@
         "home-settings-trigger"
     );
 
+
+    /* ==================================================
+       检查 HTML 元素
+    ================================================== */
 
     if (
         !settingsElement ||
@@ -79,16 +85,22 @@
 
         requestAnimationFrame(function () {
 
-            settingsElement.classList.add("is-open");
+            settingsElement.classList.add(
+                "is-open"
+            );
 
             const closeButton = settingsElement.querySelector(
                 ".home-settings__close"
             );
 
             if (closeButton) {
+
                 closeButton.focus();
+
             } else {
+
                 settingsDialog.focus();
+
             }
 
         });
@@ -108,7 +120,9 @@
 
         isOpen = false;
 
-        settingsElement.classList.remove("is-open");
+        settingsElement.classList.remove(
+            "is-open"
+        );
 
         settingsTrigger.setAttribute(
             "aria-expanded",
