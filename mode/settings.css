@@ -1,17 +1,21 @@
 /* ==================================================
-   首页设置弹窗
+   写作软件 · 首页设置弹窗
    文件：mode/settings.css
 
-   配色：玄黑 + 朱砂赤 + 明黄 + 象牙白 + 黛青
-   风格：中国古典 × 未来科技 × 国风
+   配色：
+   玄黑 + 朱砂赤 + 明黄 + 象牙白 + 黛青
+
+   风格：
+   中国古典 × 未来科技 × 国风
 ================================================== */
 
 
 /* ==================================================
-   颜色变量
+   一、颜色变量
 ================================================== */
 
 .home-settings {
+
     --settings-black: #101010;
     --settings-black-light: #191919;
     --settings-black-deep: #080808;
@@ -21,6 +25,7 @@
     --settings-red-dark: #70171D;
 
     --settings-yellow: #FFD700;
+
     --settings-gold: #C9A45C;
     --settings-gold-light: #E8CA79;
 
@@ -30,11 +35,12 @@
     --settings-cyan: #00C8C8;
     --settings-cyan-light: #42E0D8;
     --settings-cyan-dark: #087C7C;
+
 }
 
 
 /* ==================================================
-   隐藏状态
+   二、隐藏状态
 ================================================== */
 
 .home-settings[hidden] {
@@ -43,19 +49,28 @@
 
 
 /* ==================================================
-   弹窗外层
+   三、弹窗外层
 ================================================== */
 
 .home-settings {
+
     position: fixed;
     inset: 0;
+
     z-index: 10000;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
-    padding: 20px;
+    box-sizing: border-box;
+
+    padding:
+        max(20px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
 
     opacity: 0;
     visibility: hidden;
@@ -63,19 +78,24 @@
     transition:
         opacity 0.22s ease,
         visibility 0.22s ease;
+
 }
 
+
 .home-settings.is-open {
+
     opacity: 1;
     visibility: visible;
+
 }
 
 
 /* ==================================================
-   背景遮罩
+   四、背景遮罩
 ================================================== */
 
 .home-settings__backdrop {
+
     position: absolute;
     inset: 0;
 
@@ -83,24 +103,34 @@
 
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
+
 }
 
 
 /* ==================================================
-   弹窗主体
-   玄黑背景 + 赤色装饰 + 古金边框
+   五、弹窗主体
+
+   玄黑背景
+   朱砂赤顶部装饰
+   古金边框
 ================================================== */
 
 .home-settings__panel {
+
     position: relative;
+
     z-index: 1;
 
     box-sizing: border-box;
 
     width: 100%;
-    max-width: 420px;
-    max-height: min(80vh, 620px);
 
+    max-width: 420px;
+
+    max-height: min(80vh, 620px);
+    max-height: min(80dvh, 620px);
+
+    overflow-x: hidden;
     overflow-y: auto;
 
     padding: 26px;
@@ -116,48 +146,113 @@
     color: var(--settings-white);
 
     border: 1px solid var(--settings-gold);
+
     border-top: 3px solid var(--settings-red);
+
     border-radius: 12px;
 
     box-shadow:
+
         0 20px 60px rgba(0, 0, 0, 0.65),
+
         0 0 0 3px rgba(201, 164, 92, 0.08),
+
         0 0 20px rgba(168, 32, 37, 0.12),
+
         inset 0 0 25px rgba(201, 164, 92, 0.025);
 
     transform: translateY(12px) scale(0.98);
 
     transition: transform 0.22s ease;
+
+    overscroll-behavior: contain;
+
 }
 
+
 .home-settings.is-open .home-settings__panel {
+
     transform: translateY(0) scale(1);
+
 }
 
 
 /* ==================================================
-   标题区域
+   六、弹窗滚动条
+================================================== */
+
+.home-settings__panel {
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--settings-gold)
+        var(--settings-black-deep);
+
+}
+
+
+.home-settings__panel::-webkit-scrollbar {
+
+    width: 5px;
+
+}
+
+
+.home-settings__panel::-webkit-scrollbar-track {
+
+    background: var(--settings-black-deep);
+
+}
+
+
+.home-settings__panel::-webkit-scrollbar-thumb {
+
+    background: var(--settings-gold);
+
+    border-radius: 10px;
+
+}
+
+
+.home-settings__panel::-webkit-scrollbar-thumb:hover {
+
+    background: var(--settings-gold-light);
+
+}
+
+
+/* ==================================================
+   七、标题区域
 ================================================== */
 
 .home-settings__header {
+
+    position: relative;
+
     display: flex;
+
     align-items: center;
     justify-content: space-between;
 
     gap: 16px;
 
     margin-bottom: 22px;
+
     padding-bottom: 16px;
 
-    border-bottom: 1px solid rgba(201, 164, 92, 0.45);
+    border-bottom:
+        1px solid rgba(201, 164, 92, 0.45);
 
-    position: relative;
 }
 
+
 .home-settings__header::after {
+
     content: "";
 
     position: absolute;
+
     left: 0;
     bottom: -1px;
 
@@ -165,12 +260,20 @@
     height: 2px;
 
     background: var(--settings-red);
-    box-shadow: 0 0 8px rgba(168, 32, 37, 0.55);
+
+    box-shadow:
+        0 0 8px rgba(168, 32, 37, 0.55);
+
 }
 
 
+/* ==================================================
+   八、标题文字
+================================================== */
+
 .home-settings__title,
 #home-settings-title {
+
     margin: 0;
 
     color: var(--settings-yellow);
@@ -181,18 +284,22 @@
     letter-spacing: 3px;
 
     text-shadow:
+
         0 0 8px rgba(255, 215, 0, 0.15),
+
         0 2px 4px rgba(0, 0, 0, 0.7);
+
 }
 
 
 /* ==================================================
-   关闭按钮
-   赤色背景 + 白色 ×
+   九、关闭按钮
 ================================================== */
 
 .home-settings__close {
+
     display: inline-flex;
+
     align-items: center;
     justify-content: center;
 
@@ -202,16 +309,20 @@
     height: 36px;
 
     flex-shrink: 0;
+
     padding: 0;
 
     background: var(--settings-red);
+
     color: #FFFFFF;
 
     border: 1px solid var(--settings-gold);
+
     border-radius: 7px;
 
     font-size: 28px;
     font-weight: 700;
+
     line-height: 1;
 
     cursor: pointer;
@@ -220,53 +331,70 @@
         0 2px 6px rgba(0, 0, 0, 0.35);
 
     transition:
+
         background 0.18s ease,
+
         box-shadow 0.18s ease,
+
         transform 0.18s ease;
+
 }
 
 
 .home-settings__close:hover {
+
     background: var(--settings-red-light);
 
     box-shadow:
+
         0 0 12px rgba(197, 43, 50, 0.35),
+
         0 0 6px rgba(255, 215, 0, 0.12);
+
 }
 
 
 .home-settings__close:active {
+
     background: var(--settings-red-dark);
 
     transform: scale(0.94);
+
 }
 
 
 .home-settings__close:focus-visible {
+
     outline: 2px solid var(--settings-yellow);
+
     outline-offset: 3px;
+
 }
 
 
 /* ==================================================
-   设置选项列表
+   十、设置选项列表
 ================================================== */
 
 .home-settings__options {
+
     display: flex;
+
     flex-direction: column;
 
     gap: 12px;
+
 }
 
 
 /* ==================================================
-   单个设置选项
-   玄黑背景 + 赤金边框 + 青色文字
+   十一、单个设置选项
 ================================================== */
 
 .home-settings__option {
+
     display: flex;
+
     align-items: center;
 
     gap: 14px;
@@ -287,8 +415,11 @@
 
     color: var(--settings-cyan);
 
-    border: 1px solid rgba(201, 164, 92, 0.38);
-    border-left: 3px solid var(--settings-red);
+    border:
+        1px solid rgba(201, 164, 92, 0.38);
+
+    border-left:
+        3px solid var(--settings-red);
 
     border-radius: 8px;
 
@@ -297,22 +428,30 @@
     cursor: pointer;
 
     box-shadow:
+
         0 3px 9px rgba(0, 0, 0, 0.3),
+
         inset 0 0 10px rgba(255, 255, 255, 0.015);
 
     transition:
+
         border-color 0.18s ease,
+
         background 0.18s ease,
+
         transform 0.18s ease,
+
         box-shadow 0.18s ease;
+
 }
 
 
 /* ==================================================
-   悬停
+   十二、设置选项悬停
 ================================================== */
 
 .home-settings__option:hover {
+
     background:
         linear-gradient(
             110deg,
@@ -321,49 +460,56 @@
         );
 
     border-color: var(--settings-gold);
+
     border-left-color: var(--settings-yellow);
 
     box-shadow:
+
         0 4px 14px rgba(0, 0, 0, 0.4),
+
         0 0 10px rgba(0, 200, 200, 0.08);
 
     transform: translateY(-2px);
+
 }
 
 
 /* ==================================================
-   点击
+   十三、设置选项点击
 ================================================== */
 
 .home-settings__option:active {
+
     background: #0B0B0B;
 
     transform: translateY(0);
 
     box-shadow:
         inset 0 2px 5px rgba(0, 0, 0, 0.4);
+
 }
 
 
 /* ==================================================
-   键盘焦点
+   十四、键盘焦点
 ================================================== */
 
 .home-settings__option:focus-visible {
+
     outline: 2px solid var(--settings-cyan);
+
     outline-offset: 3px;
+
 }
 
 
 /* ==================================================
-   SVG 图标
-   明黄色图案 + 玄黑背景
+   十五、SVG 图标
 ================================================== */
 
 .home-settings__option-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
+    display: block;
 
     box-sizing: border-box;
 
@@ -384,15 +530,22 @@
     color: var(--settings-yellow);
 
     border: 1px solid var(--settings-gold);
+
     border-radius: 8px;
 
     box-shadow:
+
         inset 0 0 8px rgba(255, 215, 0, 0.08),
+
         0 2px 5px rgba(0, 0, 0, 0.35);
+
 }
 
 
+/* SVG 本身 */
+
 .home-settings__option-icon svg {
+
     display: block;
 
     width: 100%;
@@ -401,114 +554,218 @@
     fill: none;
 
     stroke: currentColor;
+
     stroke-width: 1.8;
 
     stroke-linecap: round;
+
     stroke-linejoin: round;
+
 }
 
 
 /* ==================================================
-   选项文字
-   黛青色
+   十六、选项文字区域
 ================================================== */
 
 .home-settings__option-content {
+
     display: flex;
+
     align-items: center;
 
     min-width: 0;
+
     flex: 1;
+
 }
 
 
+/* ==================================================
+   十七、选项标题
+================================================== */
+
 .home-settings__option-title {
+
     color: var(--settings-cyan) !important;
 
     font-size: 16px;
     font-weight: 700;
 
     line-height: 1.5;
+
     letter-spacing: 0.8px;
 
     text-shadow:
         0 0 7px rgba(0, 200, 200, 0.12);
+
 }
 
 
 /* ==================================================
-   隐藏介绍文字
+   十八、隐藏介绍文字
 ================================================== */
 
 .home-settings__option-description {
+
     display: none !important;
+
 }
 
 
 /* ==================================================
-   禁止背景页面滚动
+   十九、禁止背景页面滚动
 ================================================== */
 
 body.home-settings-open {
+
     overflow: hidden;
+
 }
 
 
 /* ==================================================
-   手机适配
+   二十、手机适配
 ================================================== */
 
 @media (max-width: 480px) {
 
     .home-settings {
-        padding: 14px;
+
+        padding:
+            max(14px, env(safe-area-inset-top))
+            max(14px, env(safe-area-inset-right))
+            max(14px, env(safe-area-inset-bottom))
+            max(14px, env(safe-area-inset-left));
+
     }
 
+
     .home-settings__panel {
+
+        max-width: 100%;
+
+        max-height: 84vh;
+        max-height: 84dvh;
+
         padding: 20px;
+
         border-radius: 10px;
+
     }
+
 
     .home-settings__title,
     #home-settings-title {
+
         font-size: 20px;
+
         letter-spacing: 2px;
+
     }
+
 
     .home-settings__header {
+
         margin-bottom: 18px;
+
         padding-bottom: 14px;
+
     }
 
+
     .home-settings__option {
+
         min-height: 66px;
 
         padding: 11px 12px;
+
         gap: 12px;
+
     }
 
+
     .home-settings__option-icon {
+
         width: 42px;
         height: 42px;
 
         padding: 9px;
+
     }
+
 
     .home-settings__option-title {
+
         font-size: 15px;
+
     }
 
+
     .home-settings__close {
+
         width: 34px;
         height: 34px;
 
         font-size: 26px;
+
     }
+
 }
 
 
 /* ==================================================
-   减少动态效果
+   二十一、超小屏幕适配
+================================================== */
+
+@media (max-width: 350px) {
+
+    .home-settings__panel {
+
+        padding: 16px;
+
+    }
+
+
+    .home-settings__options {
+
+        gap: 10px;
+
+    }
+
+
+    .home-settings__option {
+
+        min-height: 60px;
+
+        padding: 9px;
+
+        gap: 10px;
+
+    }
+
+
+    .home-settings__option-icon {
+
+        width: 38px;
+        height: 38px;
+
+        padding: 8px;
+
+    }
+
+
+    .home-settings__option-title {
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+/* ==================================================
+   二十二、减少动态效果
 ================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -517,7 +774,11 @@ body.home-settings-open {
     .home-settings__panel,
     .home-settings__option,
     .home-settings__close {
-        transition: none;
+
+        transition: none !important;
+
+        transform: none !important;
+
     }
 
 }
