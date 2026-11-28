@@ -3,10 +3,7 @@
 <head>
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="theme-color" content="#9E2428">
 
@@ -25,12 +22,16 @@
     <link rel="stylesheet" href="./css/header.css">
     <link rel="stylesheet" href="./css/footer.css">
 
-    <!-- 首页样式 -->
+    <!-- 首页基础样式 -->
     <link rel="stylesheet" href="./page-css/home.css">
     <link rel="stylesheet" href="./page-css/home-settings.css">
     <link rel="stylesheet" href="./page-css/home-sort.css">
+
+    <!-- 首页书架布局 -->
     <link rel="stylesheet" href="./page-css/home-grid.css">
     <link rel="stylesheet" href="./page-css/home-list.css">
+
+    <!-- 首页分组卡片样式：放在其他首页样式之后 -->
     <link rel="stylesheet" href="./page-css/home-group-cards.css">
 
     <!-- 公共功能 -->
@@ -59,7 +60,6 @@
 
     <!-- 首页显示与管理 -->
     <script src="./page-js/home.js" defer></script>
-
 </head>
 
 <body>
@@ -70,7 +70,6 @@
     <header class="app-header" id="app-header">
 
         <div class="app-header__brand">
-
             <a
                 class="app-header__brand-link"
                 href="./index.html"
@@ -80,7 +79,6 @@
                     写作软件
                 </span>
             </a>
-
         </div>
 
         <div class="app-header__actions">
@@ -146,11 +144,7 @@
                     aria-hidden="true"
                 >
                     <span class="empty-state__divider-line"></span>
-
-                    <span class="empty-state__divider-symbol">
-                        ◆
-                    </span>
-
+                    <span class="empty-state__divider-symbol">◆</span>
                     <span class="empty-state__divider-line"></span>
                 </div>
 
@@ -209,10 +203,7 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                 >
-                    <path
-                        d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22Z"
-                    ></path>
-
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22Z"></path>
                     <path d="M4 5.5V22"></path>
                     <path d="M8 7h8"></path>
                     <path d="M8 11h8"></path>
@@ -240,15 +231,8 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                 >
-                    <circle
-                        cx="12"
-                        cy="12"
-                        r="8.5"
-                    ></circle>
-
-                    <path
-                        d="M14.5 9.5 13 13l-3.5 1.5L11 11Z"
-                    ></path>
+                    <circle cx="12" cy="12" r="8.5"></circle>
+                    <path d="M14.5 9.5 13 13l-3.5 1.5L11 11Z"></path>
                 </svg>
 
                 <span class="bottom-nav__label">
@@ -303,7 +287,6 @@
 
             </header>
 
-            <!-- 设置选项 -->
             <div class="home-settings__options">
 
                 <!-- 统一排序 -->
@@ -312,15 +295,10 @@
                     type="button"
                     data-settings-action="sort"
                 >
-                    <span
-                        class="home-settings__option-icon"
-                        aria-hidden="true"
-                    >↕</span>
+                    <span class="home-settings__option-icon" aria-hidden="true">↕</span>
 
                     <span class="home-settings__option-content">
-                        <span class="home-settings__option-title">
-                            排序
-                        </span>
+                        <span class="home-settings__option-title">排序</span>
                     </span>
                 </button>
 
@@ -331,15 +309,10 @@
                     data-settings-action="grid"
                     aria-pressed="false"
                 >
-                    <span
-                        class="home-settings__option-icon"
-                        aria-hidden="true"
-                    >▦</span>
+                    <span class="home-settings__option-icon" aria-hidden="true">▦</span>
 
                     <span class="home-settings__option-content">
-                        <span class="home-settings__option-title">
-                            网格模式
-                        </span>
+                        <span class="home-settings__option-title">网格模式</span>
                     </span>
                 </button>
 
@@ -350,15 +323,10 @@
                     data-settings-action="list"
                     aria-pressed="false"
                 >
-                    <span
-                        class="home-settings__option-icon"
-                        aria-hidden="true"
-                    >☰</span>
+                    <span class="home-settings__option-icon" aria-hidden="true">☰</span>
 
                     <span class="home-settings__option-content">
-                        <span class="home-settings__option-title">
-                            列表模式
-                        </span>
+                        <span class="home-settings__option-title">列表模式</span>
                     </span>
                 </button>
 
