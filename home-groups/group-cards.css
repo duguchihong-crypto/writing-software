@@ -1,86 +1,116 @@
 /* ========================================
-首页分组卡片样式
-1. 分组框与书籍封面保持 3:4 比例
-2. 深青色边框
-3. 淡青色内部背景
-4. 组名显示在分组框正下方
-5. 组名为黑色
-6. 组名无边框、无背景
-7. 右上角保留 ⋯ 操作菜单
-8. 不修改书籍卡片样式
+   首页分组卡片样式
+   1. 与书籍卡片共用三列网格
+   2. 分组框固定 3:4 比例
+   3. 深青色边框
+   4. 淡青色内部背景
+   5. 组名固定在封面正下方
+   6. 组名黑色、无背景、无边框
+   7. 右上角保留操作菜单
+   8. 不修改书籍卡片样式
 ======================================== */
-/* ========================================
-一、隐藏旧版分组标题
-======================================== */
+
+/* 一、隐藏旧版分组标题 */
 #home-groups .home-groups__header,
 #home-groups .home-groups__title {
     display: none !important;
 }
-/* ========================================
-二、分组卡片主体
-======================================== */
+
+/* 二、分组卡片主体 */
 #shelf-list > .home-group-card {
-    position: relative;
+    position: relative !important;
+
     display: flex !important;
     flex-direction: column !important;
+
     align-items: stretch !important;
-    width: 100%;
-    min-width: 0;
+    justify-content: flex-start !important;
+
+    grid-column: auto !important;
+    grid-row: auto !important;
+
+    justify-self: stretch !important;
+    align-self: start !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
     height: auto !important;
-    margin: 0;
-    padding: 0;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    box-sizing: border-box;
+
+    box-sizing: border-box !important;
 }
-/* ========================================
-三、分组封面框
-======================================== */
+
+/* 三、分组封面框 */
 #shelf-list > .home-group-card > .home-group-card__cover {
-    position: relative;
+    position: relative !important;
+
     display: block !important;
+
+    flex: none !important;
+
     width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
     height: auto !important;
     min-height: 0 !important;
+
     aspect-ratio: 3 / 4 !important;
-    flex: none !important;
+
     margin: 0 !important;
     padding: 0 !important;
+
     background: #DDF1ED !important;
     background-color: #DDF1ED !important;
     background-image: none !important;
+
     border: 2px solid #176B68 !important;
     border-radius: 0 !important;
+
     box-shadow: none !important;
-    box-sizing: border-box;
-    overflow: hidden;
+
+    overflow: hidden !important;
+
+    box-sizing: border-box !important;
 }
-/* ========================================
-四、清除封面伪元素
-======================================== */
+
+/* 四、封面伪元素 */
 #shelf-list > .home-group-card > .home-group-card__cover::before,
 #shelf-list > .home-group-card > .home-group-card__cover::after {
     display: none !important;
     content: none !important;
 }
-/* ========================================
-五、隐藏旧版复选框
-======================================== */
+
+/* 五、隐藏旧版复选框 */
 #shelf-list > .home-group-card .home-group-card__checkbox {
     display: none !important;
 }
-/* ========================================
-六、分组名称：封面正下方
-======================================== */
 
+/* 六、分组名称 */
 #shelf-list > .home-group-card > .home-group-card__name {
-    position: relative !important;
+    position: static !important;
 
     display: block !important;
 
+    flex: none !important;
+
     width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
     height: auto !important;
+    min-height: 0 !important;
 
     margin: 0 !important;
     padding: 6px 2px 2px !important;
@@ -92,51 +122,62 @@
     border: none !important;
     box-shadow: none !important;
 
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.4;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
 
-    text-align: center;
+    text-align: center !important;
 
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
 
-    box-sizing: border-box;
+    box-sizing: border-box !important;
 }
-/* ========================================
-七、清除名称伪元素
-======================================== */
+
+/* 七、名称伪元素 */
 #shelf-list > .home-group-card > .home-group-card__name::before,
 #shelf-list > .home-group-card > .home-group-card__name::after {
     display: none !important;
     content: none !important;
 }
-/* ========================================
-八、右上角操作菜单
-======================================== */
+
+/* 八、右上角操作菜单 */
 #shelf-list > .home-group-card > .home-group-card__menu-button {
     position: absolute !important;
-    top: 4px;
-    right: 4px;
-    z-index: 10;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
+
+    top: 4px !important;
+    right: 4px !important;
+
+    z-index: 20 !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 28px !important;
+    height: 28px !important;
+
+    min-width: 28px !important;
+    min-height: 28px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
 }
-/* ========================================
-九、平板及较宽屏幕
-======================================== */
+
+/* 九、平板及较宽屏幕 */
 @media (min-width: 600px) {
     #shelf-list > .home-group-card > .home-group-card__name {
-        font-size: 13px;
+        font-size: 13px !important;
     }
 }
-/* ========================================
-十、较窄手机屏幕
-======================================== */
+
+/* 十、较窄手机屏幕 */
 @media (max-width: 360px) {
     #shelf-list > .home-group-card > .home-group-card__name {
-        font-size: 11px;
+        font-size: 11px !important;
     }
 }
