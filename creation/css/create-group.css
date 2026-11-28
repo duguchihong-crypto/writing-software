@@ -3,14 +3,7 @@
    文件：creation/css/create-group.css
 
    设计风格：
-   东方新中式 · 宫廷国风 · 未来科技
-
-   五色体系：
-   玄黑 #101010
-   朱赤 #A82025
-   鎏金 #FFD700
-   象牙白 #F5F0E6
-   黛青 #00C8C8
+   现代新中式 · 朱红 · 鎏金 · 宣纸白
 
    页面职责：
    1. 页面整体布局
@@ -26,34 +19,7 @@
 
 
 /* ======================================================
-   一、主题变量
-====================================================== */
-
-.create-group-page {
-    --cg-black: #101010;
-    --cg-black-light: #191919;
-    --cg-black-deep: #080808;
-
-    --cg-red: #A82025;
-    --cg-red-light: #C52B32;
-    --cg-red-dark: #70171D;
-
-    --cg-yellow: #FFD700;
-    --cg-gold: #C9A45C;
-    --cg-gold-light: #E8CA79;
-
-    --cg-white: #F5F0E6;
-    --cg-white-light: #FFFCF5;
-    --cg-white-muted: #BFB6A8;
-
-    --cg-cyan: #00C8C8;
-    --cg-cyan-light: #42E0D8;
-    --cg-cyan-dark: #087C7C;
-}
-
-
-/* ======================================================
-   二、基础布局
+   一、基础布局
 ====================================================== */
 
 .create-group-page {
@@ -71,60 +37,26 @@
 
     box-sizing: border-box;
 
-    color: var(--cg-white);
+    color: #38251f;
 
     background:
         radial-gradient(
-            ellipse at 50% 8%,
-            rgba(168, 32, 37, 0.18),
-            transparent 48%
-        ),
-        radial-gradient(
-            ellipse at 50% 60%,
-            rgba(0, 200, 200, 0.045),
-            transparent 65%
+            ellipse at 50% 10%,
+            rgba(185, 143, 72, 0.12),
+            transparent 55%
         ),
         linear-gradient(
             180deg,
-            #171313 0%,
-            #101010 48%,
-            #080808 100%
+            #f8f4e9 0%,
+            #f2ecdf 100%
         );
 
     overflow-wrap: anywhere;
 }
 
 
-/* 顶部装饰线 */
-
-.create-group-page::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 50%;
-
-    width: min(72%, 360px);
-    height: 1px;
-
-    transform: translateX(-50%);
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        var(--cg-gold),
-        var(--cg-red),
-        var(--cg-gold),
-        transparent
-    );
-
-    opacity: 0.75;
-}
-
-
 /* ======================================================
-   三、页面标题
+   二、页面标题
 ====================================================== */
 
 .create-group-heading {
@@ -135,30 +67,21 @@
     text-align: center;
 }
 
-
-/* 标题装饰 */
-
 .create-group-heading__ornament {
     display: block;
 
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 
-    color: var(--cg-yellow);
+    color: #b38a42;
 
     font-size: 25px;
     line-height: 1;
-
-    text-shadow:
-        0 0 10px rgba(255, 215, 0, 0.25);
 }
-
-
-/* 主标题 */
 
 .create-group-heading__title {
     margin: 0;
 
-    color: var(--cg-yellow);
+    color: #8f2929;
 
     font-family:
         "Noto Serif SC",
@@ -172,20 +95,13 @@
     letter-spacing: 7px;
     line-height: 1.5;
 
-    text-shadow:
-        0 0 12px rgba(255, 215, 0, 0.12),
-        0 2px 5px rgba(0, 0, 0, 0.8);
-
     overflow-wrap: anywhere;
 }
-
-
-/* 副标题 */
 
 .create-group-heading__subtitle {
     margin: 12px 0 0;
 
-    color: var(--cg-white-muted);
+    color: #927d68;
 
     font-family:
         "Noto Serif SC",
@@ -197,9 +113,6 @@
     letter-spacing: 2px;
     line-height: 1.8;
 }
-
-
-/* 标题分隔线 */
 
 .create-group-heading__divider {
     display: flex;
@@ -226,31 +139,28 @@
     background: linear-gradient(
         90deg,
         transparent,
-        var(--cg-gold)
+        #b58b45
     );
 }
 
 .create-group-heading__divider::after {
     background: linear-gradient(
         90deg,
-        var(--cg-gold),
+        #b58b45,
         transparent
     );
 }
 
 .create-group-heading__divider span {
-    color: var(--cg-red-light);
+    color: #b58b45;
 
     font-size: 13px;
     line-height: 1;
-
-    text-shadow:
-        0 0 8px rgba(197, 43, 50, 0.35);
 }
 
 
 /* ======================================================
-   四、表单卡片
+   三、表单卡片
 ====================================================== */
 
 .create-group-form {
@@ -263,50 +173,19 @@
 
     box-sizing: border-box;
 
-    background:
-        linear-gradient(
-            145deg,
-            #201B1B 0%,
-            #151313 55%,
-            #101010 100%
-        );
+    background: #fffdf7;
 
-    border: 1px solid rgba(201, 164, 92, 0.65);
-    border-top: 3px solid var(--cg-red);
-
-    border-radius: 6px;
+    border: 1px solid #e8d8b8;
+    border-radius: 5px;
 
     box-shadow:
-        0 12px 35px rgba(0, 0, 0, 0.45),
-        0 0 15px rgba(168, 32, 37, 0.08),
-        inset 0 0 20px rgba(201, 164, 92, 0.025);
-}
-
-
-/* 卡片顶部装饰 */
-
-.create-group-form::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 50%;
-
-    width: 70px;
-    height: 2px;
-
-    transform: translateX(-50%);
-
-    background: var(--cg-yellow);
-
-    box-shadow:
-        0 0 8px rgba(255, 215, 0, 0.25);
+        0 8px 24px rgba(83, 49, 27, 0.07),
+        0 1px 3px rgba(83, 49, 27, 0.05);
 }
 
 
 /* ======================================================
-   五、分组图章
+   四、分组图章
 ====================================================== */
 
 .create-group-emblem {
@@ -323,27 +202,19 @@
 
     flex-shrink: 0;
 
-    color: var(--cg-yellow);
+    color: #f9e9c4;
 
-    background:
-        linear-gradient(
-            145deg,
-            #B52A30,
-            #70171D
-        );
+    background: #982f2c;
 
-    border: 3px double var(--cg-gold);
-    border-radius: 4px;
+    border: 3px double #d6b66e;
+    border-radius: 3px;
 
     box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.4),
-        0 0 12px rgba(168, 32, 37, 0.2),
-        inset 0 0 10px rgba(255, 215, 0, 0.08);
+        0 3px 8px rgba(116, 35, 30, 0.16);
 }
 
-
 .create-group-emblem__character {
-    color: var(--cg-yellow);
+    color: #f9e9c4;
 
     font-family:
         "Noto Serif SC",
@@ -356,14 +227,11 @@
 
     letter-spacing: 2px;
     line-height: 1;
-
-    text-shadow:
-        0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 
 /* ======================================================
-   六、分组名称字段
+   五、分组名称字段
 ====================================================== */
 
 .create-group-field {
@@ -371,7 +239,6 @@
 
     margin-bottom: 26px;
 }
-
 
 .create-group-field__label-row {
     display: flex;
@@ -383,11 +250,10 @@
     margin-bottom: 11px;
 }
 
-
 .create-group-field__label {
     min-width: 0;
 
-    color: var(--cg-white);
+    color: #59382c;
 
     font-family:
         "Noto Serif SC",
@@ -401,20 +267,18 @@
     line-height: 1.6;
 }
 
-
 .create-group-field__required {
     margin-left: 4px;
 
-    color: var(--cg-red-light);
+    color: #a52e2b;
 
     font-size: 14px;
 }
 
-
 .create-group-field__counter {
     flex-shrink: 0;
 
-    color: var(--cg-white-muted);
+    color: #aa9b89;
 
     font-size: 11px;
     line-height: 1.6;
@@ -422,17 +286,15 @@
     font-variant-numeric: tabular-nums;
 }
 
-
 .create-group-field__counter[data-limit="true"] {
-    color: var(--cg-yellow);
+    color: #b52e2a;
 
     font-weight: 700;
 }
 
 
 /* ======================================================
-   七、名称输入框
-   象牙白背景 + 黛青文字
+   六、名称输入框
 ====================================================== */
 
 .create-group-field__input {
@@ -446,11 +308,11 @@
 
     box-sizing: border-box;
 
-    color: #174D4B;
+    color: #45332a;
 
-    background: var(--cg-white-light);
+    background: #fffefb;
 
-    border: 1px solid var(--cg-gold);
+    border: 1px solid #dfd1bd;
     border-radius: 3px;
 
     outline: none;
@@ -468,65 +330,58 @@
     appearance: none;
 }
 
-
 .create-group-field__input::placeholder {
-    color: #9B968B;
+    color: #b9aa98;
 
     opacity: 1;
 }
 
-
 .create-group-field__input:hover:not(:disabled) {
-    border-color: var(--cg-yellow);
+    border-color: #b58b45;
 }
-
 
 .create-group-field__input:focus {
-    background: #FFFFFF;
+    background: #fffefb;
 
-    border-color: var(--cg-cyan-dark);
+    border-color: #a23b34;
 
     box-shadow:
-        0 0 0 3px rgba(0, 200, 200, 0.12),
-        0 0 12px rgba(0, 200, 200, 0.06);
+        0 0 0 3px rgba(162, 59, 52, 0.08);
 }
-
 
 .create-group-field__input[aria-invalid="true"] {
-    border-color: var(--cg-red-light);
+    border-color: #bd3932;
 
     box-shadow:
-        0 0 0 3px rgba(197, 43, 50, 0.12);
+        0 0 0 3px rgba(189, 57, 50, 0.08);
 }
-
 
 .create-group-field__input:disabled {
     color: #927d68;
 
-    background: #D9D3C8;
+    background: #f5f0e5;
 
     cursor: not-allowed;
 }
 
 
 /* ======================================================
-   八、输入说明与错误提示
+   七、输入说明与错误提示
 ====================================================== */
 
 .create-group-field__help {
     margin: 10px 0 0;
 
-    color: var(--cg-white-muted);
+    color: #a29482;
 
     font-size: 11px;
     line-height: 1.8;
 }
 
-
 .create-group-field__error {
     margin: 6px 0 0;
 
-    color: #FF7777;
+    color: #b52e2a;
 
     font-size: 12px;
     line-height: 1.6;
@@ -534,14 +389,13 @@
     overflow-wrap: anywhere;
 }
 
-
 .create-group-field__error[hidden] {
     display: none !important;
 }
 
 
 /* ======================================================
-   九、操作反馈消息
+   八、操作反馈消息
 ====================================================== */
 
 .create-group-message {
@@ -551,11 +405,11 @@
 
     box-sizing: border-box;
 
-    color: var(--cg-yellow);
+    color: #80633d;
 
-    background: #201C12;
+    background: #f9f3e7;
 
-    border: 1px solid rgba(201, 164, 92, 0.5);
+    border: 1px solid #e8d6b4;
     border-radius: 3px;
 
     font-size: 12px;
@@ -563,7 +417,6 @@
 
     overflow-wrap: anywhere;
 }
-
 
 .create-group-message[hidden] {
     display: none !important;
@@ -573,27 +426,27 @@
 /* 创建成功 */
 
 .create-group-message--success {
-    color: var(--cg-cyan-light);
+    color: #386b48;
 
-    background: #102322;
+    background: #eff6ed;
 
-    border-color: var(--cg-cyan-dark);
+    border-color: #c9dec5;
 }
 
 
 /* 创建失败 */
 
 .create-group-message--error {
-    color: #FF9999;
+    color: #a52f2a;
 
-    background: #291315;
+    background: #fbefeb;
 
-    border-color: var(--cg-red);
+    border-color: #e7c2b9;
 }
 
 
 /* ======================================================
-   十、按钮区域
+   九、按钮区域
 ====================================================== */
 
 .create-group-form__actions {
@@ -610,7 +463,7 @@
 
 
 /* ======================================================
-   十一、按钮基础样式
+   十、按钮基础样式
 ====================================================== */
 
 .create-group-button {
@@ -634,7 +487,7 @@
 
     font-family: inherit;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 400;
 
     letter-spacing: 2px;
     line-height: 1.5;
@@ -651,22 +504,18 @@
         background 0.2s ease,
         border-color 0.2s ease,
         color 0.2s ease,
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+        transform 0.2s ease;
 }
 
-
 .create-group-button:focus-visible {
-    outline: 3px solid rgba(0, 200, 200, 0.45);
+    outline: 3px solid rgba(162, 59, 52, 0.35);
 
     outline-offset: 3px;
 }
 
-
 .create-group-button:active:not(:disabled) {
     transform: translateY(1px);
 }
-
 
 .create-group-button:disabled {
     opacity: 0.55;
@@ -678,53 +527,42 @@
 
 
 /* ======================================================
-   十二、取消按钮
-   玄黑背景 + 象牙白文字
+   十一、取消按钮
 ====================================================== */
 
 .create-group-button--cancel {
-    color: var(--cg-white);
+    color: #775f4d;
 
-    background: #1B1B1B;
+    background: #f7f2e8;
 
-    border-color: #76664C;
-
-    box-shadow:
-        inset 0 0 8px rgba(255, 255, 255, 0.02);
+    border-color: #d9cbb6;
 }
 
 
 /* ======================================================
-   十三、创建按钮
-   朱砂赤背景 + 鎏金文字
+   十二、创建按钮
 ====================================================== */
 
 .create-group-button--submit {
-    color: var(--cg-yellow);
+    color: #fff5df;
 
-    background:
-        linear-gradient(
-            135deg,
-            #B52A30,
-            #811D24
-        );
+    background: #922e2a;
 
-    border-color: var(--cg-gold);
+    border-color: #842522;
 
     box-shadow:
-        0 3px 10px rgba(0, 0, 0, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        0 3px 8px rgba(116, 35, 30, 0.12);
 }
 
 
 /* ======================================================
-   十四、底部说明
+   十三、底部说明
 ====================================================== */
 
 .create-group-note {
     margin: 23px 0 0;
 
-    color: var(--cg-white-muted);
+    color: #a29482;
 
     font-size: 11px;
     line-height: 1.8;
@@ -734,54 +572,34 @@
     overflow-wrap: anywhere;
 }
 
-
 .create-group-note__icon {
     margin-right: 5px;
 
-    color: var(--cg-yellow);
+    color: #b38a42;
 }
 
 
 /* ======================================================
-   十五、鼠标悬停
+   十四、鼠标悬停与键盘焦点
 ====================================================== */
 
 @media (hover: hover) {
 
     .create-group-button--cancel:hover:not(:disabled) {
-        color: var(--cg-cyan-light);
-
-        background: #242424;
-
-        border-color: var(--cg-cyan-dark);
-
-        box-shadow:
-            0 0 10px rgba(0, 200, 200, 0.08);
+        background: #eee5d6;
     }
 
-
     .create-group-button--submit:hover:not(:disabled) {
-        color: #FFFFFF;
+        background: #7e2623;
 
-        background:
-            linear-gradient(
-                135deg,
-                #C52B32,
-                #922129
-            );
-
-        border-color: var(--cg-yellow);
-
-        box-shadow:
-            0 4px 14px rgba(168, 32, 37, 0.25),
-            0 0 8px rgba(255, 215, 0, 0.08);
+        border-color: #7e2623;
     }
 
 }
 
 
 /* ======================================================
-   十六、平板适配
+   十五、平板适配
 ====================================================== */
 
 @media (max-width: 768px) {
@@ -794,7 +612,7 @@
 
 
 /* ======================================================
-   十七、手机适配
+   十六、手机适配
 ====================================================== */
 
 @media (max-width: 520px) {
@@ -806,16 +624,13 @@
         padding: 85px 15px 105px;
     }
 
-
     .create-group-heading {
         margin-bottom: 24px;
     }
 
-
     .create-group-heading__ornament {
         font-size: 22px;
     }
-
 
     .create-group-heading__title {
         font-size: 26px;
@@ -823,18 +638,15 @@
         letter-spacing: 5px;
     }
 
-
     .create-group-heading__subtitle {
         font-size: 12px;
 
         letter-spacing: 1px;
     }
 
-
     .create-group-form {
         padding: 23px 20px 20px;
     }
-
 
     .create-group-emblem {
         width: 62px;
@@ -843,11 +655,9 @@
         margin-bottom: 23px;
     }
 
-
     .create-group-emblem__character {
         font-size: 29px;
     }
-
 
     .create-group-field__input {
         height: 46px;
@@ -855,11 +665,9 @@
         font-size: 16px;
     }
 
-
     .create-group-form__actions {
         gap: 10px;
     }
-
 
     .create-group-button {
         min-height: 45px;
@@ -868,7 +676,6 @@
 
         font-size: 13px;
     }
-
 
     .create-group-note {
         margin-top: 19px;
@@ -880,7 +687,7 @@
 
 
 /* ======================================================
-   十八、小屏手机适配
+   十七、小屏手机适配
 ====================================================== */
 
 @media (max-width: 360px) {
@@ -890,12 +697,10 @@
         padding-left: 11px;
     }
 
-
     .create-group-form {
         padding-right: 15px;
         padding-left: 15px;
     }
-
 
     .create-group-heading__title {
         font-size: 24px;
@@ -903,21 +708,17 @@
         letter-spacing: 3px;
     }
 
-
     .create-group-field__label-row {
         gap: 8px;
     }
-
 
     .create-group-field__counter {
         font-size: 10px;
     }
 
-
     .create-group-form__actions {
         gap: 8px;
     }
-
 
     .create-group-button {
         padding: 0 6px;
@@ -930,18 +731,18 @@
 
 
 /* ======================================================
-   十九、输入框键盘焦点
+   十八、键盘焦点
 ====================================================== */
 
 .create-group-field__input:focus-visible {
-    outline: 3px solid rgba(0, 200, 200, 0.25);
+    outline: 3px solid rgba(162, 59, 52, 0.25);
 
     outline-offset: 2px;
 }
 
 
 /* ======================================================
-   二十、减少动态效果
+   十九、减少动态效果
 ====================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -950,7 +751,6 @@
     .create-group-button {
         transition: none;
     }
-
 
     .create-group-button:active:not(:disabled) {
         transform: none;
