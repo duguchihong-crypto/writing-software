@@ -4,7 +4,7 @@
    不负责网格、列表布局和尺寸
 ======================================== */
 /* ========================================
-   隐藏旧版标题
+   隐藏旧版分组标题
 ======================================== */
 #home-groups .home-groups__header,
 #home-groups .home-groups__title {
@@ -13,9 +13,10 @@
 /* ========================================
    分组卡片主体
 ======================================== */
-#shelf-list > .home-group-card {
+#shelf-list .home-group-card {
     position: relative !important;
     background: transparent !important;
+    background-image: none !important;
     border: none !important;
     box-shadow: none !important;
     box-sizing: border-box !important;
@@ -25,8 +26,9 @@
    内部：淡青色
    边框：深青色
 ======================================== */
-#shelf-list > .home-group-card > .home-group-card__cover {
+#shelf-list .home-group-card .home-group-card__cover {
     display: block !important;
+    background: #DDF1ED !important;
     background-color: #DDF1ED !important;
     background-image: none !important;
     border: 2px solid #176B68 !important;
@@ -39,24 +41,26 @@
 }
 /* ========================================
    封面伪元素
+   防止旧样式覆盖封面颜色
 ======================================== */
-#shelf-list > .home-group-card > .home-group-card__cover::before,
-#shelf-list > .home-group-card > .home-group-card__cover::after {
-    display: none !important;
+#shelf-list .home-group-card .home-group-card__cover::before,
+#shelf-list .home-group-card .home-group-card__cover::after {
     content: none !important;
+    display: none !important;
 }
 /* ========================================
    隐藏旧版复选框
 ======================================== */
-#shelf-list > .home-group-card .home-group-card__checkbox {
+#shelf-list .home-group-card .home-group-card__checkbox {
     display: none !important;
 }
 /* ========================================
    分组名称
 ======================================== */
-#shelf-list > .home-group-card > .home-group-card__name {
+#shelf-list .home-group-card .home-group-card__name {
     color: #000000 !important;
     background: transparent !important;
+    background-image: none !important;
     border: none !important;
     box-shadow: none !important;
     font-size: 12px !important;
@@ -67,15 +71,15 @@
 /* ========================================
    名称伪元素
 ======================================== */
-#shelf-list > .home-group-card > .home-group-card__name::before,
-#shelf-list > .home-group-card > .home-group-card__name::after {
-    display: none !important;
+#shelf-list .home-group-card .home-group-card__name::before,
+#shelf-list .home-group-card .home-group-card__name::after {
     content: none !important;
+    display: none !important;
 }
 /* ========================================
    操作菜单
 ======================================== */
-#shelf-list > .home-group-card > .home-group-card__menu-button {
+#shelf-list .home-group-card .home-group-card__menu-button {
     position: absolute !important;
     top: 4px !important;
     right: 4px !important;
@@ -95,7 +99,7 @@
    平板及较宽屏幕
 ======================================== */
 @media (min-width: 600px) {
-    #shelf-list > .home-group-card > .home-group-card__name {
+    #shelf-list .home-group-card .home-group-card__name {
         font-size: 13px !important;
     }
 }
@@ -103,7 +107,7 @@
    较窄手机
 ======================================== */
 @media (max-width: 360px) {
-    #shelf-list > .home-group-card > .home-group-card__name {
+    #shelf-list .home-group-card .home-group-card__name {
         font-size: 11px !important;
     }
 }
