@@ -111,3 +111,13 @@
         font-size: 11px !important;
     }
 }
+body::after {
+    content: "分组CSS已加载";
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    z-index: 99999;
+    background: red;
+    color: white;
+    padding: 8px;
+}
