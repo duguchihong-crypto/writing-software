@@ -3,24 +3,26 @@
 
    文件：page-css/home.css
 
-   本次布局调整：
-   1. 顶部导航固定在屏幕顶部
-   2. 底部导航固定在屏幕底部
-   3. 中间首页内容独立滚动
-   4. 防止内容被顶部、底部导航遮挡
-   5. 保留书籍、分组、封面、菜单及响应式样式
-   6. 不处理数据存储
+   职责：
+   1. 页面整体布局
+   2. 固定顶部和底部导航
+   3. 中间内容独立滚动
+   4. 空书架样式
+   5. 旧版分组区域容器兼容
+   6. 书籍卡片及书籍封面
+   7. 全局浮动操作菜单
+   8. 响应式布局
+
+   注意：
+   分组卡片外观由 home-group-cards.css 负责。
+   网格布局由 home-grid.css 负责。
+   列表布局由 home-list.css 负责。
 ============================================================ */
 
 
 /* ============================================================
    一、固定导航与页面整体布局
 ============================================================ */
-
-/*
- * 如果实际导航高度不同，只需修改这里。
- * 请根据 header.css 和 footer.css 中的真实高度调整。
- */
 
 :root {
     --home-header-height: 60px;
@@ -40,10 +42,7 @@ body {
 }
 
 
-/*
- * 页面本身不滚动。
- * 滚动由 .app-main 内部承担。
- */
+/* 页面本身不滚动 */
 
 body {
     overflow: hidden;
@@ -67,7 +66,7 @@ body {
 }
 
 
-/* 顶部导航固定 */
+/* 顶部导航 */
 
 .app-header {
     position: fixed;
@@ -76,15 +75,14 @@ body {
     right: 0;
     left: 0;
 
-    width: 100%;
-
-    min-width: 0;
-
     z-index: 1000;
+
+    width: 100%;
+    min-width: 0;
 }
 
 
-/* 底部导航固定 */
+/* 底部导航 */
 
 .app-footer {
     position: fixed;
@@ -93,11 +91,10 @@ body {
     bottom: 0;
     left: 0;
 
-    width: 100%;
-
-    min-width: 0;
-
     z-index: 1000;
+
+    width: 100%;
+    min-width: 0;
 
     margin-top: 0;
 
@@ -105,12 +102,7 @@ body {
 }
 
 
-/*
- * 中间主体区域。
- *
- * 顶部、底部导航不参与页面滚动。
- * 主体区域占据两者之间的空间。
- */
+/* 中间滚动区域 */
 
 .app-main {
     position: absolute;
@@ -290,7 +282,11 @@ body {
 
 
 /* ============================================================
-   三、分组区域
+   三、旧版分组区域容器兼容
+
+   注意：
+   这里只保留旧版区域容器和标题样式。
+   不再设置 .home-group-card 的外观。
 ============================================================ */
 
 .home-groups {
@@ -395,331 +391,7 @@ body {
 
 
 /* ============================================================
-   四、分组卡片
-============================================================ */
-
-.home-group-card {
-    position: relative;
-
-    display: flex;
-    flex-direction: row;
-
-    align-items: center;
-    justify-content: flex-start;
-
-    gap: 12px;
-
-    width: 100%;
-    min-width: 0;
-    min-height: 88px;
-
-    margin: 0;
-    padding: 20px 16px 20px 22px;
-
-    overflow: visible;
-
-    color: var(--theme-text);
-
-    background:
-        linear-gradient(
-            145deg,
-            var(--theme-background-pure) 0%,
-            var(--theme-background) 100%
-        );
-
-    border: 1px solid var(--theme-border);
-    border-radius: 7px;
-
-    box-shadow:
-        0 3px 12px var(--theme-shadow-color);
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease,
-        background-color 0.2s ease;
-}
-
-
-.home-group-card::before {
-    position: absolute;
-
-    top: 0;
-    right: 0;
-    left: 0;
-
-    height: 3px;
-
-    content: "";
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--color-yellow-dark),
-            var(--color-yellow),
-            var(--color-yellow-dark)
-        );
-
-    pointer-events: none;
-}
-
-
-.home-group-card::after {
-    position: absolute;
-
-    top: 17px;
-    bottom: 17px;
-    left: 0;
-
-    width: 2px;
-
-    content: "";
-
-    background-color: var(--color-red);
-
-    opacity: 0.55;
-
-    pointer-events: none;
-}
-
-
-/* ============================================================
-   五、分组卡片透明方框
-============================================================ */
-
-.home-group-card__checkbox {
-    position: relative;
-    z-index: 1;
-
-    display: block;
-
-    flex: 0 0 18px;
-
-    width: 18px;
-    height: 18px;
-
-    margin: 0;
-    padding: 0;
-
-    border: 1.5px solid currentColor;
-    border-radius: 3px;
-
-    background: transparent;
-
-    opacity: 0.75;
-
-    pointer-events: none;
-}
-
-
-/* ============================================================
-   六、分组名称
-============================================================ */
-
-.home-group-card__name {
-    position: relative;
-    z-index: 1;
-
-    display: -webkit-box;
-
-    flex: 1 1 auto;
-
-    width: 0;
-    min-width: 0;
-
-    margin: 0;
-    padding: 0;
-
-    overflow: hidden;
-
-    color: var(--color-red);
-
-    font-family:
-        "Noto Serif SC",
-        "Source Han Serif SC",
-        "Songti SC",
-        "SimSun",
-        serif;
-
-    font-size: 18px;
-    font-weight: 700;
-
-    line-height: 1.7;
-    letter-spacing: 1px;
-
-    text-align: left;
-
-    overflow-wrap: anywhere;
-
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-}
-
-
-/* ============================================================
-   七、分组操作按钮
-============================================================ */
-
-.home-group-card__menu-button {
-    position: relative;
-    z-index: 3;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    flex: 0 0 36px;
-
-    width: 36px;
-    height: 36px;
-
-    margin: 0;
-    padding: 0;
-
-    color: var(--theme-text-secondary);
-
-    background: transparent;
-
-    border: 0;
-    border-radius: 50%;
-
-    font-family: inherit;
-    font-size: 24px;
-    font-weight: 400;
-
-    line-height: 1;
-
-    cursor: pointer;
-
-    -webkit-tap-highlight-color: transparent;
-
-    transition:
-        color 0.2s ease,
-        background-color 0.2s ease;
-}
-
-
-@media (hover: hover) {
-    .home-group-card__menu-button:hover {
-        color: var(--color-red);
-        background-color: var(--theme-background-muted);
-    }
-}
-
-
-.home-group-card__menu-button[aria-expanded="true"] {
-    color: var(--color-red);
-    background-color: var(--theme-background-muted);
-}
-
-
-.home-group-card__menu-button:focus-visible {
-    outline: 2px solid var(--color-cyan);
-    outline-offset: 2px;
-}
-
-
-@media (hover: hover) {
-    .home-group-card:hover {
-        border-color: var(--color-yellow-dark);
-
-        box-shadow:
-            0 6px 18px var(--theme-shadow-color-strong);
-
-        transform: translateY(-2px);
-    }
-}
-
-
-.home-group-card:active {
-    background-color: var(--theme-background-muted);
-}
-
-
-button.home-group-card,
-a.home-group-card {
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-
-
-button.home-group-card:focus-visible,
-a.home-group-card:focus-visible {
-    outline: 2px solid var(--color-cyan);
-    outline-offset: 3px;
-}
-
-
-/* ============================================================
-   八、旧版分组删除按钮兼容
-============================================================ */
-
-.home-group-card__delete {
-    position: relative;
-    z-index: 2;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    align-self: flex-start;
-
-    flex: 0 0 auto;
-
-    min-width: 64px;
-    min-height: 34px;
-
-    margin-top: 14px;
-    padding: 7px 14px;
-
-    color: var(--color-red);
-
-    background-color: transparent;
-
-    border: 1px solid var(--color-red);
-    border-radius: 5px;
-
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-
-    line-height: 1.5;
-    white-space: nowrap;
-
-    cursor: pointer;
-
-    -webkit-tap-highlight-color: transparent;
-
-    transition:
-        color 0.2s ease,
-        background-color 0.2s ease,
-        border-color 0.2s ease;
-}
-
-
-@media (hover: hover) {
-    .home-group-card__delete:hover {
-        color: var(--theme-text-inverse);
-        background-color: var(--color-red);
-        border-color: var(--color-red);
-    }
-}
-
-
-.home-group-card__delete:active {
-    opacity: 0.8;
-}
-
-
-.home-group-card__delete:focus-visible {
-    outline: 2px solid var(--color-cyan);
-    outline-offset: 3px;
-}
-
-
-/* ============================================================
-   九、书籍区域
+   四、书籍区域
 ============================================================ */
 
 .shelf-content {
@@ -781,7 +453,7 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   十、书籍列表
+   五、书籍列表容器
 ============================================================ */
 
 .shelf-list {
@@ -807,7 +479,7 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   十一、书籍卡片
+   六、书籍卡片
 ============================================================ */
 
 .shelf-card {
@@ -855,7 +527,7 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   十二、打开书籍区域
+   七、打开书籍区域
 ============================================================ */
 
 .shelf-card__open {
@@ -922,7 +594,7 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   十三、书籍操作按钮
+   八、书籍操作按钮
 ============================================================ */
 
 .shelf-card__menu-button {
@@ -989,7 +661,7 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   十四、书籍封面容器
+   九、书籍封面容器
 ============================================================ */
 
 .shelf-card__cover {
@@ -1031,7 +703,7 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   十五、国风默认封面
+   十、国风默认封面
 ============================================================ */
 
 .shelf-card__cover--default {
@@ -1201,7 +873,7 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   十六、书籍信息区域
+   十一、书籍信息区域
 ============================================================ */
 
 .shelf-card__body {
@@ -1267,7 +939,7 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   十七、书籍信息栏
+   十二、书籍信息栏
 ============================================================ */
 
 .shelf-card__meta {
@@ -1318,7 +990,7 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   十八、旧版书籍操作区域兼容
+   十三、旧版书籍操作区域兼容
 ============================================================ */
 
 .shelf-card__actions,
@@ -1399,7 +1071,7 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   十九、旧版书籍删除按钮兼容
+   十四、旧版书籍删除按钮兼容
 ============================================================ */
 
 .shelf-card__delete {
@@ -1460,7 +1132,7 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   二十、全局浮动操作菜单
+   十五、全局浮动操作菜单
 ============================================================ */
 
 .home-action-menu {
@@ -1566,37 +1238,11 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   二十一、底部导航
-============================================================ */
-
-/*
- * 底部导航固定后不参与主体滚动。
- * 不改变 footer.css 中的颜色和内部按钮设计。
- */
-
-.app-footer {
-    position: fixed;
-
-    right: 0;
-    bottom: 0;
-    left: 0;
-
-    z-index: 1000;
-
-    width: 100%;
-    min-width: 0;
-
-    margin-top: 0;
-
-    flex: 0 0 auto;
-}
-
-
-/* ============================================================
-   二十二、平板适配
+   十六、平板适配
 ============================================================ */
 
 @media (max-width: 768px) {
+
     .empty-state {
         padding: 36px 20px;
     }
@@ -1619,29 +1265,6 @@ a.home-group-card:focus-visible {
             repeat(auto-fill, minmax(min(100%, 200px), 1fr));
 
         gap: 14px;
-    }
-
-    .home-group-card {
-        gap: 10px;
-
-        min-height: 82px;
-
-        padding: 18px 14px 18px 18px;
-    }
-
-    .home-group-card__name {
-        font-size: 17px;
-    }
-
-    .home-group-card__checkbox {
-        flex-basis: 18px;
-    }
-
-    .home-group-card__menu-button {
-        flex-basis: 34px;
-
-        width: 34px;
-        height: 34px;
     }
 
 
@@ -1685,10 +1308,11 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   二十三、手机适配
+   十七、手机适配
 ============================================================ */
 
 @media (max-width: 480px) {
+
     .empty-state {
         padding: 30px 20px;
     }
@@ -1738,32 +1362,6 @@ a.home-group-card:focus-visible {
     .home-groups__list {
         grid-template-columns: minmax(0, 1fr);
         gap: 12px;
-    }
-
-    .home-group-card {
-        gap: 10px;
-
-        min-height: 72px;
-
-        padding: 16px 14px 16px 17px;
-    }
-
-    .home-group-card__name {
-        font-size: 17px;
-    }
-
-    .home-group-card__checkbox {
-        flex-basis: 17px;
-
-        width: 17px;
-        height: 17px;
-    }
-
-    .home-group-card__menu-button {
-        flex-basis: 38px;
-
-        width: 38px;
-        height: 38px;
     }
 
 
@@ -1864,10 +1462,11 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   二十四、超小屏幕适配
+   十八、超小屏幕适配
 ============================================================ */
 
 @media (max-width: 360px) {
+
     .empty-state {
         padding-right: 14px;
         padding-left: 14px;
@@ -1894,35 +1493,6 @@ a.home-group-card:focus-visible {
 
     .home-groups__title {
         font-size: 18px;
-    }
-
-    .home-group-card {
-        gap: 8px;
-
-        padding-right: 10px;
-        padding-left: 13px;
-    }
-
-    .home-group-card__name {
-        font-size: 15px;
-    }
-
-    .home-group-card__checkbox {
-        flex-basis: 16px;
-
-        width: 16px;
-        height: 16px;
-    }
-
-    .home-group-card__menu-button {
-        flex-basis: 34px;
-
-        width: 34px;
-        height: 34px;
-    }
-
-    .home-group-card__delete {
-        max-width: 100%;
     }
 
 
@@ -1957,13 +1527,11 @@ a.home-group-card:focus-visible {
 
 
 /* ============================================================
-   二十五、减少动态效果
+   十九、减少动态效果
 ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
-    .home-group-card,
-    .home-group-card__menu-button,
-    .home-group-card__delete,
+
     .shelf-card,
     .shelf-card__open,
     .shelf-card__menu-button,
@@ -1972,12 +1540,10 @@ a.home-group-card:focus-visible {
         transition: none;
     }
 
-    .home-group-card:hover,
     .shelf-card:hover {
         transform: none;
     }
 
-    .home-group-card:active,
     .shelf-card__open:active {
         transform: none;
     }
