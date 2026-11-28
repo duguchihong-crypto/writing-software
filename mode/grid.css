@@ -658,3 +658,50 @@ html.home-grid-enabled #shelf-list > .shelf-card,
 
     box-shadow: none !important;
 }
+/* ========================================
+   分组卡片网格布局
+   只负责布局，不负责外观
+======================================== */
+
+html.home-grid-enabled #shelf-list > .home-group-card,
+#shelf-list.shelf-list--grid > .home-group-card {
+    position: relative !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: stretch !important;
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    max-width: 100% !important;
+
+    height: auto !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+html.home-grid-enabled #shelf-list > .home-group-card > .home-group-card__cover,
+#shelf-list.shelf-list--grid > .home-group-card > .home-group-card__cover {
+    flex: none !important;
+
+    width: 100% !important;
+
+    height: auto !important;
+
+    aspect-ratio: 3 / 4 !important;
+}
+
+html.home-grid-enabled #shelf-list > .home-group-card > .home-group-card__name,
+#shelf-list.shelf-list--grid > .home-group-card > .home-group-card__name {
+    width: 100% !important;
+
+    text-align: center !important;
+}
