@@ -12,14 +12,16 @@
    7. 兼容同步和异步存储
    8. 监听本地存储变化及跨页面同步
    9. 保留书籍封面和旧版封面读取
-   10. 空书架判断同时考虑书籍与分组
+   10. 根据实际卡片数量判断空书架
    11. 保留原有公开接口
    12. 不修改或清除原有数据
-   13. 增加分组封面 DOM 诊断
+   13. 分组独立读取与容错
+   14. 分组卡片 DOM 诊断
 ====================================================== */
 
 (function () {
     "use strict";
+
 
     /* ==================================================
        一、重复初始化保护
@@ -29,6 +31,7 @@
         console.warn("[WritingHome] 已初始化，跳过重复执行。");
         return;
     }
+
 
     /* ==================================================
        二、页面元素
@@ -41,14 +44,18 @@
         shelfCount: document.getElementById("shelf-count")
     };
 
+
     const STATE = {
         renderScheduled: false,
         requestId: 0,
+
         activeMenuContext: null,
         activeMenuTrigger: null,
+
         bookListenerRegistered: false,
         groupListenerRegistered: false
     };
+
 
     /* ==================================================
        三、通用工具
@@ -72,6 +79,7 @@
             .replace(/'/g, "&#39;");
     }
 
+
     function formatWordCount(count) {
         const number = Number(count) || 0;
 
@@ -84,6 +92,7 @@
 
         return number.toLocaleString("zh-CN") + " 字";
     }
+
 
     function formatDate(dateValue) {
         if (
@@ -110,9 +119,11 @@
         });
     }
 
+
     function showMessage(message) {
         window.alert(String(message || ""));
     }
+
 
     function getStorageErrorMessage(error, fallback) {
         if (!error) {
@@ -146,6 +157,7 @@
         return fallback;
     }
 
+
     function isValidBook(book) {
         return Boolean(
             book &&
@@ -156,28 +168,64 @@
         );
     }
 
+
     function isValidGroup(group) {
         return Boolean(
             group &&
-            typeof group === "object"
+            typeof group === "object" &&
+            !Array.isArray(group)
         );
     }
 
+
     function getGroupId(group) {
-        if (group.id !== undefined && group.id !== null) {
-            return group.id;
+        if (!group || typeof group !== "object") {
+            return null;
         }
 
-        if (group.groupId !== undefined && group.groupId !== null) {
-            return group.groupId;
-        }
+        const possibleIds = [
+            group.id,
+            group.groupId,
+            group.uuid
+        ];
 
-        if (group.uuid !== undefined && group.uuid !== null) {
-            return group.uuid;
+        for (const id of possibleIds) {
+            if (
+                id !== undefined &&
+                id !== null &&
+                String(id).trim() !== ""
+            ) {
+                return id;
+            }
         }
 
         return null;
     }
+
+
+    function getGroupName(group) {
+        if (!group || typeof group !== "object") {
+            return "未命名分组";
+        }
+
+        const names = [
+            group.name,
+            group.title,
+            group.groupName
+        ];
+
+        for (const name of names) {
+            if (
+                typeof name === "string" &&
+                name.trim()
+            ) {
+                return name.trim();
+            }
+        }
+
+        return "未命名分组";
+    }
+
 
     /* ==================================================
        四、统一刷新调度
@@ -202,6 +250,7 @@
         });
     }
 
+
     /* ==================================================
        五、书籍数据
     ================================================== */
@@ -215,6 +264,7 @@
         return title || "未命名书籍";
     }
 
+
     function getBookDescription(book) {
         const description =
             book && typeof book.description === "string"
@@ -223,6 +273,7 @@
 
         return description || "尚未添加简介";
     }
+
 
     function getBookCover(book) {
         if (
@@ -257,12 +308,17 @@
                     return entry;
                 }
             }
+
         } catch (error) {
-            console.warn("[WritingHome] 读取旧版封面失败。", error);
+            console.warn(
+                "[WritingHome] 读取旧版封面失败。",
+                error
+            );
         }
 
         return "";
     }
+
 
     function createDefaultCover() {
         return `
@@ -273,6 +329,7 @@
             ></div>
         `;
     }
+
 
     function createCoverHTML(book) {
         const title = getBookTitle(book);
@@ -293,6 +350,7 @@
             </div>
         `;
     }
+
 
     /* ==================================================
        六、打开书籍
@@ -326,6 +384,7 @@
         window.location.href = url.href;
     }
 
+
     /* ==================================================
        七、全局浮动操作菜单
     ================================================== */
@@ -334,8 +393,10 @@
 
     actionMenu.className = "home-action-menu";
     actionMenu.id = "home-action-menu";
+
     actionMenu.setAttribute("role", "menu");
     actionMenu.setAttribute("aria-label", "项目操作");
+
     actionMenu.hidden = true;
 
     actionMenu.innerHTML = `
@@ -362,6 +423,7 @@
 
     document.body.appendChild(actionMenu);
 
+
     function closeActionMenu() {
         actionMenu.hidden = true;
 
@@ -376,17 +438,21 @@
         STATE.activeMenuTrigger = null;
     }
 
+
     function positionActionMenu(trigger) {
         const margin = 8;
         const gap = 6;
+
         const rect = trigger.getBoundingClientRect();
 
         actionMenu.hidden = false;
+
         actionMenu.style.position = "fixed";
         actionMenu.style.left = "0px";
         actionMenu.style.top = "0px";
 
         const menuRect = actionMenu.getBoundingClientRect();
+
         const width = menuRect.width || 144;
         const height = menuRect.height || 96;
 
@@ -395,7 +461,10 @@
 
         left = Math.max(
             margin,
-            Math.min(left, window.innerWidth - width - margin)
+            Math.min(
+                left,
+                window.innerWidth - width - margin
+            )
         );
 
         if (top + height > window.innerHeight - margin) {
@@ -404,12 +473,16 @@
 
         top = Math.max(
             margin,
-            Math.min(top, window.innerHeight - height - margin)
+            Math.min(
+                top,
+                window.innerHeight - height - margin
+            )
         );
 
         actionMenu.style.left = left + "px";
         actionMenu.style.top = top + "px";
     }
+
 
     function openActionMenu(trigger, context) {
         if (
@@ -434,6 +507,7 @@
 
         positionActionMenu(trigger);
     }
+
 
     function createMenuButton(type, id, title) {
         const button = document.createElement("button");
@@ -468,6 +542,7 @@
         return button;
     }
 
+
     /* ==================================================
        八、书籍改名与删除
     ================================================== */
@@ -475,12 +550,18 @@
     function renameBook(bookId, oldTitle) {
         const storage = window.WritingStorage;
 
-        if (!storage || typeof storage.updateBook !== "function") {
+        if (
+            !storage ||
+            typeof storage.updateBook !== "function"
+        ) {
             showMessage("书籍存储功能不可用，无法修改书名。");
             return;
         }
 
-        const input = window.prompt("请输入新的书名：", oldTitle);
+        const input = window.prompt(
+            "请输入新的书名：",
+            oldTitle
+        );
 
         if (input === null) {
             return;
@@ -508,7 +589,10 @@
                     scheduleRender();
                 })
                 .catch(function (error) {
-                    console.error("[WritingHome] 修改书名失败。", error);
+                    console.error(
+                        "[WritingHome] 修改书名失败。",
+                        error
+                    );
 
                     showMessage(
                         getStorageErrorMessage(
@@ -517,8 +601,12 @@
                         )
                     );
                 });
+
         } catch (error) {
-            console.error("[WritingHome] 修改书名失败。", error);
+            console.error(
+                "[WritingHome] 修改书名失败。",
+                error
+            );
 
             showMessage(
                 getStorageErrorMessage(
@@ -529,10 +617,14 @@
         }
     }
 
+
     function deleteBook(bookId, title) {
         const storage = window.WritingStorage;
 
-        if (!storage || typeof storage.deleteBook !== "function") {
+        if (
+            !storage ||
+            typeof storage.deleteBook !== "function"
+        ) {
             showMessage("书籍存储功能不可用，无法删除书籍。");
             return;
         }
@@ -558,7 +650,10 @@
                     scheduleRender();
                 })
                 .catch(function (error) {
-                    console.error("[WritingHome] 删除书籍失败。", error);
+                    console.error(
+                        "[WritingHome] 删除书籍失败。",
+                        error
+                    );
 
                     showMessage(
                         getStorageErrorMessage(
@@ -567,8 +662,12 @@
                         )
                     );
                 });
+
         } catch (error) {
-            console.error("[WritingHome] 删除书籍失败。", error);
+            console.error(
+                "[WritingHome] 删除书籍失败。",
+                error
+            );
 
             showMessage(
                 getStorageErrorMessage(
@@ -578,6 +677,7 @@
             );
         }
     }
+
 
     /* ==================================================
        九、分组存储接口
@@ -601,21 +701,6 @@
         return null;
     }
 
-    function getGroupName(group) {
-        const names = [
-            group.name,
-            group.title,
-            group.groupName
-        ];
-
-        for (const name of names) {
-            if (typeof name === "string" && name.trim()) {
-                return name.trim();
-            }
-        }
-
-        return "未命名分组";
-    }
 
     /* ==================================================
        十、分组改名与删除
@@ -624,7 +709,10 @@
     function renameGroup(groupId, oldName) {
         const storage = getGroupsStorage();
 
-        if (!storage || typeof storage.updateGroup !== "function") {
+        if (
+            !storage ||
+            typeof storage.updateGroup !== "function"
+        ) {
             showMessage("分组存储功能不可用，无法修改分组名称。");
             return;
         }
@@ -679,6 +767,7 @@
                         )
                     );
                 });
+
         } catch (error) {
             console.error(
                 "[WritingHome] 修改分组名称失败。",
@@ -694,10 +783,14 @@
         }
     }
 
+
     function deleteGroup(groupId, name) {
         const storage = getGroupsStorage();
 
-        if (!storage || typeof storage.deleteGroup !== "function") {
+        if (
+            !storage ||
+            typeof storage.deleteGroup !== "function"
+        ) {
             showMessage("分组存储功能不可用，无法删除分组。");
             return;
         }
@@ -725,7 +818,10 @@
                     scheduleRender();
                 })
                 .catch(function (error) {
-                    console.error("[WritingHome] 删除分组失败。", error);
+                    console.error(
+                        "[WritingHome] 删除分组失败。",
+                        error
+                    );
 
                     showMessage(
                         getStorageErrorMessage(
@@ -734,8 +830,12 @@
                         )
                     );
                 });
+
         } catch (error) {
-            console.error("[WritingHome] 删除分组失败。", error);
+            console.error(
+                "[WritingHome] 删除分组失败。",
+                error
+            );
 
             showMessage(
                 getStorageErrorMessage(
@@ -746,12 +846,15 @@
         }
     }
 
+
     /* ==================================================
        十一、操作菜单事件
     ================================================== */
 
     actionMenu.addEventListener("click", function (event) {
-        const button = event.target.closest("button[data-action]");
+        const button = event.target.closest(
+            "button[data-action]"
+        );
 
         if (!button || !STATE.activeMenuContext) {
             return;
@@ -784,6 +887,7 @@
         }
     });
 
+
     document.addEventListener("click", function (event) {
         if (actionMenu.hidden) {
             return;
@@ -803,11 +907,13 @@
         closeActionMenu();
     });
 
+
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && !actionMenu.hidden) {
             closeActionMenu();
         }
     });
+
 
     window.addEventListener(
         "scroll",
@@ -819,11 +925,13 @@
         true
     );
 
+
     window.addEventListener("resize", function () {
         if (!actionMenu.hidden) {
             closeActionMenu();
         }
     });
+
 
     /* ==================================================
        十二、创建统一卡片标识
@@ -836,6 +944,7 @@
         card.dataset.itemId = stringId;
         card.dataset.orderKey = type + ":" + stringId;
     }
+
 
     /* ==================================================
        十三、创建书籍卡片
@@ -916,16 +1025,12 @@
         return card;
     }
 
+
     /* ==================================================
        十四、创建分组卡片
-
-       注意：
-       这里只负责创建 DOM。
-       不控制网格或列表布局。
-       不控制书籍卡片。
     ================================================== */
 
-    function createGroupCard(group) {
+    function createGroupCard(group, index) {
         const card = document.createElement("article");
 
         card.className = "home-group-card";
@@ -933,14 +1038,32 @@
         const groupName = getGroupName(group);
         const groupId = getGroupId(group);
 
+        // 有真实 ID 时使用真实 ID。
+        // 没有 ID 时使用临时 DOM 标识，保证卡片仍然显示。
+
         if (groupId !== null) {
             setCardIdentity(card, "group", groupId);
+
             card.dataset.groupId = String(groupId);
+
+        } else {
+            card.dataset.itemType = "group";
+            card.dataset.itemId = "temporary-" + index;
+            card.dataset.orderKey = "group:temporary-" + index;
+
+            card.dataset.groupId = "";
+            card.dataset.invalidId = "true";
+
+            console.warn(
+                "[WritingHome] 分组缺少有效 ID，暂时无法操作。",
+                group
+            );
         }
 
         const cover = document.createElement("div");
 
         cover.className = "home-group-card__cover";
+
         cover.setAttribute("aria-hidden", "true");
 
         const name = document.createElement("h3");
@@ -951,450 +1074,7 @@
         card.appendChild(cover);
         card.appendChild(name);
 
+        // 只有真实 ID 才提供改名和删除菜单。
+
         if (groupId !== null) {
-            card.appendChild(
-                createMenuButton(
-                    "group",
-                    groupId,
-                    groupName
-                )
-            );
-        }
-
-        // 创建后检查节点是否正确。
-
-        if (
-            !card.querySelector(
-                ":scope > .home-group-card__cover"
-            )
-        ) {
-            console.error(
-                "[WritingHome] 分组封面节点创建失败。",
-                group
-            );
-        }
-
-        if (
-            !card.querySelector(
-                ":scope > .home-group-card__name"
-            )
-        ) {
-            console.error(
-                "[WritingHome] 分组名称节点创建失败。",
-                group
-            );
-        }
-
-        return card;
-    }
-
-    /* ==================================================
-       十五、读取书籍
-    ================================================== */
-
-    async function readBooks() {
-        const storage = window.WritingStorage;
-
-        if (!storage || typeof storage.getBooks !== "function") {
-            throw new Error("WritingStorage.getBooks() 不可用。");
-        }
-
-        const result = await Promise.resolve(storage.getBooks());
-
-        if (!Array.isArray(result)) {
-            throw new Error("getBooks() 没有返回数组。");
-        }
-
-        return result.filter(isValidBook);
-    }
-
-    /* ==================================================
-       十六、读取分组
-    ================================================== */
-
-    async function readGroups() {
-        const storage = getGroupsStorage();
-
-        if (!storage) {
-            console.warn("[WritingHome] 未找到分组存储接口。");
-            return [];
-        }
-
-        const result = await Promise.resolve(storage.getGroups());
-
-        if (Array.isArray(result)) {
-            return result.filter(isValidGroup);
-        }
-
-        if (
-            result &&
-            typeof result === "object" &&
-            Array.isArray(result.groups)
-        ) {
-            return result.groups.filter(isValidGroup);
-        }
-
-        console.error("[WritingHome] 分组数据格式不正确。", result);
-
-        return [];
-    }
-
-    /* ==================================================
-       十七、保留当前混合顺序
-    ================================================== */
-
-    function getCurrentOrder() {
-        if (!elements.shelfList) {
-            return [];
-        }
-
-        return Array.from(elements.shelfList.children)
-            .map(function (card) {
-                return card.dataset.orderKey || "";
-            })
-            .filter(Boolean);
-    }
-
-    function applyCurrentOrder(cards, previousOrder) {
-        if (!previousOrder.length) {
-            return cards;
-        }
-
-        const cardMap = new Map();
-
-        cards.forEach(function (card) {
-            cardMap.set(card.dataset.orderKey, card);
-        });
-
-        const ordered = [];
-
-        previousOrder.forEach(function (key) {
-            const card = cardMap.get(key);
-
-            if (card) {
-                ordered.push(card);
-                cardMap.delete(key);
-            }
-        });
-
-        cardMap.forEach(function (card) {
-            ordered.push(card);
-        });
-
-        return ordered;
-    }
-
-    /* ==================================================
-       十八、更新首页显示状态
-    ================================================== */
-
-    function updatePageState(bookCount, groupCount) {
-        const hasItems = bookCount + groupCount > 0;
-
-        if (elements.emptyState) {
-            elements.emptyState.hidden = hasItems;
-        }
-
-        if (elements.shelfContent) {
-            elements.shelfContent.hidden = !hasItems;
-        }
-
-        if (elements.shelfCount) {
-            elements.shelfCount.textContent = bookCount + " 本";
-        }
-    }
-
-    /* ==================================================
-       十九、刷新布局
-    ================================================== */
-
-    function refreshLayouts() {
-        [
-            window.WritingHomeGrid,
-            window.WritingHomeList
-        ].forEach(function (module) {
-            if (
-                module &&
-                typeof module.refresh === "function"
-            ) {
-                try {
-                    module.refresh();
-                } catch (error) {
-                    console.error(
-                        "[WritingHome] 布局刷新失败。",
-                        error
-                    );
-                }
-            }
-        });
-    }
-
-    /* ==================================================
-       二十、统一渲染书籍与分组
-    ================================================== */
-
-    function renderItems(books, groups) {
-        if (!elements.shelfList) {
-            console.error("[WritingHome] 找不到 #shelf-list。");
-            return;
-        }
-
-        const previousOrder = getCurrentOrder();
-        const cards = [];
-
-        groups.forEach(function (group) {
-            const groupId = getGroupId(group);
-
-            if (groupId === null || String(groupId).trim() === "") {
-                console.warn(
-                    "[WritingHome] 跳过没有有效 ID 的分组。",
-                    group
-                );
-                return;
-            }
-
-            cards.push(createGroupCard(group));
-        });
-
-        books.forEach(function (book) {
-            cards.push(createBookCard(book));
-        });
-
-        const orderedCards = applyCurrentOrder(
-            cards,
-            previousOrder
-        );
-
-        const fragment = document.createDocumentFragment();
-
-        orderedCards.forEach(function (card) {
-            fragment.appendChild(card);
-        });
-
-        elements.shelfList.replaceChildren(fragment);
-
-        updatePageState(books.length, groups.length);
-
-        refreshLayouts();
-
-        // 渲染后检查真实 DOM。
-
-        const renderedGroups = elements.shelfList.querySelectorAll(
-            ":scope > article.home-group-card"
-        );
-
-        const renderedCovers = elements.shelfList.querySelectorAll(
-            ":scope > article.home-group-card > .home-group-card__cover"
-        );
-
-        console.info("[WritingHome] 统一书架渲染完成。", {
-            bookCount: books.length,
-            groupCount: groups.length,
-            totalCount: orderedCards.length,
-            actualGroupCards: renderedGroups.length,
-            actualGroupCovers: renderedCovers.length,
-            shelfList: elements.shelfList
-        });
-
-        if (renderedGroups.length !== renderedCovers.length) {
-            console.error(
-                "[WritingHome] 分组卡片数量与封面数量不一致。",
-                {
-                    cards: renderedGroups.length,
-                    covers: renderedCovers.length
-                }
-            );
-        }
-    }
-
-    /* ==================================================
-       二十一、统一刷新书架
-    ================================================== */
-
-    async function renderShelf() {
-        const requestId = ++STATE.requestId;
-
-        try {
-            const results = await Promise.all([
-                readBooks(),
-                readGroups()
-            ]);
-
-            if (requestId !== STATE.requestId) {
-                return;
-            }
-
-            const books = results[0];
-            const groups = results[1];
-
-            console.info("[WritingHome] 已读取首页数据。", {
-                bookCount: books.length,
-                groupCount: groups.length
-            });
-
-            renderItems(books, groups);
-
-        } catch (error) {
-            console.error("[WritingHome] 刷新首页失败。", error);
-        }
-    }
-
-    /* ==================================================
-       二十二、兼容旧版分组刷新接口
-    ================================================== */
-
-    function renderGroups() {
-        return renderShelf();
-    }
-
-    /* ==================================================
-       二十三、监听书籍变化
-    ================================================== */
-
-    function listenForBookChanges() {
-        if (STATE.bookListenerRegistered) {
-            return;
-        }
-
-        STATE.bookListenerRegistered = true;
-
-        const storage = window.WritingStorage;
-
-        if (
-            storage &&
-            typeof storage.onChange === "function"
-        ) {
-            try {
-                storage.onChange(scheduleRender);
-            } catch (error) {
-                console.warn(
-                    "[WritingHome] 注册书籍变化监听失败。",
-                    error
-                );
-            }
-        }
-
-        [
-            "writing-storage-change",
-            "writing-book-change",
-            "writing-books-change"
-        ].forEach(function (eventName) {
-            window.addEventListener(eventName, scheduleRender);
-        });
-    }
-
-    /* ==================================================
-       二十四、监听分组变化
-    ================================================== */
-
-    function listenForGroupChanges() {
-        if (STATE.groupListenerRegistered) {
-            return;
-        }
-
-        STATE.groupListenerRegistered = true;
-
-        const storage = getGroupsStorage();
-
-        if (
-            storage &&
-            typeof storage.onChange === "function"
-        ) {
-            try {
-                storage.onChange(scheduleRender);
-            } catch (error) {
-                console.warn(
-                    "[WritingHome] 注册分组变化监听失败。",
-                    error
-                );
-            }
-        }
-
-        [
-            "writing-groups-change",
-            "writing-group-change"
-        ].forEach(function (eventName) {
-            window.addEventListener(eventName, scheduleRender);
-        });
-    }
-
-    /* ==================================================
-       二十五、跨页面存储同步
-    ================================================== */
-
-    window.addEventListener("storage", function (event) {
-        const groupKeys = [
-            "writing-software-groups",
-            "writing-software-book-groups"
-        ];
-
-        const bookKeys = [
-            "writing-software-books",
-            "writing-software-book-covers"
-        ];
-
-        if (
-            groupKeys.includes(event.key) ||
-            bookKeys.includes(event.key)
-        ) {
-            scheduleRender();
-        }
-    });
-
-    /* ==================================================
-       二十六、公开首页接口
-    ================================================== */
-
-    window.WritingHome = Object.freeze({
-        render: renderShelf,
-        renderGroups: renderGroups,
-        openBook: openBook,
-        closeActionMenu: closeActionMenu
-    });
-
-    /* ==================================================
-       二十七、初始化
-    ================================================== */
-
-    function initialize() {
-        console.info("[WritingHome] 开始初始化统一书架。");
-
-        console.info(
-            "[WritingHome] 当前页面地址：",
-            window.location.href
-        );
-
-        console.info(
-            "[WritingHome] 当前脚本地址：",
-            document.currentScript
-                ? document.currentScript.src
-                : "无法获取"
-        );
-
-        console.info(
-            "[WritingHome] WritingStorage 是否存在：",
-            Boolean(window.WritingStorage)
-        );
-
-        console.info(
-            "[WritingHome] getBooks() 是否可用：",
-            Boolean(
-                window.WritingStorage &&
-                typeof window.WritingStorage.getBooks === "function"
-            )
-        );
-
-        console.info(
-            "[WritingHome] 分组存储是否可用：",
-            Boolean(getGroupsStorage())
-        );
-
-        renderShelf();
-
-        listenForBookChanges();
-        listenForGroupChanges();
-    }
-
-    initialize();
-
-})();
+            card
