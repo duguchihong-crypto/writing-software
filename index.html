@@ -1,82 +1,158 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="theme-color" content="#9E2428">
+
     <meta
         name="description"
         content="一款采用传统五色国风设计的写作软件，用于创作小说、整理大纲、管理人物与构建世界。"
     >
+
     <meta name="color-scheme" content="light">
+
     <title>写作软件 · 书架</title>
+
+
     <!-- ==================================================
          一、公共样式
     ================================================== -->
+
     <link rel="stylesheet" href="./css/theme.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/header.css">
     <link rel="stylesheet" href="./css/footer.css">
+
+
     <!-- ==================================================
          二、首页基础样式
     ================================================== -->
+
     <link rel="stylesheet" href="./page-css/home.css">
     <link rel="stylesheet" href="./page-css/home-sort.css">
+
+
     <!-- ==================================================
          三、首页显示模式
     ================================================== -->
+
     <link rel="stylesheet" href="./mode/grid.css">
     <link rel="stylesheet" href="./mode/list.css">
     <link rel="stylesheet" href="./mode/settings.css">
+
+
     <!-- ==================================================
          四、首页分组卡片样式
-         修改版本号，避免浏览器继续读取旧缓存
     ================================================== -->
+
     <link
         rel="stylesheet"
         href="./page-css/home-group-cards.css?v=20261128"
     >
+
+
     <!-- ==================================================
-         五、公共功能
+         五、分组封面测试样式
+         临时测试：粉红色背景 + 红色边框
+         不影响书籍卡片
     ================================================== -->
+
+    <style>
+        #shelf-list .home-group-card .home-group-card__cover {
+            display: block !important;
+
+            width: 120px !important;
+            height: 160px !important;
+            min-width: 120px !important;
+            min-height: 160px !important;
+
+            background-color: #ff00ff !important;
+            background-image: none !important;
+            background: #ff00ff !important;
+
+            border: 5px solid red !important;
+            border-radius: 0 !important;
+
+            opacity: 1 !important;
+            visibility: visible !important;
+
+            box-sizing: border-box !important;
+        }
+    </style>
+
+
+    <!-- ==================================================
+         六、公共功能
+    ================================================== -->
+
     <script src="./js/storage.js" defer></script>
     <script src="./js/groups-storage.js" defer></script>
     <script src="./js/navigation.js" defer></script>
     <script src="./js/components.js" defer></script>
+
+
     <!-- ==================================================
-         六、书籍管理
+         七、书籍管理
     ================================================== -->
+
     <script src="./page-js/home-book-delete.js" defer></script>
+
+
     <!-- ==================================================
-         七、分组管理
+         八、分组管理
     ================================================== -->
+
     <script src="./page-js/home-group-delete.js" defer></script>
+
+
     <!-- ==================================================
-         八、书架设置弹窗
+         九、书架设置弹窗
     ================================================== -->
+
     <script src="./page-js/home-settings.js" defer></script>
+
+
     <!-- ==================================================
-         九、统一排序
+         十、统一排序
     ================================================== -->
+
     <script src="./page-js/home-sort.js" defer></script>
+
+
     <!-- ==================================================
-         十、显示模式功能
+         十一、显示模式功能
     ================================================== -->
+
     <script src="./mode/js/grid.js" defer></script>
     <script src="./mode/js/list.js" defer></script>
     <script src="./mode/js/settings.js" defer></script>
+
+
     <!-- ==================================================
-         十一、首页显示与管理
+         十二、首页显示与管理
     ================================================== -->
+
     <script src="./page-js/home.js" defer></script>
+
 </head>
+
+
 <body>
+
 <div class="app" id="app">
+
+
     <!-- ==================================================
          一、顶部导航栏
     ================================================== -->
+
     <header class="app-header" id="app-header">
+
         <div class="app-header__brand">
+
             <a
                 class="app-header__brand-link"
                 href="./index.html"
@@ -86,23 +162,30 @@
                     写作软件
                 </span>
             </a>
+
         </div>
+
+
         <div class="app-header__actions">
-            <!-- 新建按钮 -->
+
             <a
                 class="app-header__button app-header__button--create"
                 href="./creation/create.html"
                 aria-label="新建"
             >
+
                 <span
                     class="app-header__button-icon"
                     aria-hidden="true"
                 >＋</span>
+
                 <span class="app-header__button-text">
                     新建
                 </span>
+
             </a>
-            <!-- 设置按钮 -->
+
+
             <button
                 class="app-header__button app-header__button--settings"
                 id="home-settings-trigger"
@@ -113,7 +196,7 @@
                 aria-controls="home-settings-dialog"
                 style="color: #9E2428;"
             >
-                <!-- 标准八齿机械齿轮 -->
+
                 <svg
                     class="app-header__button-icon app-header__settings-icon"
                     viewBox="0 0 24 24"
@@ -126,6 +209,7 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                 >
+
                     <path d="
                         M9.7 2.8
                         H14.3
@@ -153,64 +237,90 @@
                         C8.1 5.5 8.7 5.3 9.3 5.1
                         Z
                     "></path>
+
                     <circle
                         cx="12"
                         cy="11.5"
                         r="3.1"
                     ></circle>
+
                 </svg>
+
+
                 <span class="app-header__button-text app-header__settings-text">
                     设置
                 </span>
+
             </button>
+
         </div>
+
     </header>
+
+
     <!-- ==================================================
          二、页面主体
     ================================================== -->
+
     <main class="app-main" id="app-main">
+
         <section
             class="home-page"
             id="home-page"
             aria-label="书架"
         >
-            <!-- 空书架提示 -->
+
+
             <section
                 class="empty-state"
                 id="empty-state"
                 aria-labelledby="empty-state-title"
             >
+
                 <h1
                     class="empty-state__title"
                     id="empty-state-title"
                 >
                     卷帙未启
                 </h1>
+
+
                 <div
                     class="empty-state__divider"
                     aria-hidden="true"
                 >
+
                     <span class="empty-state__divider-line"></span>
+
                     <span class="empty-state__divider-symbol">
                         ◆
                     </span>
+
                     <span class="empty-state__divider-line"></span>
+
                 </div>
+
+
                 <p class="empty-state__subtitle">
                     书架尚空，静候新篇。
                 </p>
+
+
                 <p class="empty-state__description">
                     此间尚无作品，不妨挥毫落墨，<br>
                     写下你的第一个故事。
                 </p>
+
             </section>
-            <!-- 统一书架 -->
+
+
             <section
                 class="shelf-content"
                 id="shelf-content"
                 aria-label="书架"
                 hidden
             >
+
                 <div
                     class="shelf-list"
                     id="shelf-list"
@@ -218,21 +328,30 @@
                 >
                     <!-- 分组卡片和书籍卡片统一由 home.js 生成 -->
                 </div>
+
             </section>
+
         </section>
+
     </main>
+
+
     <!-- ==================================================
          三、底部导航
     ================================================== -->
+
     <footer class="app-footer" id="app-footer">
+
         <nav class="bottom-nav" aria-label="主导航">
-            <!-- 书架 -->
+
+
             <a
                 class="bottom-nav__item bottom-nav__item--active"
                 href="./index.html"
                 aria-current="page"
                 aria-label="书架"
             >
+
                 <svg
                     class="bottom-nav__icon"
                     viewBox="0 0 24 24"
@@ -243,21 +362,28 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                 >
+
                     <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22Z"></path>
                     <path d="M4 5.5V22"></path>
                     <path d="M8 7h8"></path>
                     <path d="M8 11h8"></path>
+
                 </svg>
+
+
                 <span class="bottom-nav__label">
                     书架
                 </span>
+
             </a>
-            <!-- 工具 -->
+
+
             <a
                 class="bottom-nav__item"
                 href="./pages/tools.html"
                 aria-label="工具"
             >
+
                 <svg
                     class="bottom-nav__icon"
                     viewBox="0 0 24 24"
@@ -268,30 +394,41 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                 >
+
                     <circle cx="12" cy="12" r="8.5"></circle>
                     <path d="M14.5 9.5 13 13l-3.5 1.5L11 11Z"></path>
+
                 </svg>
+
+
                 <span class="bottom-nav__label">
                     工具
                 </span>
+
             </a>
+
         </nav>
+
     </footer>
+
+
     <!-- ==================================================
          四、书架设置弹窗
     ================================================== -->
+
     <div
         class="home-settings"
         id="home-settings"
         hidden
     >
-        <!-- 背景遮罩 -->
+
         <div
             class="home-settings__backdrop"
             data-settings-close
             aria-hidden="true"
         ></div>
-        <!-- 弹窗主体 -->
+
+
         <section
             class="home-settings__panel"
             id="home-settings-dialog"
@@ -300,14 +437,18 @@
             aria-labelledby="home-settings-title"
             tabindex="-1"
         >
-            <!-- 标题区域 -->
+
+
             <header class="home-settings__header">
+
                 <h2
                     class="home-settings__title"
                     id="home-settings-title"
                 >
                     书架设置
                 </h2>
+
+
                 <button
                     class="home-settings__close"
                     type="button"
@@ -316,15 +457,19 @@
                 >
                     ×
                 </button>
+
             </header>
-            <!-- 设置选项 -->
+
+
             <div class="home-settings__options">
-                <!-- 书架排序 -->
+
+
                 <button
                     class="home-settings__option"
                     type="button"
                     data-settings-action="sort"
                 >
+
                     <svg
                         class="home-settings__option-icon"
                         viewBox="0 0 24 24"
@@ -335,23 +480,32 @@
                         stroke-linejoin="round"
                         aria-hidden="true"
                     >
+
                         <path d="M12 4v16"></path>
                         <path d="m7 9 5-5 5 5"></path>
                         <path d="m7 15 5 5 5-5"></path>
+
                     </svg>
+
+
                     <span class="home-settings__option-content">
+
                         <span class="home-settings__option-title">
                             书架排序
                         </span>
+
                     </span>
+
                 </button>
-                <!-- 网格模式 -->
+
+
                 <button
                     class="home-settings__option"
                     type="button"
                     data-settings-action="grid"
                     aria-pressed="false"
                 >
+
                     <svg
                         class="home-settings__option-icon"
                         viewBox="0 0 24 24"
@@ -362,24 +516,33 @@
                         stroke-linejoin="round"
                         aria-hidden="true"
                     >
+
                         <rect x="3.5" y="3.5" width="7" height="7" rx="1"></rect>
                         <rect x="13.5" y="3.5" width="7" height="7" rx="1"></rect>
                         <rect x="3.5" y="13.5" width="7" height="7" rx="1"></rect>
                         <rect x="13.5" y="13.5" width="7" height="7" rx="1"></rect>
+
                     </svg>
+
+
                     <span class="home-settings__option-content">
+
                         <span class="home-settings__option-title">
                             网格模式
                         </span>
+
                     </span>
+
                 </button>
-                <!-- 列表模式 -->
+
+
                 <button
                     class="home-settings__option"
                     type="button"
                     data-settings-action="list"
                     aria-pressed="false"
                 >
+
                     <svg
                         class="home-settings__option-icon"
                         viewBox="0 0 24 24"
@@ -390,22 +553,36 @@
                         stroke-linejoin="round"
                         aria-hidden="true"
                     >
+
                         <circle cx="4.5" cy="6" r="1"></circle>
                         <circle cx="4.5" cy="12" r="1"></circle>
                         <circle cx="4.5" cy="18" r="1"></circle>
+
                         <path d="M9 6h11"></path>
                         <path d="M9 12h11"></path>
                         <path d="M9 18h11"></path>
+
                     </svg>
+
+
                     <span class="home-settings__option-content">
+
                         <span class="home-settings__option-title">
                             列表模式
                         </span>
+
                     </span>
+
                 </button>
+
             </div>
+
         </section>
+
     </div>
+
 </div>
+
 </body>
+
 </html>
