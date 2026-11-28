@@ -1,139 +1,107 @@
 /* ========================================
-首页分组卡片
-职责：分组卡片视觉样式
-不负责：网格布局、列表布局、数据及交互
+   首页分组卡片外观
+   文件：home-groups/group-cards.css
+   职责：
+   1. 分组卡片背景与边框
+   2. 分组封面
+   3. 分组名称
+   4. 分组操作按钮
+   5. 响应式文字尺寸
 ======================================== */
-
-:root {
-–group-border-color: #176B68;
-–group-background-color: #DDF3EF;
-–group-text-color: #173F3D;
-}
-
-/* ========================================
-隐藏旧版分组标题
-======================================== */
-
+/* 隐藏旧版分组标题 */
 #home-groups .home-groups__header {
-display: none !important;
+    display: none;
 }
-
 /* ========================================
-分组卡片主体
+   分组卡片
 ======================================== */
-
 #shelf-list .home-group-card {
-position: relative;
-
-box-sizing: border-box;
-background-color: var(--group-background-color) !important;
-border: 2px solid var(--group-border-color) !important;
-border-radius: 10px !important;
-box-shadow: none !important;
-opacity: 1;
-
+    position: relative;
+    box-sizing: border-box;
+    background-color: #DDF3EF;
+    border: 2px solid #176B68;
+    border-radius: 10px;
+    box-shadow: none;
+    overflow: hidden;
 }
-
 /* ========================================
-分组封面
+   分组封面
 ======================================== */
-
 #shelf-list .home-group-card__cover {
-display: block;
-
-box-sizing: border-box;
-background-color: var(--group-background-color) !important;
-background-image: none !important;
-border: 0 !important;
-border-radius: 0 !important;
-box-shadow: none !important;
-opacity: 1;
-visibility: visible;
-overflow: hidden;
-
+    display: block;
+    box-sizing: border-box;
+    background-color: #DDF3EF;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    overflow: hidden;
 }
-
-/* 清除封面旧版装饰 */
-
+/* 清除封面装饰 */
 #shelf-list .home-group-card__cover::before,
 #shelf-list .home-group-card__cover::after {
-content: none !important;
-display: none !important;
+    content: none;
+    display: none;
 }
-
 /* ========================================
-分组名称
+   分组复选框
 ======================================== */
-
-#shelf-list .home-group-card__name {
-box-sizing: border-box;
-
-color: var(--group-text-color) !important;
-background: transparent !important;
-border: none !important;
-box-shadow: none !important;
-font-size: 10px !important;
-font-weight: 400 !important;
-line-height: 1.4;
-overflow-wrap: anywhere;
-
+#shelf-list .home-group-card__checkbox {
+    display: none;
 }
-
-/* 清除名称旧版装饰 */
-
+/* ========================================
+   分组名称
+======================================== */
+#shelf-list .home-group-card__name {
+    box-sizing: border-box;
+    color: #173D3B;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+/* 清除名称装饰 */
 #shelf-list .home-group-card__name::before,
 #shelf-list .home-group-card__name::after {
-content: none !important;
-display: none !important;
+    content: none;
+    display: none;
 }
-
 /* ========================================
-复选框
+   分组操作按钮
 ======================================== */
-
-#shelf-list .home-group-card__checkbox {
-display: none !important;
-}
-
-/* ========================================
-操作菜单按钮
-======================================== */
-
 #shelf-list .home-group-card__menu-button {
-position: absolute !important;
-
-top: 4px;
-right: 4px;
-z-index: 20;
-display: inline-flex;
-align-items: center;
-justify-content: center;
-width: 28px;
-height: 28px;
-min-width: 28px;
-min-height: 28px;
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-
 /* ========================================
-平板及宽屏
+   平板及较宽屏幕
 ======================================== */
-
 @media (min-width: 600px) {
-#shelf-list .home-group-card__name {
-font-size: 11px !important;
+    #shelf-list .home-group-card__name {
+        font-size: 13px;
+    }
 }
-}
-
 /* ========================================
-小屏手机
+   小屏手机
 ======================================== */
-
 @media (max-width: 360px) {
-#shelf-list .home-group-card__name {
-font-size: 9px !important;
-}
+    #shelf-list .home-group-card__name {
+        font-size: 11px;
+    }
 }
