@@ -2,9 +2,35 @@
    首页设置弹窗
    文件：page-css/home-settings.css
 
-   配色：朱砂红 + 古典鎏金 + 玄黑 + 象牙白 + 黛青
-   风格：中国传统宫廷风
+   配色：玄黑 + 朱砂赤 + 明黄 + 象牙白 + 黛青
+   风格：中国古典 × 未来科技 × 国风
 ================================================== */
+
+
+/* ==================================================
+   颜色变量
+================================================== */
+
+.home-settings {
+    --settings-black: #101010;
+    --settings-black-light: #191919;
+    --settings-black-deep: #080808;
+
+    --settings-red: #A82025;
+    --settings-red-light: #C52B32;
+    --settings-red-dark: #70171D;
+
+    --settings-yellow: #FFD700;
+    --settings-gold: #C9A45C;
+    --settings-gold-light: #E8CA79;
+
+    --settings-white: #F5F5F0;
+    --settings-white-muted: #C8C8C0;
+
+    --settings-cyan: #00C8C8;
+    --settings-cyan-light: #42E0D8;
+    --settings-cyan-dark: #087C7C;
+}
 
 
 /* ==================================================
@@ -53,16 +79,16 @@
     position: absolute;
     inset: 0;
 
-    background: rgba(15, 12, 12, 0.76);
+    background: rgba(0, 0, 0, 0.82);
 
-    -webkit-backdrop-filter: blur(5px);
-    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
 }
 
 
 /* ==================================================
    弹窗主体
-   朱砂红背景 + 古典鎏金边框
+   玄黑背景 + 赤色装饰 + 古金边框
 ================================================== */
 
 .home-settings__panel {
@@ -79,16 +105,25 @@
 
     padding: 26px;
 
-    background: #8C2635;
-    color: #F5F0E6;
+    background:
+        linear-gradient(
+            145deg,
+            #1A1717 0%,
+            #101010 48%,
+            #171313 100%
+        );
 
-    border: 2px solid #C9A45C;
+    color: var(--settings-white);
+
+    border: 1px solid var(--settings-gold);
+    border-top: 3px solid var(--settings-red);
     border-radius: 12px;
 
     box-shadow:
-        0 20px 55px rgba(0, 0, 0, 0.42),
-        0 0 0 4px rgba(201, 164, 92, 0.08),
-        inset 0 0 0 1px rgba(245, 240, 230, 0.08);
+        0 20px 60px rgba(0, 0, 0, 0.65),
+        0 0 0 3px rgba(201, 164, 92, 0.08),
+        0 0 20px rgba(168, 32, 37, 0.12),
+        inset 0 0 25px rgba(201, 164, 92, 0.025);
 
     transform: translateY(12px) scale(0.98);
 
@@ -108,32 +143,52 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 16px;
 
     margin-bottom: 22px;
     padding-bottom: 16px;
 
-    border-bottom: 1px solid rgba(201, 164, 92, 0.65);
+    border-bottom: 1px solid rgba(201, 164, 92, 0.45);
+
+    position: relative;
 }
+
+.home-settings__header::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+
+    width: 56px;
+    height: 2px;
+
+    background: var(--settings-red);
+    box-shadow: 0 0 8px rgba(168, 32, 37, 0.55);
+}
+
 
 .home-settings__title,
 #home-settings-title {
     margin: 0;
 
-    color: #E5C47B;
+    color: var(--settings-yellow);
 
     font-size: 22px;
     font-weight: 700;
-    letter-spacing: 2px;
+
+    letter-spacing: 3px;
 
     text-shadow:
-        0 2px 4px rgba(0, 0, 0, 0.25);
+        0 0 8px rgba(255, 215, 0, 0.15),
+        0 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 
 /* ==================================================
    关闭按钮
-   深朱红背景 + 白色 ×
+   赤色背景 + 白色 ×
 ================================================== */
 
 .home-settings__close {
@@ -149,11 +204,11 @@
     flex-shrink: 0;
     padding: 0;
 
-    background: #A51F30;
+    background: var(--settings-red);
     color: #FFFFFF;
 
-    border: 1px solid #D9B66F;
-    border-radius: 8px;
+    border: 1px solid var(--settings-gold);
+    border-radius: 7px;
 
     font-size: 28px;
     font-weight: 700;
@@ -161,26 +216,34 @@
 
     cursor: pointer;
 
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.35);
+
     transition:
         background 0.18s ease,
         box-shadow 0.18s ease,
         transform 0.18s ease;
 }
 
+
 .home-settings__close:hover {
-    background: #781B29;
+    background: var(--settings-red-light);
 
     box-shadow:
-        0 0 10px rgba(201, 164, 92, 0.22);
+        0 0 12px rgba(197, 43, 50, 0.35),
+        0 0 6px rgba(255, 215, 0, 0.12);
 }
 
+
 .home-settings__close:active {
-    background: #681723;
+    background: var(--settings-red-dark);
+
     transform: scale(0.94);
 }
 
+
 .home-settings__close:focus-visible {
-    outline: 2px solid #E5C47B;
+    outline: 2px solid var(--settings-yellow);
     outline-offset: 3px;
 }
 
@@ -192,18 +255,20 @@
 .home-settings__options {
     display: flex;
     flex-direction: column;
+
     gap: 12px;
 }
 
 
 /* ==================================================
    单个设置选项
-   象牙白背景 + 黛青文字
+   玄黑背景 + 赤金边框 + 青色文字
 ================================================== */
 
 .home-settings__option {
     display: flex;
     align-items: center;
+
     gap: 14px;
 
     box-sizing: border-box;
@@ -213,18 +278,27 @@
 
     padding: 13px 15px;
 
-    background: #F5F0E6;
-    color: #285C59;
+    background:
+        linear-gradient(
+            110deg,
+            #1D1D1D 0%,
+            #111111 100%
+        );
 
-    border: 1px solid #D6C49D;
-    border-radius: 10px;
+    color: var(--settings-cyan);
+
+    border: 1px solid rgba(201, 164, 92, 0.38);
+    border-left: 3px solid var(--settings-red);
+
+    border-radius: 8px;
 
     text-align: left;
 
     cursor: pointer;
 
     box-shadow:
-        0 3px 8px rgba(35, 18, 15, 0.12);
+        0 3px 9px rgba(0, 0, 0, 0.3),
+        inset 0 0 10px rgba(255, 255, 255, 0.015);
 
     transition:
         border-color 0.18s ease,
@@ -234,44 +308,56 @@
 }
 
 
-/* 悬停 */
+/* ==================================================
+   悬停
+================================================== */
 
 .home-settings__option:hover {
-    background: #FFFCF5;
+    background:
+        linear-gradient(
+            110deg,
+            #252020 0%,
+            #171717 100%
+        );
 
-    border-color: #C9A45C;
+    border-color: var(--settings-gold);
+    border-left-color: var(--settings-yellow);
 
     box-shadow:
-        0 4px 12px rgba(35, 18, 15, 0.16),
-        0 0 5px rgba(201, 164, 92, 0.12);
+        0 4px 14px rgba(0, 0, 0, 0.4),
+        0 0 10px rgba(0, 200, 200, 0.08);
 
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 
 
-/* 点击 */
+/* ==================================================
+   点击
+================================================== */
 
 .home-settings__option:active {
-    background: #EDE5D5;
+    background: #0B0B0B;
 
     transform: translateY(0);
 
     box-shadow:
-        0 1px 4px rgba(35, 18, 15, 0.12);
+        inset 0 2px 5px rgba(0, 0, 0, 0.4);
 }
 
 
-/* 键盘焦点 */
+/* ==================================================
+   键盘焦点
+================================================== */
 
 .home-settings__option:focus-visible {
-    outline: 2px solid #E5C47B;
+    outline: 2px solid var(--settings-cyan);
     outline-offset: 3px;
 }
 
 
 /* ==================================================
    SVG 图标
-   浅金色图案 + 玄黑背景
+   明黄色图案 + 玄黑背景
 ================================================== */
 
 .home-settings__option-icon {
@@ -288,15 +374,23 @@
 
     padding: 10px;
 
-    background: #24201D;
-    color: #D8B66A;
+    background:
+        linear-gradient(
+            145deg,
+            #181818,
+            #080808
+        );
 
-    border: 1px solid #A88A50;
-    border-radius: 9px;
+    color: var(--settings-yellow);
+
+    border: 1px solid var(--settings-gold);
+    border-radius: 8px;
 
     box-shadow:
-        inset 0 0 5px rgba(216, 182, 106, 0.08);
+        inset 0 0 8px rgba(255, 215, 0, 0.08),
+        0 2px 5px rgba(0, 0, 0, 0.35);
 }
+
 
 .home-settings__option-icon svg {
     display: block;
@@ -308,6 +402,7 @@
 
     stroke: currentColor;
     stroke-width: 1.8;
+
     stroke-linecap: round;
     stroke-linejoin: round;
 }
@@ -326,18 +421,24 @@
     flex: 1;
 }
 
+
 .home-settings__option-title {
-    color: #285C59 !important;
+    color: var(--settings-cyan) !important;
 
     font-size: 16px;
     font-weight: 700;
-    line-height: 1.5;
 
-    letter-spacing: 0.5px;
+    line-height: 1.5;
+    letter-spacing: 0.8px;
+
+    text-shadow:
+        0 0 7px rgba(0, 200, 200, 0.12);
 }
 
 
-/* 隐藏介绍文字 */
+/* ==================================================
+   隐藏介绍文字
+================================================== */
 
 .home-settings__option-description {
     display: none !important;
@@ -371,6 +472,7 @@ body.home-settings-open {
     .home-settings__title,
     #home-settings-title {
         font-size: 20px;
+        letter-spacing: 2px;
     }
 
     .home-settings__header {
@@ -417,4 +519,5 @@ body.home-settings-open {
     .home-settings__close {
         transition: none;
     }
+
 }
