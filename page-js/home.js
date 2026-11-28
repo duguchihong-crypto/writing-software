@@ -3,8 +3,8 @@
    文件：page-js/home.js
 
    功能：
-   1. 书籍与分组统一显示在 #shelf-list
-   2. 支持书籍和分组混合排列
+   1. 书籍与分组统一显示
+   2. 书籍与分组混合排列
    3. 书籍独立打开、改名、删除
    4. 分组独立改名、删除
    5. 全局浮动操作菜单
@@ -13,7 +13,7 @@
    8. 监听本地存储变化及跨页面同步
    9. 保留书籍封面和旧版封面读取
    10. 根据实际卡片数量判断空书架
-   11. 保留原有公开接口
+   11. 保留 WritingHome 公开接口
    12. 不修改或清除原有数据
    13. 分组独立读取与容错
    14. 分组卡片 DOM 诊断
@@ -47,13 +47,19 @@
 
     const STATE = {
         renderScheduled: false,
+        rendering: false,
         requestId: 0,
 
         activeMenuContext: null,
         activeMenuTrigger: null,
 
         bookListenerRegistered: false,
-        groupListenerRegistered: false
+        groupListenerRegistered: false,
+
+        initialized: false,
+
+        books: [],
+        groups: []
     };
 
 
@@ -136,7 +142,7 @@
             STORAGE_FULL: "浏览器存储空间不足，请更换较小的封面图片后重试。",
             STORAGE_UNAVAILABLE: "浏览器存储不可用，请检查浏览器设置。",
             STORAGE_WRITE_FAILED: "保存失败，请检查浏览器存储空间后重试。",
-            INVALID_DATABASE: "书籍数据格式异常。请勿清除数据，应先检查存储内容。"
+            INVALID_DATABASE: "数据格式异常，请勿清除数据，应先检查存储内容。"
         };
 
         if (error.code && messages[error.code]) {
@@ -162,6 +168,7 @@
         return Boolean(
             book &&
             typeof book === "object" &&
+            !Array.isArray(book) &&
             book.id !== undefined &&
             book.id !== null &&
             String(book.id).trim() !== ""
@@ -227,6 +234,31 @@
     }
 
 
+    function normalizeArray(value) {
+        if (Array.isArray(value)) {
+            return value;
+        }
+
+        if (
+            value &&
+            typeof value === "object" &&
+            Array.isArray(value.books)
+        ) {
+            return value.books;
+        }
+
+        if (
+            value &&
+            typeof value === "object" &&
+            Array.isArray(value.groups)
+        ) {
+            return value.groups;
+        }
+
+        return [];
+    }
+
+
     /* ==================================================
        四、统一刷新调度
     ================================================== */
@@ -246,6 +278,7 @@
 
         schedule(function () {
             STATE.renderScheduled = false;
+
             renderShelf();
         });
     }
@@ -291,7 +324,10 @@
 
             if (legacyData && book && book.id != null) {
                 const covers = JSON.parse(legacyData);
-                const entry = covers ? covers[book.id] : null;
+
+                const entry = covers
+                    ? covers[book.id]
+                    : null;
 
                 if (
                     entry &&
@@ -1038,9 +1074,6 @@
         const groupName = getGroupName(group);
         const groupId = getGroupId(group);
 
-        // 有真实 ID 时使用真实 ID。
-        // 没有 ID 时使用临时 DOM 标识，保证卡片仍然显示。
-
         if (groupId !== null) {
             setCardIdentity(card, "group", groupId);
 
@@ -1055,7 +1088,7 @@
             card.dataset.invalidId = "true";
 
             console.warn(
-                "[WritingHome] 分组缺少有效 ID，暂时无法操作。",
+                "[WritingHome] 分组缺少有效 ID。",
                 group
             );
         }
@@ -1063,7 +1096,6 @@
         const cover = document.createElement("div");
 
         cover.className = "home-group-card__cover";
-
         cover.setAttribute("aria-hidden", "true");
 
         const name = document.createElement("h3");
@@ -1074,7 +1106,267 @@
         card.appendChild(cover);
         card.appendChild(name);
 
-        // 只有真实 ID 才提供改名和删除菜单。
-
         if (groupId !== null) {
-            card
+            card.appendChild(
+                createMenuButton("group", groupId, groupName)
+            );
+        }
+
+        return card;
+    }
+
+
+    /* ==================================================
+       十五、读取书籍数据
+    ================================================== */
+
+    async function readBooks() {
+        const storage = window.WritingStorage;
+
+        if (
+            !storage ||
+            typeof storage.getBooks !== "function"
+        ) {
+            console.error(
+                "[WritingHome] WritingStorage.getBooks 不可用。"
+            );
+
+            return [];
+        }
+
+        try {
+            const result = await Promise.resolve(
+                storage.getBooks()
+            );
+
+            const books = normalizeArray(result);
+
+            return books.filter(isValidBook);
+
+        } catch (error) {
+            console.error(
+                "[WritingHome] 读取书籍失败。",
+                error
+            );
+
+            return [];
+        }
+    }
+
+
+    /* ==================================================
+       十六、读取分组数据
+    ================================================== */
+
+    async function readGroups() {
+        const storage = getGroupsStorage();
+
+        if (
+            !storage ||
+            typeof storage.getGroups !== "function"
+        ) {
+            console.warn(
+                "[WritingHome] 分组存储接口不可用。"
+            );
+
+            return [];
+        }
+
+        try {
+            const result = await Promise.resolve(
+                storage.getGroups()
+            );
+
+            const groups = normalizeArray(result);
+
+            return groups.filter(isValidGroup);
+
+        } catch (error) {
+            console.error(
+                "[WritingHome] 读取分组失败。",
+                error
+            );
+
+            return [];
+        }
+    }
+
+
+    /* ==================================================
+       十七、空书架状态
+    ================================================== */
+
+    function updateEmptyState(cardCount) {
+        const hasCards = Number(cardCount) > 0;
+
+        if (elements.emptyState) {
+            elements.emptyState.hidden = hasCards;
+        }
+
+        if (elements.shelfContent) {
+            elements.shelfContent.hidden = !hasCards;
+        }
+
+        if (elements.shelfCount) {
+            elements.shelfCount.textContent = String(cardCount);
+        }
+    }
+
+
+    /* ==================================================
+       十八、更新布局模式
+    ================================================== */
+
+    function refreshLayout() {
+        if (
+            window.WritingHomeGrid &&
+            typeof window.WritingHomeGrid.refresh === "function"
+        ) {
+            try {
+                window.WritingHomeGrid.refresh();
+            } catch (error) {
+                console.warn(
+                    "[WritingHome] 网格模式刷新失败。",
+                    error
+                );
+            }
+        }
+
+        if (
+            window.WritingHomeList &&
+            typeof window.WritingHomeList.refresh === "function"
+        ) {
+            try {
+                window.WritingHomeList.refresh();
+            } catch (error) {
+                console.warn(
+                    "[WritingHome] 列表模式刷新失败。",
+                    error
+                );
+            }
+        }
+    }
+
+
+    /* ==================================================
+       十九、统一渲染书架
+    ================================================== */
+
+    async function renderShelf() {
+        if (!elements.shelfList) {
+            console.error(
+                "[WritingHome] 找不到 #shelf-list。"
+            );
+
+            return;
+        }
+
+        const currentRequestId = ++STATE.requestId;
+
+        STATE.rendering = true;
+
+        const results = await Promise.all([
+            readBooks(),
+            readGroups()
+        ]);
+
+        if (currentRequestId !== STATE.requestId) {
+            return;
+        }
+
+        const books = results[0];
+        const groups = results[1];
+
+        STATE.books = books;
+        STATE.groups = groups;
+
+        const fragment = document.createDocumentFragment();
+
+        let groupIndex = 0;
+
+        // 先添加分组。
+        groups.forEach(function (group) {
+            try {
+                const card = createGroupCard(
+                    group,
+                    groupIndex++
+                );
+
+                fragment.appendChild(card);
+
+            } catch (error) {
+                console.error(
+                    "[WritingHome] 创建分组卡片失败。",
+                    group,
+                    error
+                );
+            }
+        });
+
+        // 再添加书籍。
+        books.forEach(function (book) {
+            try {
+                const card = createBookCard(book);
+
+                fragment.appendChild(card);
+
+            } catch (error) {
+                console.error(
+                    "[WritingHome] 创建书籍卡片失败。",
+                    book,
+                    error
+                );
+            }
+        });
+
+        // 统一替换页面中的卡片。
+        elements.shelfList.replaceChildren(fragment);
+
+        // 以真实 DOM 卡片数量判断空书架。
+        const actualCardCount =
+            elements.shelfList.querySelectorAll(
+                ".shelf-card, .home-group-card"
+            ).length;
+
+        updateEmptyState(actualCardCount);
+
+        // 刷新网格和列表布局。
+        refreshLayout();
+
+        // 诊断信息。
+        console.info("[WritingHome] 书架渲染完成。", {
+            books: books.length,
+            groups: groups.length,
+            cards: actualCardCount
+        });
+
+        STATE.rendering = false;
+    }
+
+
+    /* ==================================================
+       二十、独立分组渲染接口
+    ================================================== */
+
+    async function renderGroups() {
+        scheduleRender();
+    }
+
+
+    /* ==================================================
+       二十一、存储变化监听
+    ================================================== */
+
+    function registerBookListener() {
+        if (STATE.bookListenerRegistered) {
+            return;
+        }
+
+        const storage = window.WritingStorage;
+
+        if (
+            storage &&
+            typeof storage.onChange === "function"
+        ) {
+            try {
+               
