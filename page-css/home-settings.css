@@ -2,15 +2,15 @@
    首页设置弹窗
    文件：page-css/home-settings.css
 
-   仅控制设置窗口，不修改书架卡片样式。
-   设置选项：书籍排序、网格模式、列表模式。
+   设置选项：书架排序、网格模式、列表模式。
+   图标采用底部导航栏的 SVG 线条风格。
    ================================================== */
 
 
 /* 隐藏状态 */
 
 .home-settings[hidden] {
-  display: none !important;
+    display: none !important;
 }
 
 
@@ -19,27 +19,27 @@
    ================================================== */
 
 .home-settings {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-  padding: 20px;
+    padding: 20px;
 
-  opacity: 0;
-  visibility: hidden;
+    opacity: 0;
+    visibility: hidden;
 
-  transition:
-    opacity 0.2s ease,
-    visibility 0.2s ease;
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
 }
 
 .home-settings.is-open {
-  opacity: 1;
-  visibility: visible;
+    opacity: 1;
+    visibility: visible;
 }
 
 
@@ -48,13 +48,13 @@
    ================================================== */
 
 .home-settings__backdrop {
-  position: absolute;
-  inset: 0;
+    position: absolute;
+    inset: 0;
 
-  background: rgba(20, 16, 16, 0.62);
+    background: rgba(20, 16, 16, 0.62);
 
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
 }
 
 
@@ -63,34 +63,34 @@
    ================================================== */
 
 .home-settings__panel {
-  position: relative;
-  z-index: 1;
+    position: relative;
+    z-index: 1;
 
-  width: 100%;
-  max-width: 420px;
-  max-height: min(80vh, 620px);
+    width: 100%;
+    max-width: 420px;
+    max-height: min(80vh, 620px);
 
-  overflow-y: auto;
+    overflow-y: auto;
 
-  padding: 26px;
+    padding: 26px;
 
-  background: #f8f3e8;
-  color: #27211d;
+    background: #f8f3e8;
+    color: #27211d;
 
-  border: 1px solid #c7a45c;
-  border-radius: 12px;
+    border: 1px solid #c7a45c;
+    border-radius: 12px;
 
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.3),
-    inset 0 0 0 4px rgba(199, 164, 92, 0.12);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        inset 0 0 0 4px rgba(199, 164, 92, 0.12);
 
-  transform: translateY(12px) scale(0.98);
+    transform: translateY(12px) scale(0.98);
 
-  transition: transform 0.2s ease;
+    transition: transform 0.2s ease;
 }
 
 .home-settings.is-open .home-settings__panel {
-  transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1);
 }
 
 
@@ -99,89 +99,78 @@
    ================================================== */
 
 .home-settings__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 
-  margin-bottom: 22px;
-  padding-bottom: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
 
-  border-bottom: 1px solid rgba(120, 85, 45, 0.22);
+    border-bottom: 1px solid rgba(120, 85, 45, 0.22);
 }
 
 .home-settings__title,
 #home-settings-title {
-  margin: 0;
+    margin: 0;
 
-  color: #8d2929;
+    color: #8d2929;
 
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 2px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
 
 /* ==================================================
    右上角关闭按钮
-   鲜艳赤色实心方框 + 白色 ×
    ================================================== */
 
 .home-settings__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-  width: 36px;
-  height: 36px;
+    width: 36px;
+    height: 36px;
 
-  flex-shrink: 0;
-  padding: 0;
+    flex-shrink: 0;
+    padding: 0;
 
-  /* 赤色实心背景 */
-  background: #F00020;
-  color: #FFFFFF;
+    background: #F00020;
+    color: #FFFFFF;
 
-  border: 1px solid #F00020;
-  border-radius: 8px;
+    border: 1px solid #F00020;
+    border-radius: 8px;
 
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
 
-  cursor: pointer;
+    cursor: pointer;
 
-  transition:
-    background 0.18s ease,
-    border-color 0.18s ease,
-    box-shadow 0.18s ease;
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
 }
-
-
-/* 鼠标悬停：赤色加深 */
 
 .home-settings__close:hover {
-  background: #C9001B;
-  border-color: #C9001B;
+    background: #C9001B;
+    border-color: #C9001B;
 
-  box-shadow: 0 0 10px rgba(240, 0, 32, 0.4);
+    box-shadow: 0 0 10px rgba(240, 0, 32, 0.4);
 }
-
-
-/* 点击状态 */
 
 .home-settings__close:active {
-  background: #A90017;
-  border-color: #A90017;
-  box-shadow: none;
+    background: #A90017;
+    border-color: #A90017;
+    box-shadow: none;
 }
 
-
-/* 键盘焦点 */
-
 .home-settings__close:focus-visible {
-  outline: 2px solid #F00020;
-  outline-offset: 3px;
+    outline: 2px solid #F00020;
+    outline-offset: 3px;
 }
 
 
@@ -190,94 +179,91 @@
    ================================================== */
 
 .home-settings__options {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 
 /* ==================================================
    单个设置选项
-   仅显示图标和名称
    ================================================== */
 
 .home-settings__option {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
 
-  width: 100%;
-  min-height: 72px;
+    width: 100%;
+    min-height: 72px;
 
-  padding: 13px 15px;
+    padding: 13px 15px;
 
-  border: 1px solid rgba(120, 85, 45, 0.2);
-  border-radius: 10px;
+    border: 1px solid rgba(120, 85, 45, 0.2);
+    border-radius: 10px;
 
-  background: #fffdf7;
-  color: inherit;
+    background: #fffdf7;
+    color: inherit;
 
-  text-align: left;
+    text-align: left;
 
-  cursor: pointer;
+    cursor: pointer;
 
-  transition:
-    border-color 0.18s ease,
-    background 0.18s ease,
-    transform 0.18s ease,
-    box-shadow 0.18s ease;
+    transition:
+        border-color 0.18s ease,
+        background 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
 }
-
-
-/* 鼠标悬停 */
 
 .home-settings__option:hover {
-  border-color: #8d2929;
-  background: #fff8ed;
+    border-color: #8d2929;
+    background: #fff8ed;
 
-  box-shadow: 0 3px 10px rgba(100, 40, 30, 0.08);
+    box-shadow: 0 3px 10px rgba(100, 40, 30, 0.08);
 
-  transform: translateY(-1px);
+    transform: translateY(-1px);
 }
-
-
-/* 点击状态 */
 
 .home-settings__option:active {
-  transform: translateY(0);
-  box-shadow: none;
+    transform: translateY(0);
+    box-shadow: none;
 }
 
-
-/* 键盘焦点 */
-
 .home-settings__option:focus-visible {
-  outline: 2px solid #176b67;
-  outline-offset: 3px;
+    outline: 2px solid #176b67;
+    outline-offset: 3px;
 }
 
 
 /* ==================================================
    选项图标
+   SVG 线条风格，与底部导航栏统一
    ================================================== */
 
 .home-settings__option-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: block;
 
-  width: 46px;
-  height: 46px;
+    width: 46px;
+    height: 46px;
 
-  flex-shrink: 0;
+    flex-shrink: 0;
 
-  border-radius: 9px;
+    padding: 11px;
 
-  background: #f1e5cf;
-  color: #8d2929;
+    border-radius: 9px;
 
-  font-size: 22px;
-  line-height: 1;
+    background: #f1e5cf;
+    color: #8d2929;
+
+    stroke: currentColor;
+    fill: none;
+
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    overflow: visible;
 }
 
 
@@ -286,26 +272,26 @@
    ================================================== */
 
 .home-settings__option-content {
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
 
-  min-width: 0;
-  flex: 1;
+    min-width: 0;
+    flex: 1;
 }
 
 .home-settings__option-title {
-  color: #30251f;
+    color: #30251f;
 
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.5;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
 }
 
 
 /* 兼容旧 HTML：隐藏介绍文字 */
 
 .home-settings__option-description {
-  display: none !important;
+    display: none !important;
 }
 
 
@@ -314,7 +300,7 @@
    ================================================== */
 
 body.home-settings-open {
-  overflow: hidden;
+    overflow: hidden;
 }
 
 
@@ -324,48 +310,46 @@ body.home-settings-open {
 
 @media (max-width: 480px) {
 
-  .home-settings {
-    padding: 14px;
-  }
+    .home-settings {
+        padding: 14px;
+    }
 
-  .home-settings__panel {
-    padding: 20px;
-    border-radius: 10px;
-  }
+    .home-settings__panel {
+        padding: 20px;
+        border-radius: 10px;
+    }
 
-  .home-settings__title,
-  #home-settings-title {
-    font-size: 20px;
-  }
+    .home-settings__title,
+    #home-settings-title {
+        font-size: 20px;
+    }
 
-  .home-settings__header {
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-  }
+    .home-settings__header {
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+    }
 
-  .home-settings__option {
-    min-height: 66px;
-    padding: 11px 12px;
-    gap: 12px;
-  }
+    .home-settings__option {
+        min-height: 66px;
+        padding: 11px 12px;
+        gap: 12px;
+    }
 
-  .home-settings__option-icon {
-    width: 42px;
-    height: 42px;
+    .home-settings__option-icon {
+        width: 42px;
+        height: 42px;
+        padding: 10px;
+    }
 
-    font-size: 20px;
-  }
+    .home-settings__option-title {
+        font-size: 15px;
+    }
 
-  .home-settings__option-title {
-    font-size: 15px;
-  }
-
-  .home-settings__close {
-    width: 34px;
-    height: 34px;
-
-    font-size: 26px;
-  }
+    .home-settings__close {
+        width: 34px;
+        height: 34px;
+        font-size: 26px;
+    }
 }
 
 
@@ -375,11 +359,11 @@ body.home-settings-open {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .home-settings,
-  .home-settings__panel,
-  .home-settings__option,
-  .home-settings__close {
-    transition: none;
-  }
+    .home-settings,
+    .home-settings__panel,
+    .home-settings__option,
+    .home-settings__close {
+        transition: none;
+    }
 
 }
