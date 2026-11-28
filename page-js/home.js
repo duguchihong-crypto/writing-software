@@ -1325,3 +1325,125 @@
         ) {
             try {
                
+                storage.onChange(function () {
+                    scheduleRender();
+                });
+
+                STATE.bookListenerRegistered = true;
+
+            } catch (error) {
+                console.error(
+                    "[WritingHome] 注册书籍变化监听失败。",
+                    error
+                );
+            }
+        }
+
+        // 监听其他页面对书籍数据的修改。
+        window.addEventListener(
+            "writing-storage-change",
+            scheduleRender
+        );
+
+        // 监听浏览器其他标签页的存储变化。
+        window.addEventListener("storage", function (event) {
+            if (
+                event.key === "writing-software-books" ||
+                event.key === "writing-software-book-covers"
+            ) {
+                scheduleRender();
+            }
+        });
+    }
+
+    /* ==================================================
+       二十二、分组变化监听
+    ================================================== */
+
+    function registerGroupListener() {
+        if (STATE.groupListenerRegistered) {
+            return;
+        }
+
+        const storage = getGroupsStorage();
+
+        if (
+            storage &&
+            typeof storage.onChange === "function"
+        ) {
+            try {
+                storage.onChange(function () {
+                    scheduleRender();
+                });
+
+            } catch (error) {
+                console.error(
+                    "[WritingHome] 注册分组变化监听失败。",
+                    error
+                );
+            }
+        }
+
+        window.addEventListener(
+            "writing-groups-change",
+            scheduleRender
+        );
+
+        window.addEventListener("storage", function (event) {
+            if (event.key === "writing-software-groups") {
+                scheduleRender();
+            }
+        });
+
+        STATE.groupListenerRegistered = true;
+    }
+
+    /* ==================================================
+       二十三、页面初始化
+    ================================================== */
+
+    function init() {
+        if (STATE.initialized) {
+            return;
+        }
+
+        STATE.initialized = true;
+
+        if (!elements.shelfList) {
+            console.error(
+                "[WritingHome] 初始化失败：找不到书架容器。"
+            );
+
+            return;
+        }
+
+        registerBookListener();
+        registerGroupListener();
+
+        // 首次进入首页时读取并显示书籍和分组。
+        renderShelf();
+
+        console.info("[WritingHome] 首页初始化完成。");
+    }
+
+    /* ==================================================
+       二十四、公开接口
+    ================================================== */
+
+    window.WritingHome = {
+        render: scheduleRender,
+
+        renderGroups: renderGroups,
+
+        openBook: openBook,
+
+        closeActionMenu: closeActionMenu
+    };
+
+    /* ==================================================
+       二十五、启动
+    ================================================== */
+
+    init();
+
+})();
