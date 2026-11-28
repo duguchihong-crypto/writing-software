@@ -2,9 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="theme-color" content="#9E2428">
 
     <meta
@@ -31,7 +29,7 @@
     <link rel="stylesheet" href="./page-css/home-grid.css">
     <link rel="stylesheet" href="./page-css/home-list.css">
 
-    <!-- 首页分组卡片样式：放在其他首页样式之后 -->
+    <!-- 首页分组卡片样式 -->
     <link rel="stylesheet" href="./page-css/home-group-cards.css">
 
     <!-- 公共功能 -->
@@ -116,6 +114,7 @@
 
     </header>
 
+
     <!-- 页面主体 -->
     <main class="app-main" id="app-main">
 
@@ -159,7 +158,8 @@
 
             </section>
 
-            <!-- 统一书架：分组和书籍共用 -->
+
+            <!-- 统一书架 -->
             <section
                 class="shelf-content"
                 id="shelf-content"
@@ -180,6 +180,7 @@
         </section>
 
     </main>
+
 
     <!-- 底部导航 -->
     <footer class="app-footer" id="app-footer">
@@ -215,6 +216,7 @@
 
             </a>
 
+
             <a
                 class="bottom-nav__item"
                 href="./pages/tools.html"
@@ -244,6 +246,7 @@
         </nav>
 
     </footer>
+
 
     <!-- 书架设置弹窗 -->
     <div
@@ -287,20 +290,40 @@
 
             </header>
 
+
+            <!-- 设置选项 -->
             <div class="home-settings__options">
 
-                <!-- 统一排序 -->
+                <!-- 书架排序 -->
                 <button
                     class="home-settings__option"
                     type="button"
                     data-settings-action="sort"
                 >
-                    <span class="home-settings__option-icon" aria-hidden="true">↕</span>
+
+                    <svg
+                        class="home-settings__option-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M12 4v16"></path>
+                        <path d="m7 9 5-5 5 5"></path>
+                        <path d="m7 15 5 5 5-5"></path>
+                    </svg>
 
                     <span class="home-settings__option-content">
-                        <span class="home-settings__option-title">排序</span>
+                        <span class="home-settings__option-title">
+                            书架排序
+                        </span>
                     </span>
+
                 </button>
+
 
                 <!-- 网格模式 -->
                 <button
@@ -309,12 +332,31 @@
                     data-settings-action="grid"
                     aria-pressed="false"
                 >
-                    <span class="home-settings__option-icon" aria-hidden="true">▦</span>
+
+                    <svg
+                        class="home-settings__option-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <rect x="3.5" y="3.5" width="7" height="7" rx="1"></rect>
+                        <rect x="13.5" y="3.5" width="7" height="7" rx="1"></rect>
+                        <rect x="3.5" y="13.5" width="7" height="7" rx="1"></rect>
+                        <rect x="13.5" y="13.5" width="7" height="7" rx="1"></rect>
+                    </svg>
 
                     <span class="home-settings__option-content">
-                        <span class="home-settings__option-title">网格模式</span>
+                        <span class="home-settings__option-title">
+                            网格模式
+                        </span>
                     </span>
+
                 </button>
+
 
                 <!-- 列表模式 -->
                 <button
@@ -323,11 +365,31 @@
                     data-settings-action="list"
                     aria-pressed="false"
                 >
-                    <span class="home-settings__option-icon" aria-hidden="true">☰</span>
+
+                    <svg
+                        class="home-settings__option-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="4.5" cy="6" r="1"></circle>
+                        <circle cx="4.5" cy="12" r="1"></circle>
+                        <circle cx="4.5" cy="18" r="1"></circle>
+                        <path d="M9 6h11"></path>
+                        <path d="M9 12h11"></path>
+                        <path d="M9 18h11"></path>
+                    </svg>
 
                     <span class="home-settings__option-content">
-                        <span class="home-settings__option-title">列表模式</span>
+                        <span class="home-settings__option-title">
+                            列表模式
+                        </span>
                     </span>
+
                 </button>
 
             </div>
