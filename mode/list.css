@@ -5,26 +5,39 @@
    功能：
    1. 书籍和分组共用一个列表
    2. 每行一个书籍或分组
-   3. 封面和名称横向排列
+   3. 书籍和分组封面与名称横向排列
    4. 书籍显示简介及相关信息
    5. 保留书籍和分组操作菜单
    6. 不修改书籍及分组数据
+
+   职责：
+   - 本文件只负责书籍和分组的列表布局。
+   - 书籍列表内容样式由本文件管理。
+   - 分组卡片外观由 home-group-cards.css 管理。
+   - 不负责网格模式。
 ========================================================= */
 
 
 /* =========================================================
-   1. 统一列表容器
+   一、统一列表容器
 ========================================================= */
 
 #shelf-list.shelf-list--list {
+
     display: flex !important;
+
     flex-direction: column !important;
+
     align-items: stretch !important;
+
     gap: 12px !important;
 
     width: 100% !important;
+
     min-width: 0 !important;
     max-width: 100% !important;
+
+    height: auto !important;
 
     margin: 0 !important;
     padding: 0 !important;
@@ -34,18 +47,23 @@
 
 
 /* =========================================================
-   2. 书籍卡片
+   二、书籍卡片
 ========================================================= */
 
 #shelf-list.shelf-list--list > .shelf-card {
+
     position: relative !important;
 
     display: flex !important;
+
     flex-direction: row !important;
+
     align-items: flex-start !important;
+
     gap: 12px !important;
 
     width: 100% !important;
+
     min-width: 0 !important;
     max-width: 100% !important;
 
@@ -60,23 +78,35 @@
 }
 
 
-/* 书籍打开区域 */
+/* =========================================================
+   三、书籍打开区域
+========================================================= */
 
 #shelf-list.shelf-list--list .shelf-card__open {
+
+    position: relative !important;
+
     display: flex !important;
+
     flex-direction: row !important;
+
     align-items: flex-start !important;
+
     gap: 12px !important;
 
     flex: 1 1 auto !important;
 
     width: 100% !important;
+
     min-width: 0 !important;
     max-width: 100% !important;
 
     height: auto !important;
 
+    margin: 0 !important;
     padding: 0 !important;
+
+    overflow: visible !important;
 
     text-align: left !important;
 
@@ -84,25 +114,31 @@
 }
 
 
-/* 书籍封面 */
+/* =========================================================
+   四、书籍封面
+========================================================= */
 
-#shelf-list.shelf-list--list .shelf-card__cover,
-#shelf-list.shelf-list--list .shelf-card__cover--default {
+#shelf-list.shelf-list--list .shelf-card__cover {
+
     position: relative !important;
 
     display: flex !important;
+
     flex: 0 0 76px !important;
 
     width: 76px !important;
+
     min-width: 76px !important;
     max-width: 76px !important;
 
     height: 102px !important;
+
     min-height: 102px !important;
 
     aspect-ratio: 3 / 4 !important;
 
     margin: 0 !important;
+    padding: 0 !important;
 
     overflow: hidden !important;
 
@@ -110,42 +146,58 @@
 }
 
 
-/* 上传的封面图片 */
+/* =========================================================
+   五、上传的书籍封面图片
+========================================================= */
 
 #shelf-list.shelf-list--list .shelf-card__cover img,
 #shelf-list.shelf-list--list .shelf-card__cover-image {
+
     position: absolute !important;
+
     inset: 0 !important;
 
     display: block !important;
 
     width: 100% !important;
     height: 100% !important;
+
     max-width: 100% !important;
 
     object-fit: cover !important;
+
     object-position: center !important;
+
+    box-sizing: border-box !important;
 }
 
 
-/* 默认封面装饰 */
+/* =========================================================
+   六、默认封面装饰
+========================================================= */
 
 #shelf-list.shelf-list--list .shelf-card__cover-decoration,
 #shelf-list.shelf-list--list .shelf-card__cover-character,
 #shelf-list.shelf-list--list .shelf-card__cover-title {
+
     max-width: 100% !important;
+
     overflow: hidden !important;
 }
 
 
-/* 书籍信息区域 */
+/* =========================================================
+   七、书籍信息区域
+========================================================= */
 
 #shelf-list.shelf-list--list .shelf-card__body {
+
     display: block !important;
 
     flex: 1 1 auto !important;
 
     width: auto !important;
+
     min-width: 0 !important;
     max-width: 100% !important;
 
@@ -164,12 +216,16 @@
 }
 
 
-/* 书名 */
+/* =========================================================
+   八、书名
+========================================================= */
 
 #shelf-list.shelf-list--list .shelf-card__title {
+
     display: block !important;
 
     width: 100% !important;
+
     min-width: 0 !important;
     max-width: 100% !important;
 
@@ -179,17 +235,22 @@
     padding: 0 !important;
 
     overflow-wrap: anywhere !important;
+
     word-break: break-word !important;
+
     white-space: normal !important;
 
     text-align: left !important;
 
     -webkit-line-clamp: unset !important;
+
     -webkit-box-orient: initial !important;
 }
 
 
-/* 简介及书籍信息 */
+/* =========================================================
+   九、简介及书籍信息
+========================================================= */
 
 #shelf-list.shelf-list--list .shelf-card__description,
 #shelf-list.shelf-list--list .shelf-card__meta,
@@ -197,37 +258,51 @@
 #shelf-list.shelf-list--list .shelf-card__updated-at,
 #shelf-list.shelf-list--list .shelf-card__author,
 #shelf-list.shelf-list--list .shelf-card__footer {
+
     display: block !important;
 
     max-width: 100% !important;
 
     overflow-wrap: anywhere !important;
+
+    box-sizing: border-box !important;
 }
 
 
-/* 书籍操作按钮 */
+/* =========================================================
+   十、书籍操作按钮
+========================================================= */
 
 #shelf-list.shelf-list--list .shelf-card__menu-button {
+
     position: absolute !important;
+
     z-index: 10 !important;
 
     top: 6px !important;
     right: 6px !important;
 
     display: inline-flex !important;
+
     align-items: center !important;
     justify-content: center !important;
 
     width: 30px !important;
     height: 30px !important;
+
+    box-sizing: border-box !important;
 }
 
 
-/* 避免书籍内部内容撑破布局 */
+/* =========================================================
+   十一、书籍内部防溢出
+========================================================= */
 
 #shelf-list.shelf-list--list .shelf-card__open > *,
 #shelf-list.shelf-list--list .shelf-card__body > * {
+
     min-width: 0 !important;
+
     max-width: 100% !important;
 
     box-sizing: border-box !important;
@@ -235,18 +310,24 @@
 
 
 /* =========================================================
-   3. 分组卡片
+   十二、分组卡片列表布局
+   只负责排列，不负责外观。
 ========================================================= */
 
 #shelf-list.shelf-list--list > .home-group-card {
+
     position: relative !important;
 
     display: flex !important;
+
     flex-direction: row !important;
+
     align-items: center !important;
+
     gap: 12px !important;
 
     width: 100% !important;
+
     min-width: 0 !important;
     max-width: 100% !important;
 
@@ -261,23 +342,33 @@
 }
 
 
-/* 分组封面 */
+/* =========================================================
+   十三、分组封面布局
+   颜色、边框由 home-group-cards.css 管理。
+========================================================= */
 
 #shelf-list.shelf-list--list .home-group-card__cover {
+
     position: relative !important;
 
-    display: flex !important;
+    display: block !important;
+
     flex: 0 0 64px !important;
 
     width: 64px !important;
+
     min-width: 64px !important;
     max-width: 64px !important;
 
     height: 85px !important;
 
+    min-height: 85px !important;
+
     aspect-ratio: 3 / 4 !important;
 
     margin: 0 !important;
+
+    padding: 0 !important;
 
     overflow: hidden !important;
 
@@ -285,20 +376,30 @@
 }
 
 
-/* 分组名称 */
+/* =========================================================
+   十四、分组名称布局
+   颜色、字体、背景由 home-group-cards.css 管理。
+========================================================= */
 
 #shelf-list.shelf-list--list .home-group-card__name {
+
     display: block !important;
+
+    position: static !important;
 
     flex: 1 1 auto !important;
 
     width: auto !important;
+
     min-width: 0 !important;
     max-width: 100% !important;
+
+    height: auto !important;
 
     margin: 0 !important;
 
     overflow-wrap: anywhere !important;
+
     word-break: break-word !important;
 
     text-align: left !important;
@@ -307,29 +408,54 @@
 }
 
 
-/* 分组操作按钮 */
+/* =========================================================
+   十五、分组操作按钮
+========================================================= */
 
 #shelf-list.shelf-list--list .home-group-card__menu-button {
+
     position: absolute !important;
+
     z-index: 10 !important;
 
     top: 6px !important;
     right: 6px !important;
 
     display: inline-flex !important;
+
     align-items: center !important;
     justify-content: center !important;
 
     width: 30px !important;
     height: 30px !important;
+
+    box-sizing: border-box !important;
 }
 
 
-/* 避免分组内部内容撑破布局 */
+/* =========================================================
+   十六、分组内部防溢出
+========================================================= */
 
 #shelf-list.shelf-list--list > .home-group-card > * {
+
     min-width: 0 !important;
+
     max-width: 100% !important;
 
     box-sizing: border-box !important;
+}
+
+
+/* =========================================================
+   十七、减少动态效果
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #shelf-list.shelf-list--list > .shelf-card,
+    #shelf-list.shelf-list--list > .home-group-card {
+
+        transition: none !important;
+    }
 }
