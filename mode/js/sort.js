@@ -11,6 +11,7 @@
    6. 刷新后恢复排序
    7. 不修改书籍和分组数据库
    8. 不覆盖旧版排序记录
+   9. 支持首页重新渲染后恢复排序
    ========================================================= */
 
 (function () {
@@ -718,11 +719,21 @@
 
     restoreWhenReady();
 
-    // 保留原有公开接口。
+    // 公开排序接口。
     window.WritingHomeSort = Object.freeze({
       start: startSorting,
       save: saveSorting,
       cancel: cancelSorting,
+
+      // 新增：供 home.js 在重新渲染后恢复排序。
+      refresh: function () {
+        // 排序过程中不刷新，避免打乱正在进行的操作。
+        if (STATE.sorting) {
+          return;
+        }
+
+        applySavedOrder();
+      },
 
       isSorting: function () {
         return STATE.sorting;
