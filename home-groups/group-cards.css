@@ -106,3 +106,8 @@
         font-size: 11px !important;
     }
 }
+#shelf-list > .home-group-card > .home-group-card__cover {
+    background: #ff00ff !important;
+    border: 5px solid red !important;
+    min-height: 120px !important;
+}
