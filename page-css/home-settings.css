@@ -1,11 +1,8 @@
 /* ==================================================
    首页设置弹窗
    文件：page-css/home-settings.css
-
-   设置选项：书架排序、网格模式、列表模式。
-   图标采用底部导航栏的 SVG 线条风格。
-   ================================================== */
-
+   配色：黑色 + 黄色 + 青色
+================================================== */
 
 /* 隐藏状态 */
 
@@ -13,10 +10,9 @@
     display: none !important;
 }
 
-
 /* ==================================================
    弹窗外层
-   ================================================== */
+================================================== */
 
 .home-settings {
     position: fixed;
@@ -42,25 +38,23 @@
     visibility: visible;
 }
 
-
 /* ==================================================
    背景遮罩
-   ================================================== */
+================================================== */
 
 .home-settings__backdrop {
     position: absolute;
     inset: 0;
 
-    background: rgba(20, 16, 16, 0.62);
+    background: rgba(0, 0, 0, 0.78);
 
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
 }
-
 
 /* ==================================================
    弹窗主体
-   ================================================== */
+================================================== */
 
 .home-settings__panel {
     position: relative;
@@ -74,15 +68,15 @@
 
     padding: 26px;
 
-    background: #f8f3e8;
-    color: #27211d;
+    background: #151515;
+    color: #00BFC1;
 
-    border: 1px solid #c7a45c;
+    border: 1px solid #8C762B;
     border-radius: 12px;
 
     box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.3),
-        inset 0 0 0 4px rgba(199, 164, 92, 0.12);
+        0 20px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 2px rgba(255, 215, 0, 0.06);
 
     transform: translateY(12px) scale(0.98);
 
@@ -93,10 +87,9 @@
     transform: translateY(0) scale(1);
 }
 
-
 /* ==================================================
    标题区域
-   ================================================== */
+================================================== */
 
 .home-settings__header {
     display: flex;
@@ -107,24 +100,23 @@
     margin-bottom: 22px;
     padding-bottom: 16px;
 
-    border-bottom: 1px solid rgba(120, 85, 45, 0.22);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.25);
 }
 
 .home-settings__title,
 #home-settings-title {
     margin: 0;
 
-    color: #8d2929;
+    color: #FFD700;
 
     font-size: 22px;
     font-weight: 700;
     letter-spacing: 2px;
 }
 
-
 /* ==================================================
-   右上角关闭按钮
-   ================================================== */
+   关闭按钮
+================================================== */
 
 .home-settings__close {
     display: inline-flex;
@@ -137,10 +129,10 @@
     flex-shrink: 0;
     padding: 0;
 
-    background: #F00020;
-    color: #FFFFFF;
+    background: #FFD700;
+    color: #111111;
 
-    border: 1px solid #F00020;
+    border: 1px solid #FFD700;
     border-radius: 8px;
 
     font-size: 28px;
@@ -151,32 +143,27 @@
 
     transition:
         background 0.18s ease,
-        border-color 0.18s ease,
-        box-shadow 0.18s ease;
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
 }
 
 .home-settings__close:hover {
-    background: #C9001B;
-    border-color: #C9001B;
-
-    box-shadow: 0 0 10px rgba(240, 0, 32, 0.4);
+    background: #FFE866;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.35);
 }
 
 .home-settings__close:active {
-    background: #A90017;
-    border-color: #A90017;
-    box-shadow: none;
+    transform: scale(0.94);
 }
 
 .home-settings__close:focus-visible {
-    outline: 2px solid #F00020;
+    outline: 2px solid #00BFC1;
     outline-offset: 3px;
 }
 
-
 /* ==================================================
    设置选项列表
-   ================================================== */
+================================================== */
 
 .home-settings__options {
     display: flex;
@@ -184,10 +171,9 @@
     gap: 12px;
 }
 
-
 /* ==================================================
    单个设置选项
-   ================================================== */
+================================================== */
 
 .home-settings__option {
     display: flex;
@@ -199,11 +185,11 @@
 
     padding: 13px 15px;
 
-    border: 1px solid rgba(120, 85, 45, 0.2);
-    border-radius: 10px;
+    background: #202020;
+    color: #00BFC1;
 
-    background: #fffdf7;
-    color: inherit;
+    border: 1px solid #353535;
+    border-radius: 10px;
 
     text-align: left;
 
@@ -216,60 +202,75 @@
         box-shadow 0.18s ease;
 }
 
-.home-settings__option:hover {
-    border-color: #8d2929;
-    background: #fff8ed;
+/* 悬停 */
 
-    box-shadow: 0 3px 10px rgba(100, 40, 30, 0.08);
+.home-settings__option:hover {
+    background: #292929;
+
+    border-color: #FFD700;
+
+    box-shadow:
+        0 3px 12px rgba(255, 215, 0, 0.10);
 
     transform: translateY(-1px);
 }
+
+/* 点击 */
 
 .home-settings__option:active {
     transform: translateY(0);
     box-shadow: none;
 }
 
+/* 键盘焦点 */
+
 .home-settings__option:focus-visible {
-    outline: 2px solid #176b67;
+    outline: 2px solid #00BFC1;
     outline-offset: 3px;
 }
 
-
 /* ==================================================
-   选项图标
-   SVG 线条风格，与底部导航栏统一
-   ================================================== */
+   SVG 图标
+   黄色图案 + 黑色背景
+================================================== */
 
 .home-settings__option-icon {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
 
     width: 46px;
     height: 46px;
 
     flex-shrink: 0;
 
-    padding: 11px;
+    padding: 10px;
 
+    background: #111111;
+    color: #FFD700;
+
+    border: 1px solid rgba(255, 215, 0, 0.35);
     border-radius: 9px;
-
-    background: #f1e5cf;
-    color: #8d2929;
-
-    stroke: currentColor;
-    fill: none;
-
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-
-    overflow: visible;
 }
 
+.home-settings__option-icon svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 
 /* ==================================================
-   选项名称
-   ================================================== */
+   选项文字
+================================================== */
 
 .home-settings__option-content {
     display: flex;
@@ -280,33 +281,30 @@
 }
 
 .home-settings__option-title {
-    color: #30251f;
+    color: #00BFC1 !important;
 
     font-size: 16px;
     font-weight: 700;
     line-height: 1.5;
 }
 
-
-/* 兼容旧 HTML：隐藏介绍文字 */
+/* 隐藏介绍文字 */
 
 .home-settings__option-description {
     display: none !important;
 }
 
-
 /* ==================================================
-   弹窗打开时禁止背景页面滚动
-   ================================================== */
+   禁止背景页面滚动
+================================================== */
 
 body.home-settings-open {
     overflow: hidden;
 }
 
-
 /* ==================================================
-   手机屏幕适配
-   ================================================== */
+   手机适配
+================================================== */
 
 @media (max-width: 480px) {
 
@@ -338,7 +336,7 @@ body.home-settings-open {
     .home-settings__option-icon {
         width: 42px;
         height: 42px;
-        padding: 10px;
+        padding: 9px;
     }
 
     .home-settings__option-title {
@@ -352,10 +350,9 @@ body.home-settings-open {
     }
 }
 
-
 /* ==================================================
    减少动态效果
-   ================================================== */
+================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -365,5 +362,4 @@ body.home-settings-open {
     .home-settings__close {
         transition: none;
     }
-
 }
