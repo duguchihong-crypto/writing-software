@@ -1,18 +1,14 @@
 /* ========================================
 首页分组卡片样式
 
-目标：
-
 1. 分组框与书籍封面保持 3:4 比例
-2. 分组框使用深青色边框
-3. 分组框内部使用淡青色背景
-4. 分组名称显示在框的正下方
-5. 分组名称使用黑色
-6. 分组名称不使用边框和背景框
+2. 深青色边框
+3. 淡青色内部背景
+4. 组名显示在分组框正下方
+5. 组名为黑色
+6. 组名无边框、无背景
 7. 右上角保留 ⋯ 操作菜单
-8. 隐藏旧版“我的分组”标题
-9. 书籍卡片样式不做修改
-10. 分组与书籍统一排列在 #shelf-list
+8. 不修改书籍卡片样式
 ======================================== */
 
 
@@ -27,27 +23,28 @@
 
 
 /* ========================================
-二、分组卡片
+二、分组卡片主体
 ======================================== */
 
 #shelf-list > .home-group-card {
     position: relative;
 
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
 
     width: 100%;
     min-width: 0;
+    height: auto !important;
 
     margin: 0;
     padding: 0;
 
-    border: none !important;
-
     background: transparent !important;
     background-color: transparent !important;
+    background-image: none !important;
 
+    border: none !important;
     box-shadow: none !important;
 
     box-sizing: border-box;
@@ -55,39 +52,32 @@
 
 
 /* ========================================
-三、分组框
-
-外框：深青色
-内部：淡青色
-比例：3:4
+三、分组封面框
 ======================================== */
 
-#shelf-list > .home-group-card .home-group-card__cover {
+#shelf-list > .home-group-card > .home-group-card__cover {
     position: relative;
 
-    display: block;
+    display: block !important;
 
     width: 100% !important;
     height: auto !important;
-
-    min-height: 0;
+    min-height: 0 !important;
 
     aspect-ratio: 3 / 4 !important;
 
-    flex: none;
+    flex: none !important;
 
-    margin: 0;
-    padding: 0;
+    margin: 0 !important;
+    padding: 0 !important;
 
-    background: #DDF1ED !important;
     background-color: #DDF1ED !important;
+    background-image: none !important;
 
     border: 2px solid #176B68 !important;
     border-radius: 0 !important;
 
     box-shadow: none !important;
-
-    background-image: none !important;
 
     box-sizing: border-box;
 
@@ -95,8 +85,18 @@
 }
 
 
+/* 清除封面伪元素 */
+
+#shelf-list > .home-group-card > .home-group-card__cover::before,
+#shelf-list > .home-group-card > .home-group-card__cover::after {
+    display: none !important;
+
+    content: none !important;
+}
+
+
 /* ========================================
-四、隐藏旧版分组复选框
+四、隐藏旧版复选框
 ======================================== */
 
 #shelf-list > .home-group-card .home-group-card__checkbox {
@@ -106,59 +106,66 @@
 
 /* ========================================
 五、分组名称
-
-位置：分组框正下方
-颜色：黑色
-对齐：居中
-无边框、无背景框
 ======================================== */
 
-#shelf-list > .home-group-card .home-group-card__name {
+#shelf-list > .home-group-card > .home-group-card__name {
     position: static !important;
 
-    display: block;
+    display: block !important;
 
-    width: 100%;
-    min-width: 0;
-    height: auto;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
 
-    margin: 0;
+    flex: none !important;
 
-    padding: 5px 2px 2px;
+    margin: 0 !important;
+    padding: 5px 2px 2px !important;
 
-    overflow: hidden;
-
-    color: #222222 !important;
-
-    font-size: 12px;
-    font-weight: 400;
-
-    line-height: 1.4;
-
-    text-align: center;
-
-    text-overflow: ellipsis;
-
-    overflow-wrap: anywhere;
-    white-space: normal;
+    color: #000000 !important;
 
     background: transparent !important;
     background-color: transparent !important;
+    background-image: none !important;
 
     border: none !important;
     border-radius: 0 !important;
 
     box-shadow: none !important;
+    outline: none !important;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    text-align: center;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
 
     box-sizing: border-box;
 }
 
 
+/* 清除名称伪元素 */
+
+#shelf-list > .home-group-card > .home-group-card__name::before,
+#shelf-list > .home-group-card > .home-group-card__name::after {
+    display: none !important;
+
+    content: none !important;
+}
+
+
 /* ========================================
-六、右上角 ⋯ 操作菜单
+六、右上角操作菜单
 ======================================== */
 
-#shelf-list > .home-group-card .home-group-card__menu-button {
+#shelf-list > .home-group-card > .home-group-card__menu-button {
     position: absolute !important;
 
     top: 4px;
@@ -166,7 +173,7 @@
 
     z-index: 10;
 
-    display: flex;
+    display: flex !important;
 
     align-items: center;
     justify-content: center;
@@ -179,7 +186,7 @@
 
 @media (min-width: 600px) {
 
-    #shelf-list > .home-group-card .home-group-card__name {
+    #shelf-list > .home-group-card > .home-group-card__name {
         font-size: 13px;
     }
 
@@ -192,23 +199,8 @@
 
 @media (max-width: 360px) {
 
-    #shelf-list > .home-group-card .home-group-card__name {
+    #shelf-list > .home-group-card > .home-group-card__name {
         font-size: 11px;
     }
 
-}
-
-
-/* ========================================
-九、确保分组框颜色不被伪元素覆盖
-======================================== */
-
-#shelf-list > .home-group-card .home-group-card__cover::before,
-#shelf-list > .home-group-card .home-group-card__cover::after {
-    background: transparent !important;
-    background-color: transparent !important;
-
-    border: none !important;
-
-    box-shadow: none !important;
 }
