@@ -12,18 +12,10 @@
    7. 兼容同步和异步存储
    8. 监听本地存储变化及跨页面同步
    9. 保留书籍封面和旧版封面读取
-  10. 空书架判断同时考虑书籍与分组
-  11. 保留原有公开接口
-  12. 不修改或清除原有数据
-
-   统一卡片标识：
-   书籍：data-item-type="book"
-         data-item-id="书籍ID"
-         data-order-key="book:书籍ID"
-
-   分组：data-item-type="group"
-         data-item-id="分组ID"
-         data-order-key="group:分组ID"
+   10. 空书架判断同时考虑书籍与分组
+   11. 保留原有公开接口
+   12. 不修改或清除原有数据
+   13. 增加分组封面 DOM 诊断
 ====================================================== */
 
 (function () {
@@ -240,8 +232,6 @@
         ) {
             return book.cover;
         }
-
-        // 兼容旧版封面数据，只读取，不修改。
 
         try {
             const legacyData = localStorage.getItem(
@@ -907,8 +897,6 @@
             createMenuButton("book", book.id, title)
         );
 
-        // 图片加载失败时恢复默认封面。
-
         const coverImage = card.querySelector(
             ".shelf-card__cover-image"
         );
@@ -930,6 +918,11 @@
 
     /* ==================================================
        十四、创建分组卡片
+
+       注意：
+       这里只负责创建 DOM。
+       不控制网格或列表布局。
+       不控制书籍卡片。
     ================================================== */
 
     function createGroupCard(group) {
@@ -945,16 +938,18 @@
             card.dataset.groupId = String(groupId);
         }
 
-        card.innerHTML = `
-            <div
-                class="home-group-card__cover"
-                aria-hidden="true"
-            ></div>
+        const cover = document.createElement("div");
 
-            <h3 class="home-group-card__name">
-                ${escapeHTML(groupName)}
-            </h3>
-        `;
+        cover.className = "home-group-card__cover";
+        cover.setAttribute("aria-hidden", "true");
+
+        const name = document.createElement("h3");
+
+        name.className = "home-group-card__name";
+        name.textContent = groupName;
+
+        card.appendChild(cover);
+        card.appendChild(name);
 
         if (groupId !== null) {
             card.appendChild(
@@ -963,6 +958,30 @@
                     groupId,
                     groupName
                 )
+            );
+        }
+
+        // 创建后检查节点是否正确。
+
+        if (
+            !card.querySelector(
+                ":scope > .home-group-card__cover"
+            )
+        ) {
+            console.error(
+                "[WritingHome] 分组封面节点创建失败。",
+                group
+            );
+        }
+
+        if (
+            !card.querySelector(
+                ":scope > .home-group-card__name"
+            )
+        ) {
+            console.error(
+                "[WritingHome] 分组名称节点创建失败。",
+                group
             );
         }
 
@@ -1058,8 +1077,6 @@
             }
         });
 
-        // 新增项目放在末尾，不改变已有项目的相对顺序。
-
         cardMap.forEach(function (card) {
             ordered.push(card);
         });
@@ -1128,8 +1145,6 @@
         groups.forEach(function (group) {
             const groupId = getGroupId(group);
 
-            // 没有有效 ID 的分组无法进行独立管理和排序。
-
             if (groupId === null || String(groupId).trim() === "") {
                 console.warn(
                     "[WritingHome] 跳过没有有效 ID 的分组。",
@@ -1162,16 +1177,38 @@
 
         refreshLayouts();
 
+        // 渲染后检查真实 DOM。
+
+        const renderedGroups = elements.shelfList.querySelectorAll(
+            ":scope > article.home-group-card"
+        );
+
+        const renderedCovers = elements.shelfList.querySelectorAll(
+            ":scope > article.home-group-card > .home-group-card__cover"
+        );
+
         console.info("[WritingHome] 统一书架渲染完成。", {
             bookCount: books.length,
             groupCount: groups.length,
-            totalCount: orderedCards.length
+            totalCount: orderedCards.length,
+            actualGroupCards: renderedGroups.length,
+            actualGroupCovers: renderedCovers.length,
+            shelfList: elements.shelfList
         });
+
+        if (renderedGroups.length !== renderedCovers.length) {
+            console.error(
+                "[WritingHome] 分组卡片数量与封面数量不一致。",
+                {
+                    cards: renderedGroups.length,
+                    covers: renderedCovers.length
+                }
+            );
+        }
     }
 
     /* ==================================================
        二十一、统一刷新书架
-       兼容同步和异步存储。
     ================================================== */
 
     async function renderShelf() {
@@ -1182,8 +1219,6 @@
                 readBooks(),
                 readGroups()
             ]);
-
-            // 忽略较早的读取结果。
 
             if (requestId !== STATE.requestId) {
                 return;
@@ -1201,8 +1236,6 @@
 
         } catch (error) {
             console.error("[WritingHome] 刷新首页失败。", error);
-
-            // 读取失败时不清空现有页面和本地数据。
         }
     }
 
@@ -1327,6 +1360,18 @@
         console.info("[WritingHome] 开始初始化统一书架。");
 
         console.info(
+            "[WritingHome] 当前页面地址：",
+            window.location.href
+        );
+
+        console.info(
+            "[WritingHome] 当前脚本地址：",
+            document.currentScript
+                ? document.currentScript.src
+                : "无法获取"
+        );
+
+        console.info(
             "[WritingHome] WritingStorage 是否存在：",
             Boolean(window.WritingStorage)
         );
@@ -1337,6 +1382,11 @@
                 window.WritingStorage &&
                 typeof window.WritingStorage.getBooks === "function"
             )
+        );
+
+        console.info(
+            "[WritingHome] 分组存储是否可用：",
+            Boolean(getGroupsStorage())
         );
 
         renderShelf();
