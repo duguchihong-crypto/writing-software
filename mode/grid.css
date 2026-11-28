@@ -6,12 +6,13 @@
    1. 书籍与分组共用一个网格容器
    2. 每行固定三项
    3. 书籍和分组宽度统一
-   4. 书籍封面固定 3:4
+   4. 书籍与分组封面固定 3:4
    5. 图片完整显示，不裁切、不拉伸
    6. 无封面时默认图案铺满封面框
    7. 只显示书籍封面和书名
    8. 书籍操作菜单正常显示
-   9. 适配手机、平板和电脑
+   9. 分组名称位于封面正下方
+   10. 适配手机、平板和电脑
 
    职责：
    - 本文件负责书籍和分组的网格布局。
@@ -34,21 +35,27 @@ html.home-grid-enabled #shelf-list,
         repeat(3, minmax(0, 1fr)) !important;
 
     grid-auto-flow: row !important;
+
     grid-auto-rows: auto !important;
 
     align-items: start !important;
+
     justify-items: stretch !important;
 
     gap: 6px !important;
 
     width: 100% !important;
+
     min-width: 0 !important;
+
     max-width: 100% !important;
 
     height: auto !important;
+
     min-height: 0 !important;
 
     margin: 0 !important;
+
     padding: 0 !important;
 
     box-sizing: border-box !important;
@@ -57,22 +64,26 @@ html.home-grid-enabled #shelf-list,
 
 /* =========================================================
    二、书籍和分组网格项目统一布局
-   只控制外部排列，不控制分组外观。
 ========================================================= */
 
 html.home-grid-enabled #shelf-list > .shelf-card,
 html.home-grid-enabled #shelf-list > .home-group-card,
+
 #shelf-list.shelf-list--grid > .shelf-card,
 #shelf-list.shelf-list--grid > .home-group-card {
 
     grid-column: auto !important;
+
     grid-row: auto !important;
 
     justify-self: stretch !important;
+
     align-self: start !important;
 
     width: 100% !important;
+
     min-width: 0 !important;
+
     max-width: 100% !important;
 
     height: auto !important;
@@ -97,6 +108,7 @@ html.home-grid-enabled #shelf-list > .shelf-card,
     flex-direction: column !important;
 
     align-items: stretch !important;
+
     justify-content: flex-start !important;
 
     min-height: 0 !important;
@@ -108,7 +120,9 @@ html.home-grid-enabled #shelf-list > .shelf-card,
     background: transparent !important;
 
     border: none !important;
+
     border-top: none !important;
+
     border-radius: 0 !important;
 
     box-shadow: none !important;
@@ -165,18 +179,23 @@ html.home-grid-enabled #shelf-list .shelf-card__open,
     flex-direction: column !important;
 
     align-items: stretch !important;
+
     justify-content: flex-start !important;
 
     flex: 0 0 auto !important;
 
     width: 100% !important;
+
     min-width: 0 !important;
+
     max-width: 100% !important;
 
     height: auto !important;
+
     min-height: 0 !important;
 
     margin: 0 !important;
+
     padding: 0 !important;
 
     overflow: visible !important;
@@ -184,6 +203,7 @@ html.home-grid-enabled #shelf-list .shelf-card__open,
     background: transparent !important;
 
     border: none !important;
+
     border-radius: 0 !important;
 
     box-shadow: none !important;
@@ -210,14 +230,17 @@ html.home-grid-enabled #shelf-list .shelf-card__cover,
     width: 100% !important;
 
     min-width: 0 !important;
+
     max-width: 100% !important;
 
     height: auto !important;
+
     min-height: 0 !important;
 
     aspect-ratio: 3 / 4 !important;
 
     margin: 0 !important;
+
     padding: 0 !important;
 
     overflow: hidden !important;
@@ -225,6 +248,7 @@ html.home-grid-enabled #shelf-list .shelf-card__cover,
     background: transparent !important;
 
     border: none !important;
+
     border-radius: 3px !important;
 
     box-shadow: none !important;
@@ -254,15 +278,19 @@ html.home-grid-enabled #shelf-list .shelf-card__cover-image,
     display: block !important;
 
     width: 100% !important;
+
     height: 100% !important;
 
     min-width: 0 !important;
+
     min-height: 0 !important;
 
     max-width: 100% !important;
+
     max-height: 100% !important;
 
     margin: 0 !important;
+
     padding: 0 !important;
 
     object-fit: contain !important;
@@ -272,6 +300,7 @@ html.home-grid-enabled #shelf-list .shelf-card__cover-image,
     background: transparent !important;
 
     border: none !important;
+
     border-radius: 0 !important;
 
     box-shadow: none !important;
@@ -297,20 +326,25 @@ html.home-grid-enabled #shelf-list .shelf-card__cover > .shelf-card__cover--defa
     flex-direction: column !important;
 
     align-items: center !important;
+
     justify-content: center !important;
 
     width: 100% !important;
+
     height: 100% !important;
 
     min-width: 0 !important;
+
     min-height: 0 !important;
 
     max-width: 100% !important;
+
     max-height: 100% !important;
 
     aspect-ratio: auto !important;
 
     margin: 0 !important;
+
     padding: 0 !important;
 
     overflow: hidden !important;
@@ -330,6 +364,7 @@ html.home-grid-enabled #shelf-list .shelf-card__cover--default > *,
 #shelf-list.shelf-list--grid .shelf-card__cover--default > * {
 
     min-width: 0 !important;
+
     max-width: 100% !important;
 
     box-sizing: border-box !important;
@@ -352,9 +387,11 @@ html.home-grid-enabled #shelf-list .shelf-card__body,
     width: 100% !important;
 
     min-width: 0 !important;
+
     max-width: 100% !important;
 
     height: auto !important;
+
     min-height: 0 !important;
 
     margin: 0 !important;
@@ -389,12 +426,15 @@ html.home-grid-enabled #shelf-list .shelf-card__title,
     width: 100% !important;
 
     min-width: 0 !important;
+
     max-width: 100% !important;
 
     height: auto !important;
+
     min-height: 0 !important;
 
     margin: 0 !important;
+
     padding: 0 !important;
 
     overflow: hidden !important;
@@ -402,6 +442,7 @@ html.home-grid-enabled #shelf-list .shelf-card__title,
     color: var(--color-red, #9e2428) !important;
 
     font-size: 12px !important;
+
     font-weight: 600 !important;
 
     line-height: 1.5 !important;
@@ -411,9 +452,11 @@ html.home-grid-enabled #shelf-list .shelf-card__title,
     white-space: normal !important;
 
     overflow-wrap: anywhere !important;
+
     word-break: break-word !important;
 
     -webkit-box-orient: vertical !important;
+
     -webkit-line-clamp: 2 !important;
 
     background: transparent !important;
@@ -460,20 +503,25 @@ html.home-grid-enabled #shelf-list .shelf-card__menu-button,
     z-index: 20 !important;
 
     top: 5px !important;
+
     right: 5px !important;
 
     display: inline-flex !important;
 
     align-items: center !important;
+
     justify-content: center !important;
 
     width: 28px !important;
+
     height: 28px !important;
 
     min-width: 28px !important;
+
     max-width: 28px !important;
 
     margin: 0 !important;
+
     padding: 0 !important;
 
     box-sizing: border-box !important;
@@ -491,6 +539,7 @@ html.home-grid-enabled #shelf-list .shelf-card__open > *,
 #shelf-list.shelf-list--grid .shelf-card__open > * {
 
     min-width: 0 !important;
+
     max-width: 100% !important;
 
     box-sizing: border-box !important;
@@ -499,7 +548,6 @@ html.home-grid-enabled #shelf-list .shelf-card__open > *,
 
 /* =========================================================
    十五、平板与电脑适配
-   仍然保持三列。
 ========================================================= */
 
 @media (min-width: 600px) {
@@ -526,7 +574,6 @@ html.home-grid-enabled #shelf-list .shelf-card__open > *,
 
 /* =========================================================
    十六、超小屏幕适配
-   仍然保持三列。
 ========================================================= */
 
 @media (max-width: 359px) {
@@ -566,10 +613,163 @@ html.home-grid-enabled #shelf-list .shelf-card__open > *,
 
 
 /* =========================================================
-   十八、最终强制规则
+   十八、分组卡片网格布局
+   只负责排列和尺寸，不负责外观。
 ========================================================= */
 
-/* 固定三列 */
+html.home-grid-enabled #shelf-list > .home-group-card,
+#shelf-list.shelf-list--grid > .home-group-card {
+
+    position: relative !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: stretch !important;
+
+    justify-content: flex-start !important;
+
+    grid-column: auto !important;
+
+    grid-row: auto !important;
+
+    justify-self: stretch !important;
+
+    align-self: start !important;
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    max-width: 100% !important;
+
+    height: auto !important;
+
+    min-height: 0 !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    overflow: visible !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================================
+   十九、分组封面尺寸
+   背景和边框由 home-group-cards.css 管理。
+========================================================= */
+
+html.home-grid-enabled #shelf-list > .home-group-card > .home-group-card__cover,
+#shelf-list.shelf-list--grid > .home-group-card > .home-group-card__cover {
+
+    position: relative !important;
+
+    display: block !important;
+
+    flex: 0 0 auto !important;
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    max-width: 100% !important;
+
+    height: auto !important;
+
+    min-height: 0 !important;
+
+    aspect-ratio: 3 / 4 !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================================
+   二十、分组名称位置
+   固定在封面正下方。
+========================================================= */
+
+html.home-grid-enabled #shelf-list > .home-group-card > .home-group-card__name,
+#shelf-list.shelf-list--grid > .home-group-card > .home-group-card__name {
+
+    position: static !important;
+
+    display: block !important;
+
+    flex: 0 0 auto !important;
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    max-width: 100% !important;
+
+    height: auto !important;
+
+    margin: 0 !important;
+
+    padding: 6px 2px 2px !important;
+
+    text-align: center !important;
+
+    white-space: normal !important;
+
+    overflow-wrap: anywhere !important;
+
+    word-break: break-word !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================================
+   二十一、分组操作菜单
+========================================================= */
+
+html.home-grid-enabled #shelf-list > .home-group-card > .home-group-card__menu-button,
+#shelf-list.shelf-list--grid > .home-group-card > .home-group-card__menu-button {
+
+    position: absolute !important;
+
+    z-index: 20 !important;
+
+    top: 4px !important;
+
+    right: 4px !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    width: 28px !important;
+
+    height: 28px !important;
+
+    min-width: 28px !important;
+
+    min-height: 28px !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================================
+   二十二、固定三列
+========================================================= */
 
 html.home-grid-enabled #shelf-list,
 #shelf-list.shelf-list--grid {
@@ -579,77 +779,9 @@ html.home-grid-enabled #shelf-list,
 }
 
 
-/* 书籍卡片宽度统一 */
-
-html.home-grid-enabled #shelf-list > .shelf-card,
-#shelf-list.shelf-list--grid > .shelf-card {
-
-    width: 100% !important;
-
-    min-width: 0 !important;
-    max-width: 100% !important;
-}
-
-
-/* 书籍封面统一 3:4 */
-
-html.home-grid-enabled #shelf-list .shelf-card__cover,
-#shelf-list.shelf-list--grid .shelf-card__cover {
-
-    width: 100% !important;
-
-    height: auto !important;
-
-    max-width: 100% !important;
-
-    aspect-ratio: 3 / 4 !important;
-}
-
-
-/* 图片完整显示 */
-
-html.home-grid-enabled #shelf-list .shelf-card__cover img,
-html.home-grid-enabled #shelf-list .shelf-card__cover-image,
-
-#shelf-list.shelf-list--grid .shelf-card__cover img,
-#shelf-list.shelf-list--grid .shelf-card__cover-image {
-
-    object-fit: contain !important;
-
-    object-position: center center !important;
-}
-
-
-/* 默认封面图案铺满封面 */
-
-html.home-grid-enabled #shelf-list .shelf-card__cover > .shelf-card__cover--default,
-
-#shelf-list.shelf-list--grid .shelf-card__cover > .shelf-card__cover--default {
-
-    position: absolute !important;
-
-    inset: 0 !important;
-
-    display: flex !important;
-
-    width: 100% !important;
-    height: 100% !important;
-
-    min-width: 0 !important;
-    min-height: 0 !important;
-
-    max-width: 100% !important;
-    max-height: 100% !important;
-
-    aspect-ratio: auto !important;
-
-    margin: 0 !important;
-
-    box-sizing: border-box !important;
-}
-
-
-/* 清除书籍卡片顶部装饰 */
+/* =========================================================
+   二十三、清除书籍卡片顶部装饰
+========================================================= */
 
 html.home-grid-enabled #shelf-list > .shelf-card,
 #shelf-list.shelf-list--grid > .shelf-card {
@@ -657,51 +789,4 @@ html.home-grid-enabled #shelf-list > .shelf-card,
     border-top: none !important;
 
     box-shadow: none !important;
-}
-/* ========================================
-   分组卡片网格布局
-   只负责布局，不负责外观
-======================================== */
-
-html.home-grid-enabled #shelf-list > .home-group-card,
-#shelf-list.shelf-list--grid > .home-group-card {
-    position: relative !important;
-
-    display: flex !important;
-
-    flex-direction: column !important;
-
-    align-items: stretch !important;
-
-    width: 100% !important;
-
-    min-width: 0 !important;
-
-    max-width: 100% !important;
-
-    height: auto !important;
-
-    margin: 0 !important;
-
-    padding: 0 !important;
-
-    box-sizing: border-box !important;
-}
-
-html.home-grid-enabled #shelf-list > .home-group-card > .home-group-card__cover,
-#shelf-list.shelf-list--grid > .home-group-card > .home-group-card__cover {
-    flex: none !important;
-
-    width: 100% !important;
-
-    height: auto !important;
-
-    aspect-ratio: 3 / 4 !important;
-}
-
-html.home-grid-enabled #shelf-list > .home-group-card > .home-group-card__name,
-#shelf-list.shelf-list--grid > .home-group-card > .home-group-card__name {
-    width: 100% !important;
-
-    text-align: center !important;
 }
