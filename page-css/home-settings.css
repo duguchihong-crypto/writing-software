@@ -2,9 +2,8 @@
    首页设置弹窗
    文件：page-css/home-settings.css
 
-   最终配色：
-   赤色 + 黄色 + 黑色 + 白色 + 青色
-   风格：国风、沉稳、精致
+   配色：朱砂红 + 古典鎏金 + 玄黑 + 象牙白 + 黛青
+   风格：中国传统宫廷风
 ================================================== */
 
 
@@ -54,7 +53,7 @@
     position: absolute;
     inset: 0;
 
-    background: rgba(0, 0, 0, 0.78);
+    background: rgba(15, 12, 12, 0.76);
 
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
@@ -63,7 +62,7 @@
 
 /* ==================================================
    弹窗主体
-   赤色背景 + 金色外边框
+   朱砂红背景 + 古典鎏金边框
 ================================================== */
 
 .home-settings__panel {
@@ -80,16 +79,16 @@
 
     padding: 26px;
 
-    background: #9E2428;
-    color: #FFFFFF;
+    background: #8C2635;
+    color: #F5F0E6;
 
-    border: 2px solid #FFD700;
+    border: 2px solid #C9A45C;
     border-radius: 12px;
 
     box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.55),
-        0 0 18px rgba(255, 215, 0, 0.16),
-        inset 0 0 0 2px rgba(255, 215, 0, 0.12);
+        0 20px 55px rgba(0, 0, 0, 0.42),
+        0 0 0 4px rgba(201, 164, 92, 0.08),
+        inset 0 0 0 1px rgba(245, 240, 230, 0.08);
 
     transform: translateY(12px) scale(0.98);
 
@@ -114,27 +113,27 @@
     margin-bottom: 22px;
     padding-bottom: 16px;
 
-    border-bottom: 1px solid rgba(255, 215, 0, 0.55);
+    border-bottom: 1px solid rgba(201, 164, 92, 0.65);
 }
 
 .home-settings__title,
 #home-settings-title {
     margin: 0;
 
-    color: #FFD700;
+    color: #E5C47B;
 
     font-size: 22px;
     font-weight: 700;
     letter-spacing: 2px;
 
     text-shadow:
-        0 2px 4px rgba(0, 0, 0, 0.3);
+        0 2px 4px rgba(0, 0, 0, 0.25);
 }
 
 
 /* ==================================================
    关闭按钮
-   赤红色背景 + 白色 ×
+   深朱红背景 + 白色 ×
 ================================================== */
 
 .home-settings__close {
@@ -150,10 +149,10 @@
     flex-shrink: 0;
     padding: 0;
 
-    background: #F00020;
+    background: #A51F30;
     color: #FFFFFF;
 
-    border: 1px solid #FFFFFF;
+    border: 1px solid #D9B66F;
     border-radius: 8px;
 
     font-size: 28px;
@@ -169,19 +168,19 @@
 }
 
 .home-settings__close:hover {
-    background: #C9001B;
+    background: #781B29;
 
     box-shadow:
-        0 0 12px rgba(240, 0, 32, 0.4);
+        0 0 10px rgba(201, 164, 92, 0.22);
 }
 
 .home-settings__close:active {
-    background: #A90017;
+    background: #681723;
     transform: scale(0.94);
 }
 
 .home-settings__close:focus-visible {
-    outline: 2px solid #FFD700;
+    outline: 2px solid #E5C47B;
     outline-offset: 3px;
 }
 
@@ -199,7 +198,7 @@
 
 /* ==================================================
    单个设置选项
-   白色背景 + 青色文字
+   象牙白背景 + 黛青文字
 ================================================== */
 
 .home-settings__option {
@@ -214,10 +213,10 @@
 
     padding: 13px 15px;
 
-    background: #FFFFFF;
-    color: #008F95;
+    background: #F5F0E6;
+    color: #285C59;
 
-    border: 1px solid rgba(255, 215, 0, 0.75);
+    border: 1px solid #D6C49D;
     border-radius: 10px;
 
     text-align: left;
@@ -225,7 +224,7 @@
     cursor: pointer;
 
     box-shadow:
-        0 3px 8px rgba(0, 0, 0, 0.12);
+        0 3px 8px rgba(35, 18, 15, 0.12);
 
     transition:
         border-color 0.18s ease,
@@ -238,39 +237,41 @@
 /* 悬停 */
 
 .home-settings__option:hover {
-    background: #F5FFFE;
+    background: #FFFCF5;
 
-    border-color: #FFD700;
+    border-color: #C9A45C;
 
     box-shadow:
-        0 4px 14px rgba(0, 0, 0, 0.2),
-        0 0 8px rgba(255, 215, 0, 0.22);
+        0 4px 12px rgba(35, 18, 15, 0.16),
+        0 0 5px rgba(201, 164, 92, 0.12);
 
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 
 /* 点击 */
 
 .home-settings__option:active {
+    background: #EDE5D5;
+
     transform: translateY(0);
 
     box-shadow:
-        0 1px 4px rgba(0, 0, 0, 0.12);
+        0 1px 4px rgba(35, 18, 15, 0.12);
 }
 
 
 /* 键盘焦点 */
 
 .home-settings__option:focus-visible {
-    outline: 2px solid #FFD700;
+    outline: 2px solid #E5C47B;
     outline-offset: 3px;
 }
 
 
 /* ==================================================
    SVG 图标
-   黄色图案 + 黑色背景
+   浅金色图案 + 玄黑背景
 ================================================== */
 
 .home-settings__option-icon {
@@ -287,14 +288,14 @@
 
     padding: 10px;
 
-    background: #111111;
-    color: #FFD700;
+    background: #24201D;
+    color: #D8B66A;
 
-    border: 1px solid #FFD700;
+    border: 1px solid #A88A50;
     border-radius: 9px;
 
     box-shadow:
-        inset 0 0 6px rgba(255, 215, 0, 0.08);
+        inset 0 0 5px rgba(216, 182, 106, 0.08);
 }
 
 .home-settings__option-icon svg {
@@ -314,7 +315,7 @@
 
 /* ==================================================
    选项文字
-   青色
+   黛青色
 ================================================== */
 
 .home-settings__option-content {
@@ -326,7 +327,7 @@
 }
 
 .home-settings__option-title {
-    color: #008F95 !important;
+    color: #285C59 !important;
 
     font-size: 16px;
     font-weight: 700;
