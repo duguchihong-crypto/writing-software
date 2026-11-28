@@ -1,12 +1,6 @@
 /* ========================================
    首页分组卡片外观
-   1. 淡青色封面背景
-   2. 深青色边框
-   3. 黑色分组名称
-   4. 名称无背景、无边框
-   5. 保留右上角操作菜单
-   6. 不负责网格和列表布局
-   7. 不修改书籍卡片样式
+   只负责外观，不负责网格和列表布局
 ======================================== */
 
 
@@ -17,8 +11,10 @@
 }
 
 
-/* 二、分组卡片主体外观 */
+/* 二、分组卡片主体 */
 #shelf-list > .home-group-card {
+    position: relative !important;
+
     background: transparent !important;
 
     border: none !important;
@@ -29,10 +25,8 @@
 }
 
 
-/* 三、分组封面外观 */
+/* 三、分组封面 */
 #shelf-list > .home-group-card > .home-group-card__cover {
-    background: #DDF1ED !important;
-
     background-color: #DDF1ED !important;
 
     background-image: none !important;
@@ -64,7 +58,7 @@
 }
 
 
-/* 六、分组名称外观 */
+/* 六、分组名称 */
 #shelf-list > .home-group-card > .home-group-card__name {
     color: #000000 !important;
 
