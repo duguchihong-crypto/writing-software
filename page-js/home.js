@@ -20,10 +20,6 @@
    15. 自动恢复已保存的混合排序
    16. 防止连续刷新造成旧请求覆盖新内容
    17. 保证渲染状态正确恢复
-   18. 书籍菜单增加移至分组
-   19. 分组菜单保持独立
-   20. 黑金风格 SVG 操作菜单
-   21. 菜单始终从按钮下方弹出
 ====================================================== */
 
 (function () {
@@ -411,257 +407,6 @@
        七、全局浮动操作菜单
     ================================================== */
 
-    /* ---------- 7.1 菜单专用样式 ---------- */
-
-    function injectActionMenuStyles() {
-        if (document.getElementById("home-action-menu-styles")) {
-            return;
-        }
-
-        const style = document.createElement("style");
-
-        style.id = "home-action-menu-styles";
-
-        style.textContent = `
-            .home-action-menu {
-                position: fixed;
-                z-index: 99999;
-                display: block;
-                box-sizing: border-box;
-                width: 164px;
-                max-width: calc(100vw - 16px);
-                max-height: calc(100vh - 16px);
-                overflow-x: hidden;
-                overflow-y: auto;
-                overscroll-behavior: contain;
-
-                margin: 0;
-                padding: 6px;
-
-                color: #D6B15E;
-                background: #171717;
-                border: 1px solid #A88638;
-                border-radius: 8px;
-
-                box-shadow:
-                    0 8px 24px rgba(0, 0, 0, 0.35),
-                    0 2px 6px rgba(0, 0, 0, 0.2);
-
-                font-family: inherit;
-                -webkit-tap-highlight-color: transparent;
-            }
-
-            .home-action-menu[hidden] {
-                display: none !important;
-            }
-
-            .home-action-menu__item {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-
-                box-sizing: border-box;
-                width: 100%;
-                min-height: 42px;
-
-                margin: 0;
-                padding: 9px 11px;
-
-                color: #D6B15E;
-                background: transparent;
-                border: 0;
-                border-radius: 6px;
-
-                font-family: inherit;
-                font-size: 14px;
-                line-height: 1.5;
-                text-align: left;
-
-                cursor: pointer;
-                transition:
-                    background-color 0.15s ease,
-                    color 0.15s ease;
-            }
-
-            .home-action-menu__item:hover {
-                color: #F2D477;
-                background: rgba(214, 177, 94, 0.12);
-            }
-
-            .home-action-menu__item:active {
-                color: #F2D477;
-                background: rgba(214, 177, 94, 0.2);
-            }
-
-            .home-action-menu__item:focus-visible {
-                outline: 1px solid #F2D477;
-                outline-offset: -2px;
-            }
-
-            .home-action-menu__icon {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                flex: 0 0 18px;
-
-                width: 18px;
-                height: 18px;
-
-                color: #D6B15E;
-            }
-
-            .home-action-menu__icon svg {
-                display: block;
-                width: 17px;
-                height: 17px;
-                fill: none;
-                stroke: currentColor;
-                stroke-width: 1.7;
-                stroke-linecap: round;
-                stroke-linejoin: round;
-            }
-
-            .home-action-menu__item:hover .home-action-menu__icon {
-                color: #F2D477;
-            }
-
-            .home-action-menu__item--danger {
-                color: #D6B15E;
-            }
-
-            .home-action-menu__item--danger:hover {
-                color: #F2D477;
-                background: rgba(214, 177, 94, 0.12);
-            }
-
-            .home-action-menu__divider {
-                height: 1px;
-                margin: 5px 4px;
-                background: rgba(168, 134, 56, 0.4);
-            }
-
-            .home-action-menu__heading {
-                padding: 8px 10px 6px;
-                color: #A88638;
-                font-size: 12px;
-                line-height: 1.5;
-            }
-
-            .home-action-menu__back {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-
-                width: 100%;
-                min-height: 36px;
-
-                padding: 7px 10px;
-
-                color: #A88638;
-                background: transparent;
-                border: 0;
-                border-radius: 6px;
-
-                font-family: inherit;
-                font-size: 13px;
-                text-align: left;
-                cursor: pointer;
-            }
-
-            .home-action-menu__back:hover {
-                color: #F2D477;
-                background: rgba(214, 177, 94, 0.12);
-            }
-
-            .home-action-menu__empty {
-                padding: 12px 10px;
-                color: #A88638;
-                font-size: 13px;
-                line-height: 1.6;
-            }
-
-            @media (max-width: 600px) {
-                .home-action-menu {
-                    width: 164px;
-                    max-width: calc(100vw - 16px);
-                }
-
-                .home-action-menu__item {
-                    min-height: 44px;
-                }
-            }
-        `;
-
-        document.head.appendChild(style);
-    }
-
-    injectActionMenuStyles();
-
-    /* ---------- 7.2 SVG 图标 ---------- */
-
-    const MENU_ICONS = {
-        rename: `
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
-            </svg>
-        `,
-
-        move: `
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="4" width="13" height="16" rx="2"></rect>
-                <path d="M10 9h9"></path>
-                <path d="m16 6 3 3-3 3"></path>
-                <path d="M10 15h9"></path>
-            </svg>
-        `,
-
-        delete: `
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 6h18"></path>
-                <path d="M8 6V4h8v2"></path>
-                <path d="m19 6-1 14H6L5 6"></path>
-                <path d="M10 11v5"></path>
-                <path d="M14 11v5"></path>
-            </svg>
-        `,
-
-        back: `
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m15 18-6-6 6-6"></path>
-            </svg>
-        `,
-
-        folder: `
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
-            </svg>
-        `
-    };
-
-    function createMenuItem(action, label, icon, extraClass) {
-        const button = document.createElement("button");
-
-        button.className =
-            "home-action-menu__item" +
-            (extraClass ? " " + extraClass : "");
-
-        button.type = "button";
-        button.setAttribute("role", "menuitem");
-        button.dataset.action = action;
-
-        button.innerHTML = `
-            <span class="home-action-menu__icon">
-                ${MENU_ICONS[icon] || ""}
-            </span>
-            <span>${escapeHTML(label)}</span>
-        `;
-
-        return button;
-    }
-
-    /* ---------- 7.3 创建菜单 ---------- */
-
     const actionMenu = document.createElement("div");
 
     actionMenu.className = "home-action-menu";
@@ -672,42 +417,29 @@
 
     actionMenu.hidden = true;
 
+    actionMenu.innerHTML = `
+        <button
+            class="home-action-menu__item"
+            type="button"
+            role="menuitem"
+            data-action="rename"
+        >
+            <span class="home-action-menu__icon" aria-hidden="true">✎</span>
+            <span>改名</span>
+        </button>
+
+        <button
+            class="home-action-menu__item home-action-menu__item--danger"
+            type="button"
+            role="menuitem"
+            data-action="delete"
+        >
+            <span class="home-action-menu__icon" aria-hidden="true">🗑</span>
+            <span>删除</span>
+        </button>
+    `;
+
     document.body.appendChild(actionMenu);
-
-    function renderMainActionMenu(context) {
-        actionMenu.replaceChildren();
-
-        actionMenu.setAttribute("aria-label", "项目操作");
-
-        actionMenu.appendChild(
-            createMenuItem(
-                "rename",
-                "改名",
-                "rename"
-            )
-        );
-
-        if (context.type === "book") {
-            actionMenu.appendChild(
-                createMenuItem(
-                    "move",
-                    "移至分组",
-                    "move"
-                )
-            );
-        }
-
-        actionMenu.appendChild(
-            createMenuItem(
-                "delete",
-                "删除",
-                "delete",
-                "home-action-menu__item--danger"
-            )
-        );
-    }
-
-    /* ---------- 7.4 关闭菜单 ---------- */
 
     function closeActionMenu() {
         actionMenu.hidden = true;
@@ -721,12 +453,7 @@
 
         STATE.activeMenuContext = null;
         STATE.activeMenuTrigger = null;
-
-        actionMenu.style.maxHeight = "";
-        actionMenu.style.overflowY = "";
     }
-
-    /* ---------- 7.5 菜单定位 ---------- */
 
     function positionActionMenu(trigger) {
         const margin = 8;
@@ -740,29 +467,13 @@
         actionMenu.style.left = "0px";
         actionMenu.style.top = "0px";
 
-        actionMenu.style.maxHeight = "none";
-        actionMenu.style.overflowY = "auto";
-
         const menuRect = actionMenu.getBoundingClientRect();
 
-        const width = menuRect.width || 164;
+        const width = menuRect.width || 144;
+        const height = menuRect.height || 96;
 
-        // 菜单始终从触发按钮下方弹出。
-        const top = rect.bottom + gap;
-
-        // 计算按钮下方剩余空间。
-        const availableHeight = Math.max(
-            40,
-            window.innerHeight - top - margin
-        );
-
-        actionMenu.style.maxHeight =
-            availableHeight + "px";
-
-        actionMenu.style.overflowY = "auto";
-
-        // 菜单右侧与按钮右侧对齐。
         let left = rect.right - width;
+        let top = rect.bottom + gap;
 
         left = Math.max(
             margin,
@@ -772,11 +483,21 @@
             )
         );
 
+        if (top + height > window.innerHeight - margin) {
+            top = rect.top - height - gap;
+        }
+
+        top = Math.max(
+            margin,
+            Math.min(
+                top,
+                window.innerHeight - height - margin
+            )
+        );
+
         actionMenu.style.left = left + "px";
         actionMenu.style.top = top + "px";
     }
-
-    /* ---------- 7.6 打开菜单 ---------- */
 
     function openActionMenu(trigger, context) {
         if (
@@ -795,21 +516,12 @@
         }
 
         STATE.activeMenuTrigger = trigger;
-
-        STATE.activeMenuContext = {
-            type: context.type,
-            id: context.id,
-            title: context.title || ""
-        };
-
-        renderMainActionMenu(STATE.activeMenuContext);
+        STATE.activeMenuContext = context;
 
         trigger.setAttribute("aria-expanded", "true");
 
         positionActionMenu(trigger);
     }
-
-    /* ---------- 7.7 创建卡片操作按钮 ---------- */
 
     function createMenuButton(type, id, title) {
         const button = document.createElement("button");
@@ -1144,238 +856,7 @@
     }
 
     /* ==================================================
-       十一、书籍移至分组
-    ================================================== */
-
-    function showMoveGroupMenu(bookId) {
-        const storage = getGroupsStorage();
-
-        if (
-            !storage ||
-            typeof storage.getGroups !== "function"
-        ) {
-            showMessage("分组存储功能不可用，无法移动书籍。");
-            return;
-        }
-
-        if (
-            typeof storage.moveBookToGroup !== "function"
-        ) {
-            showMessage("当前存储接口不支持移动书籍。");
-            return;
-        }
-
-        Promise.resolve(storage.getGroups())
-            .then(function (result) {
-                const groups = normalizeArray(result)
-                    .filter(isValidGroup);
-
-                if (!groups.length) {
-                    closeActionMenu();
-
-                    showMessage(
-                        "目前还没有分组。\n\n请先创建分组，再移动书籍。"
-                    );
-
-                    return;
-                }
-
-                // 查询书籍当前所属分组。
-                let currentGroupId = null;
-
-                if (typeof storage.getBookGroup === "function") {
-                    currentGroupId = storage.getBookGroup(bookId);
-                }
-
-                if (
-                    currentGroupId &&
-                    typeof currentGroupId === "object"
-                ) {
-                    currentGroupId = getGroupId(currentGroupId);
-                }
-
-                const availableGroups = groups.filter(function (group) {
-                    const id = getGroupId(group);
-
-                    return (
-                        id !== null &&
-                        String(id) !== String(currentGroupId)
-                    );
-                });
-
-                if (!availableGroups.length) {
-                    closeActionMenu();
-
-                    showMessage(
-                        "这本书已经属于当前唯一的分组，没有其他可移动的目标分组。"
-                    );
-
-                    return;
-                }
-
-                renderMoveGroupMenu(availableGroups);
-
-                // 子菜单仍然位于原来的按钮下方。
-                if (STATE.activeMenuTrigger) {
-                    positionActionMenu(STATE.activeMenuTrigger);
-                }
-            })
-            .catch(function (error) {
-                console.error(
-                    "[WritingHome] 读取可移动分组失败。",
-                    error
-                );
-
-                closeActionMenu();
-
-                showMessage(
-                    getStorageErrorMessage(
-                        error,
-                        "读取分组失败，请稍后重试。"
-                    )
-                );
-            });
-    }
-
-    function renderMoveGroupMenu(groups) {
-        actionMenu.replaceChildren();
-
-        actionMenu.setAttribute(
-            "aria-label",
-            "选择目标分组"
-        );
-
-        const backButton = document.createElement("button");
-
-        backButton.type = "button";
-        backButton.className = "home-action-menu__back";
-
-        backButton.innerHTML = `
-            <span class="home-action-menu__icon">
-                ${MENU_ICONS.back}
-            </span>
-            <span>返回</span>
-        `;
-
-        backButton.addEventListener("click", function () {
-            if (STATE.activeMenuContext) {
-                renderMainActionMenu(STATE.activeMenuContext);
-
-                if (STATE.activeMenuTrigger) {
-                    positionActionMenu(STATE.activeMenuTrigger);
-                }
-            }
-        });
-
-        actionMenu.appendChild(backButton);
-
-        const divider = document.createElement("div");
-
-        divider.className = "home-action-menu__divider";
-
-        actionMenu.appendChild(divider);
-
-        const heading = document.createElement("div");
-
-        heading.className = "home-action-menu__heading";
-        heading.textContent = "选择目标分组";
-
-        actionMenu.appendChild(heading);
-
-        groups.forEach(function (group) {
-            const groupId = getGroupId(group);
-            const groupName = getGroupName(group);
-
-            const button = document.createElement("button");
-
-            button.type = "button";
-            button.className = "home-action-menu__item";
-
-            button.dataset.action = "select-group";
-            button.dataset.groupId = String(groupId);
-
-            button.innerHTML = `
-                <span class="home-action-menu__icon">
-                    ${MENU_ICONS.folder}
-                </span>
-                <span>${escapeHTML(groupName)}</span>
-            `;
-
-            actionMenu.appendChild(button);
-        });
-    }
-
-    function moveBookToGroup(bookId, groupId) {
-        const storage = getGroupsStorage();
-
-        if (
-            !storage ||
-            typeof storage.moveBookToGroup !== "function"
-        ) {
-            showMessage("当前存储接口不支持移动书籍。");
-            return;
-        }
-
-        // 确认目标分组。
-        const targetGroup = STATE.groups.find(function (group) {
-            return String(getGroupId(group)) === String(groupId);
-        });
-
-        const targetName = targetGroup
-            ? getGroupName(targetGroup)
-            : "目标分组";
-
-        try {
-            Promise.resolve(
-                storage.moveBookToGroup(groupId, bookId)
-            )
-                .then(function (result) {
-                    if (!result) {
-                        showMessage(
-                            "移动失败，请检查书籍和分组是否存在。"
-                        );
-                        return;
-                    }
-
-                    closeActionMenu();
-
-                    showMessage(
-                        "已将书籍移动至「" + targetName + "」。"
-                    );
-
-                    scheduleRender();
-                })
-                .catch(function (error) {
-                    console.error(
-                        "[WritingHome] 移动书籍失败。",
-                        error
-                    );
-
-                    showMessage(
-                        getStorageErrorMessage(
-                            error,
-                            "移动书籍失败，请稍后重试。"
-                        )
-                    );
-                });
-
-        } catch (error) {
-            console.error(
-                "[WritingHome] 移动书籍失败。",
-                error
-            );
-
-            showMessage(
-                getStorageErrorMessage(
-                    error,
-                    "移动书籍失败，请稍后重试。"
-                )
-            );
-        }
-    }
-
-    /* ==================================================
-       十二、操作菜单事件
+       十一、操作菜单事件
     ================================================== */
 
     actionMenu.addEventListener("click", function (event) {
@@ -1393,31 +874,11 @@
         const context = STATE.activeMenuContext;
         const action = button.dataset.action;
 
-        if (action === "select-group") {
-            const groupId = button.dataset.groupId;
-
-            if (context.type !== "book") {
-                return;
-            }
-
-            moveBookToGroup(context.id, groupId);
-            return;
-        }
-
-        if (action === "move") {
-            if (context.type === "book") {
-                showMoveGroupMenu(context.id);
-            }
-
-            return;
-        }
-
         closeActionMenu();
 
         if (context.type === "book") {
             if (action === "rename") {
                 renameBook(context.id, context.title);
-
             } else if (action === "delete") {
                 deleteBook(context.id, context.title);
             }
@@ -1428,7 +889,6 @@
         if (context.type === "group") {
             if (action === "rename") {
                 renameGroup(context.id, context.title);
-
             } else if (action === "delete") {
                 deleteGroup(context.id, context.title);
             }
@@ -1477,7 +937,7 @@
     });
 
     /* ==================================================
-       十三、创建统一卡片标识
+       十二、创建统一卡片标识
     ================================================== */
 
     function setCardIdentity(card, type, id) {
@@ -1489,7 +949,7 @@
     }
 
     /* ==================================================
-       十四、创建书籍卡片
+       十三、创建书籍卡片
     ================================================== */
 
     function createBookCard(book) {
@@ -1568,12 +1028,13 @@
     }
 
     /* ==================================================
-       十五、创建分组卡片
+       十四、创建分组卡片
        
-       1. 操作按钮位于封面内部。
+       修改内容：
+       1. 操作按钮移动到封面内部。
        2. 封面成为按钮的定位参照。
-       3. 分组名称位于封面外部。
-       4. 分组操作菜单独立。
+       3. 分组名称仍然位于封面外部。
+       4. 保留原有分组操作菜单。
     ================================================== */
 
     function createGroupCard(group, index) {
@@ -1603,17 +1064,22 @@
             );
         }
 
+        // 创建封面
         const cover = document.createElement("div");
 
         cover.className = "home-group-card__cover";
 
+        // 不能设置 aria-hidden="true"：
+        // 封面内部存在可交互的操作按钮。
         cover.setAttribute("aria-label", groupName);
 
+        // 创建分组名称
         const name = document.createElement("h3");
 
         name.className = "home-group-card__name";
         name.textContent = groupName;
 
+        // 将操作按钮放入封面内部
         if (groupId !== null) {
             const menuButton = createMenuButton(
                 "group",
@@ -1634,6 +1100,7 @@
             cover.appendChild(menuButton);
         }
 
+        // 封面与名称分开
         card.appendChild(cover);
         card.appendChild(name);
 
@@ -1641,7 +1108,7 @@
     }
 
     /* ==================================================
-       十六、读取书籍数据
+       十五、读取书籍数据
     ================================================== */
 
     async function readBooks() {
@@ -1678,7 +1145,7 @@
     }
 
     /* ==================================================
-       十七、读取分组数据
+       十六、读取分组数据
     ================================================== */
 
     async function readGroups() {
@@ -1706,4 +1173,354 @@
 
         } catch (error) {
             console.error(
-                "[Writing
+                "[WritingHome] 读取分组失败。",
+                error
+            );
+
+            return [];
+        }
+    }
+
+    /* ==================================================
+       十七、空书架状态
+    ================================================== */
+
+    function updateEmptyState(cardCount) {
+        const hasCards = Number(cardCount) > 0;
+
+        if (elements.emptyState) {
+            elements.emptyState.hidden = hasCards;
+        }
+
+        if (elements.shelfContent) {
+            elements.shelfContent.hidden = !hasCards;
+        }
+
+        if (elements.shelfCount) {
+            elements.shelfCount.textContent = String(cardCount);
+        }
+    }
+
+    /* ==================================================
+       十八、更新布局模式
+    ================================================== */
+
+    function refreshLayout() {
+        if (
+            window.WritingHomeGrid &&
+            typeof window.WritingHomeGrid.refresh === "function"
+        ) {
+            try {
+                window.WritingHomeGrid.refresh();
+
+            } catch (error) {
+                console.warn(
+                    "[WritingHome] 网格模式刷新失败。",
+                    error
+                );
+            }
+        }
+
+        if (
+            window.WritingHomeList &&
+            typeof window.WritingHomeList.refresh === "function"
+        ) {
+            try {
+                window.WritingHomeList.refresh();
+
+            } catch (error) {
+                console.warn(
+                    "[WritingHome] 列表模式刷新失败。",
+                    error
+                );
+            }
+        }
+    }
+
+    /* ==================================================
+       十九、恢复已保存的混合排序
+    ================================================== */
+
+    function refreshSavedOrder() {
+        const sorter = window.WritingHomeSort;
+
+        if (
+            !sorter ||
+            typeof sorter.refresh !== "function"
+        ) {
+            return;
+        }
+
+        try {
+            sorter.refresh();
+
+        } catch (error) {
+            console.warn(
+                "[WritingHome] 恢复书架排序失败。",
+                error
+            );
+        }
+    }
+
+    /* ==================================================
+       二十、统一渲染书架
+    ================================================== */
+
+    async function renderShelf() {
+        if (!elements.shelfList) {
+            console.error(
+                "[WritingHome] 找不到 #shelf-list。"
+            );
+
+            return;
+        }
+
+        // 为本次渲染分配唯一编号。
+        const currentRequestId = ++STATE.requestId;
+
+        STATE.rendering = true;
+
+        try {
+            // 同时读取书籍和分组。
+            const results = await Promise.all([
+                readBooks(),
+                readGroups()
+            ]);
+
+            // 如果期间出现更新的渲染请求，
+            // 当前旧请求不再修改页面。
+            if (currentRequestId !== STATE.requestId) {
+                return;
+            }
+
+            const books = results[0];
+            const groups = results[1];
+
+            STATE.books = books;
+            STATE.groups = groups;
+
+            const fragment = document.createDocumentFragment();
+
+            let groupIndex = 0;
+
+            // 先添加分组。
+            groups.forEach(function (group) {
+                try {
+                    const card = createGroupCard(
+                        group,
+                        groupIndex++
+                    );
+
+                    fragment.appendChild(card);
+
+                } catch (error) {
+                    console.error(
+                        "[WritingHome] 创建分组卡片失败。",
+                        group,
+                        error
+                    );
+                }
+            });
+
+            // 再添加书籍。
+            books.forEach(function (book) {
+                try {
+                    const card = createBookCard(book);
+
+                    fragment.appendChild(card);
+
+                } catch (error) {
+                    console.error(
+                        "[WritingHome] 创建书籍卡片失败。",
+                        book,
+                        error
+                    );
+                }
+            });
+
+            // 统一替换页面中的卡片。
+            elements.shelfList.replaceChildren(fragment);
+
+            // 以真实 DOM 卡片数量判断空书架。
+            const actualCardCount =
+                elements.shelfList.querySelectorAll(
+                    ".shelf-card, .home-group-card"
+                ).length;
+
+            updateEmptyState(actualCardCount);
+
+            // 刷新网格和列表布局。
+            refreshLayout();
+
+            // 恢复已保存的书籍与分组混合排序。
+            refreshSavedOrder();
+
+            // 诊断信息。
+            console.info("[WritingHome] 书架渲染完成。", {
+                requestId: currentRequestId,
+                books: books.length,
+                groups: groups.length,
+                cards: actualCardCount
+            });
+
+        } catch (error) {
+            console.error(
+                "[WritingHome] 书架渲染失败。",
+                error
+            );
+
+        } finally {
+            // 只允许最新的渲染请求修改渲染状态。
+            // 防止旧请求结束时影响正在执行的新请求。
+            if (currentRequestId === STATE.requestId) {
+                STATE.rendering = false;
+            }
+        }
+    }
+
+    /* ==================================================
+       二十一、独立分组渲染接口
+    ================================================== */
+
+    async function renderGroups() {
+        scheduleRender();
+    }
+
+    /* ==================================================
+       二十二、存储变化监听
+    ================================================== */
+
+    function registerBookListener() {
+        if (STATE.bookListenerRegistered) {
+            return;
+        }
+
+        const storage = window.WritingStorage;
+
+        if (
+            storage &&
+            typeof storage.onChange === "function"
+        ) {
+            try {
+                storage.onChange(function () {
+                    scheduleRender();
+                });
+
+                STATE.bookListenerRegistered = true;
+
+            } catch (error) {
+                console.error(
+                    "[WritingHome] 注册书籍变化监听失败。",
+                    error
+                );
+            }
+        }
+
+        // 监听其他页面对书籍数据的修改。
+        window.addEventListener(
+            "writing-storage-change",
+            scheduleRender
+        );
+
+        // 监听浏览器其他标签页的存储变化。
+        window.addEventListener("storage", function (event) {
+            if (
+                event.key === "writing-software-books" ||
+                event.key === "writing-software-book-covers"
+            ) {
+                scheduleRender();
+            }
+        });
+    }
+
+    /* ==================================================
+       二十三、分组变化监听
+    ================================================== */
+
+    function registerGroupListener() {
+        if (STATE.groupListenerRegistered) {
+            return;
+        }
+
+        const storage = getGroupsStorage();
+
+        if (
+            storage &&
+            typeof storage.onChange === "function"
+        ) {
+            try {
+                storage.onChange(function () {
+                    scheduleRender();
+                });
+
+            } catch (error) {
+                console.error(
+                    "[WritingHome] 注册分组变化监听失败。",
+                    error
+                );
+            }
+        }
+
+        window.addEventListener(
+            "writing-groups-change",
+            scheduleRender
+        );
+
+        window.addEventListener("storage", function (event) {
+            if (event.key === "writing-software-groups") {
+                scheduleRender();
+            }
+        });
+
+        STATE.groupListenerRegistered = true;
+    }
+
+    /* ==================================================
+       二十四、页面初始化
+    ================================================== */
+
+    function init() {
+        if (STATE.initialized) {
+            return;
+        }
+
+        STATE.initialized = true;
+
+        if (!elements.shelfList) {
+            console.error(
+                "[WritingHome] 初始化失败：找不到书架容器。"
+            );
+
+            return;
+        }
+
+        registerBookListener();
+        registerGroupListener();
+
+        // 首次进入首页时读取并显示书籍和分组。
+        renderShelf();
+
+        console.info("[WritingHome] 首页初始化完成。");
+    }
+
+    /* ==================================================
+       二十五、公开接口
+    ================================================== */
+
+    window.WritingHome = {
+        render: scheduleRender,
+
+        renderGroups: renderGroups,
+
+        openBook: openBook,
+
+        closeActionMenu: closeActionMenu
+    };
+
+    /* ==================================================
+       二十六、启动
+    ================================================== */
+
+    init();
+
+})();
