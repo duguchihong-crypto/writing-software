@@ -283,10 +283,6 @@ body {
 
 /* ============================================================
    三、旧版分组区域容器兼容
-
-   注意：
-   这里只保留旧版区域容器和标题样式。
-   不再设置 .home-group-card 的外观。
 ============================================================ */
 
 .home-groups {
@@ -1133,6 +1129,13 @@ body {
 
 /* ============================================================
    十五、全局浮动操作菜单
+
+   主题：
+   黑色背景 + 金色文字 + 金色图标
+
+   行为：
+   始终从触发按钮下方出现。
+   空间不足时内部滚动。
 ============================================================ */
 
 .home-action-menu {
@@ -1141,25 +1144,28 @@ body {
 
     display: block;
 
-    width: 144px;
+    width: 176px;
     max-width: calc(100vw - 16px);
 
     margin: 0;
-    padding: 5px;
+    padding: 6px;
 
-    color: #252525;
+    color: #D6B15E;
 
-    background-color: #ffffff;
+    background-color: #171717;
 
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    border-radius: 12px;
+    border: 1px solid #A88638;
+    border-radius: 8px;
 
     box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.14),
-        0 2px 6px rgba(0, 0, 0, 0.06);
+        0 8px 24px rgba(0, 0, 0, 0.38),
+        0 2px 6px rgba(0, 0, 0, 0.2);
 
     font-family: inherit;
 
+    overscroll-behavior: contain;
+
+    -webkit-overflow-scrolling: touch;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -1169,11 +1175,13 @@ body {
 }
 
 
+/* 菜单项目 */
+
 .home-action-menu__item {
     display: flex;
     align-items: center;
 
-    gap: 10px;
+    gap: 11px;
 
     width: 100%;
     min-height: 42px;
@@ -1181,32 +1189,47 @@ body {
     margin: 0;
     padding: 9px 11px;
 
-    color: inherit;
+    color: #D6B15E;
 
     background-color: transparent;
 
     border: 0;
-    border-radius: 8px;
+    border-radius: 6px;
 
     font-family: inherit;
     font-size: 14px;
+    font-weight: 500;
 
     line-height: 1.5;
     text-align: left;
 
     cursor: pointer;
+
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease;
 }
 
+
+/* 鼠标悬停 */
 
 .home-action-menu__item:hover {
-    background-color: #f3f3f3;
+    color: #F2D477;
+
+    background-color: rgba(214, 177, 94, 0.12);
 }
 
+
+/* 按下 */
 
 .home-action-menu__item:active {
-    background-color: #eaeaea;
+    color: #F2D477;
+
+    background-color: rgba(214, 177, 94, 0.2);
 }
 
+
+/* 图标容器 */
 
 .home-action-menu__icon {
     display: inline-flex;
@@ -1216,29 +1239,206 @@ body {
     flex: 0 0 18px;
 
     width: 18px;
+    height: 18px;
 
-    font-size: 16px;
+    color: currentColor;
 }
 
 
+/* SVG 图标 */
+
+.home-action-menu__icon svg {
+    display: block;
+
+    width: 17px;
+    height: 17px;
+
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* 文字 */
+
+.home-action-menu__label {
+    display: block;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* 分隔线 */
+
+.home-action-menu__divider {
+    width: calc(100% - 12px);
+    height: 1px;
+
+    margin: 5px 6px;
+
+    background-color: rgba(168, 134, 56, 0.35);
+}
+
+
+/* 删除按钮 */
+
 .home-action-menu__item--danger {
-    color: #d93025;
+    color: #D98B80;
 }
 
 
 .home-action-menu__item--danger:hover {
-    background-color: #fff0ef;
+    color: #FFB1A5;
+
+    background-color: rgba(217, 139, 128, 0.12);
 }
 
 
+.home-action-menu__item--danger:active {
+    color: #FFB1A5;
+
+    background-color: rgba(217, 139, 128, 0.2);
+}
+
+
+/* 键盘焦点 */
+
 .home-action-menu__item:focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid #D6B15E;
     outline-offset: -2px;
 }
 
 
 /* ============================================================
-   十六、平板适配
+   十六、移至分组子菜单
+============================================================ */
+
+/* 子菜单顶部返回区域 */
+
+.home-action-menu__subheader {
+    display: block;
+
+    width: 100%;
+
+    margin: 0 0 5px;
+    padding: 0 0 5px;
+
+    border-bottom: 1px solid rgba(168, 134, 56, 0.35);
+}
+
+
+.home-action-menu__subheader .home-action-menu__item {
+    min-height: 36px;
+
+    padding-top: 7px;
+    padding-bottom: 7px;
+
+    font-size: 13px;
+}
+
+
+/* 子菜单标题 */
+
+.home-action-menu__section-title {
+    margin: 5px 10px 7px;
+
+    color: #A88638;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    letter-spacing: 1px;
+}
+
+
+/* 分组列表 */
+
+.home-action-menu__group-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* 分组项目 */
+
+.home-action-menu__group-item {
+    min-height: 40px;
+
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+
+/* 空分组提示 */
+
+.home-action-menu__empty {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 18px 10px 12px;
+
+    color: #D6B15E;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+.home-action-menu__empty svg {
+    width: 22px;
+    height: 22px;
+
+    fill: none;
+
+    stroke: #A88638;
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* 空分组补充说明 */
+
+.home-action-menu__hint {
+    padding: 0 8px 10px;
+
+    color: #8F7A50;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+/* ============================================================
+   十七、平板适配
 ============================================================ */
 
 @media (max-width: 768px) {
@@ -1298,7 +1498,7 @@ body {
 
 
     .home-action-menu {
-        width: 148px;
+        width: 176px;
     }
 
     .home-action-menu__item {
@@ -1308,7 +1508,7 @@ body {
 
 
 /* ============================================================
-   十七、手机适配
+   十八、手机适配
 ============================================================ */
 
 @media (max-width: 480px) {
@@ -1452,7 +1652,7 @@ body {
 
 
     .home-action-menu {
-        width: 148px;
+        width: 176px;
     }
 
     .home-action-menu__item {
@@ -1462,7 +1662,7 @@ body {
 
 
 /* ============================================================
-   十八、超小屏幕适配
+   十九、超小屏幕适配
 ============================================================ */
 
 @media (max-width: 360px) {
@@ -1527,7 +1727,7 @@ body {
 
 
 /* ============================================================
-   十九、减少动态效果
+   二十、减少动态效果
 ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1536,7 +1736,8 @@ body {
     .shelf-card__open,
     .shelf-card__menu-button,
     .shelf-card__button,
-    .shelf-card__delete {
+    .shelf-card__delete,
+    .home-action-menu__item {
         transition: none;
     }
 
