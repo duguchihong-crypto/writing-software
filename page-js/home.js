@@ -18,6 +18,8 @@
    13. 分组独立读取与容错
    14. 分组卡片 DOM 诊断
    15. 自动恢复已保存的混合排序
+   16. 防止连续刷新造成旧请求覆盖新内容
+   17. 保证渲染状态正确恢复
 ====================================================== */
 
 (function () {
@@ -1183,6 +1185,7 @@
         ) {
             try {
                 window.WritingHomeGrid.refresh();
+
             } catch (error) {
                 console.warn(
                     "[WritingHome] 网格模式刷新失败。",
@@ -1197,6 +1200,7 @@
         ) {
             try {
                 window.WritingHomeList.refresh();
+
             } catch (error) {
                 console.warn(
                     "[WritingHome] 列表模式刷新失败。",
@@ -1211,15 +1215,17 @@
     ================================================== */
 
     function refreshSavedOrder() {
+        const sorter = window.WritingHomeSort;
+
         if (
-            !window.WritingHomeSort ||
-            typeof window.WritingHomeSort.refresh !== "function"
+            !sorter ||
+            typeof sorter.refresh !== "function"
         ) {
             return;
         }
 
         try {
-            window.WritingHomeSort.refresh();
+            sorter.refresh();
 
         } catch (error) {
             console.warn(
@@ -1242,89 +1248,107 @@
             return;
         }
 
+        // 为本次渲染分配唯一编号。
         const currentRequestId = ++STATE.requestId;
 
         STATE.rendering = true;
 
-        const results = await Promise.all([
-            readBooks(),
-            readGroups()
-        ]);
+        try {
+            // 同时读取书籍和分组。
+            const results = await Promise.all([
+                readBooks(),
+                readGroups()
+            ]);
 
-        if (currentRequestId !== STATE.requestId) {
-            return;
+            // 如果期间出现更新的渲染请求，
+            // 当前旧请求不再修改页面。
+            if (currentRequestId !== STATE.requestId) {
+                return;
+            }
+
+            const books = results[0];
+            const groups = results[1];
+
+            STATE.books = books;
+            STATE.groups = groups;
+
+            const fragment = document.createDocumentFragment();
+
+            let groupIndex = 0;
+
+            // 先添加分组。
+            groups.forEach(function (group) {
+                try {
+                    const card = createGroupCard(
+                        group,
+                        groupIndex++
+                    );
+
+                    fragment.appendChild(card);
+
+                } catch (error) {
+                    console.error(
+                        "[WritingHome] 创建分组卡片失败。",
+                        group,
+                        error
+                    );
+                }
+            });
+
+            // 再添加书籍。
+            books.forEach(function (book) {
+                try {
+                    const card = createBookCard(book);
+
+                    fragment.appendChild(card);
+
+                } catch (error) {
+                    console.error(
+                        "[WritingHome] 创建书籍卡片失败。",
+                        book,
+                        error
+                    );
+                }
+            });
+
+            // 统一替换页面中的卡片。
+            elements.shelfList.replaceChildren(fragment);
+
+            // 以真实 DOM 卡片数量判断空书架。
+            const actualCardCount =
+                elements.shelfList.querySelectorAll(
+                    ".shelf-card, .home-group-card"
+                ).length;
+
+            updateEmptyState(actualCardCount);
+
+            // 刷新网格和列表布局。
+            refreshLayout();
+
+            // 恢复已保存的书籍与分组混合排序。
+            refreshSavedOrder();
+
+            // 诊断信息。
+            console.info("[WritingHome] 书架渲染完成。", {
+                requestId: currentRequestId,
+                books: books.length,
+                groups: groups.length,
+                cards: actualCardCount
+            });
+
+        } catch (error) {
+            console.error(
+                "[WritingHome] 书架渲染失败。",
+                error
+            );
+
+        } finally {
+            // 只允许最新的渲染请求修改渲染状态。
+            // 防止旧请求结束时影响正在执行的新请求。
+            if (currentRequestId === STATE.requestId) {
+                STATE.rendering = false;
+            }
         }
-
-        const books = results[0];
-        const groups = results[1];
-
-        STATE.books = books;
-        STATE.groups = groups;
-
-        const fragment = document.createDocumentFragment();
-
-        let groupIndex = 0;
-
-        // 先添加分组。
-        groups.forEach(function (group) {
-            try {
-                const card = createGroupCard(
-                    group,
-                    groupIndex++
-                );
-
-                fragment.appendChild(card);
-
-            } catch (error) {
-                console.error(
-                    "[WritingHome] 创建分组卡片失败。",
-                    group,
-                    error
-                );
-            }
-        });
-
-        // 再添加书籍。
-        books.forEach(function (book) {
-            try {
-                const card = createBookCard(book);
-
-                fragment.appendChild(card);
-
-            } catch (error) {
-                console.error(
-                    "[WritingHome] 创建书籍卡片失败。",
-                    book,
-                    error
-                );
-            }
-        });
-
-        // 统一替换页面中的卡片。
-        elements.shelfList.replaceChildren(fragment);
-
-        // 以真实 DOM 卡片数量判断空书架。
-        const actualCardCount =
-            elements.shelfList.querySelectorAll(
-                ".shelf-card, .home-group-card"
-            ).length;
-
-        updateEmptyState(actualCardCount);
-
-        // 刷新网格和列表布局。
-        refreshLayout();
-
-        // 关键修复：恢复保存的书籍与分组混合排序。
-        refreshSavedOrder();
-
-        // 诊断信息。
-        console.info("[WritingHome] 书架渲染完成。", {
-            books: books.length,
-            groups: groups.length,
-            cards: actualCardCount
-        });
-
-        STATE.rendering = false;
     }
 
     /* ==================================================
