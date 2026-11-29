@@ -2,259 +2,166 @@
    首页分组卡片外观
    文件：home-groups/group-cards.css
 ======================================== */
-
-
 /* ========================================
    隐藏旧版分组标题
 ======================================== */
-
 #home-groups .home-groups__header {
     display: none !important;
 }
-
-
 /* ========================================
    分组卡片容器
 ======================================== */
-
 #shelf-list .home-group-card {
     position: relative;
-
     display: flex;
     flex-direction: column;
-
     width: 100%;
     min-width: 0;
-
     box-sizing: border-box;
-
     margin: 0;
     padding: 0;
-
     background: transparent !important;
-
     border: none !important;
     border-radius: 0 !important;
-
     box-shadow: none !important;
-
     overflow: visible !important;
 }
-
-
 /* ========================================
    分组封面
 ======================================== */
-
 #shelf-list .home-group-card__cover {
     position: relative;
-
     display: block;
-
     width: 100%;
     min-width: 0;
-
     aspect-ratio: 1.45 / 1;
-
     box-sizing: border-box;
-
     background-color: #DDF3EF !important;
     background-image: none !important;
-
     border: 2px solid #176B68;
     border-radius: 10px;
-
     box-shadow: none !important;
-
     overflow: hidden;
 }
-
-
 /* 清除封面原有装饰 */
-
 #shelf-list .home-group-card__cover::before,
 #shelf-list .home-group-card__cover::after {
     content: none !important;
     display: none !important;
 }
-
-
 /* ========================================
    分组复选框
 ======================================== */
-
 #shelf-list .home-group-card__checkbox {
     display: none !important;
 }
-
-
 /* ========================================
    分组名称
    位于封面外部，下方居中
 ======================================== */
-
 #shelf-list .home-group-card__name {
     position: relative;
-
     display: block;
-
     width: 100%;
     min-width: 0;
-
     box-sizing: border-box;
-
     margin: 7px 0 0;
     padding: 0;
-
     color: #173D3B !important;
-
     background: transparent !important;
-
     border: none !important;
     border-radius: 0 !important;
-
     box-shadow: none !important;
-
     font-size: 12px;
     font-weight: 500;
     line-height: 1.5;
-
     text-align: center;
-
     overflow-wrap: anywhere;
 }
-
-
 /* 清除名称装饰 */
-
 #shelf-list .home-group-card__name::before,
 #shelf-list .home-group-card__name::after {
     content: none !important;
     display: none !important;
 }
-
-
 /* ========================================
    分组操作按钮
-   必须放在 home-group-card__cover 内部
+   右下角白色小三角折角
 ======================================== */
-
 #shelf-list .home-group-card__cover .home-group-card__menu-button {
     position: absolute;
-
     right: 0;
     bottom: 0;
     top: auto;
     left: auto;
-
     z-index: 20;
-
     display: block;
-
-    width: 42px;
-    height: 42px;
-
-    min-width: 42px;
-    min-height: 42px;
-
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
     margin: 0;
     padding: 0;
-
     box-sizing: border-box;
-
     background: #FFFFFF !important;
-
     border: none !important;
     border-radius: 0 !important;
-
     clip-path: polygon(
         100% 0,
         100% 100%,
         0 100%
     );
-
     box-shadow: none !important;
-
     cursor: pointer;
-
     -webkit-tap-highlight-color: transparent;
-
     font-size: 0 !important;
     color: transparent !important;
 }
-
-
 /* ========================================
-   三个黑色小方点
+   三个黑色圆点
 ======================================== */
-
 #shelf-list .home-group-card__cover .home-group-card__menu-button::before {
     content: "";
-
     position: absolute;
-
-    width: 4px;
-    height: 4px;
-
-    right: 10px;
-    bottom: 17px;
-
+    width: 3px;
+    height: 3px;
+    right: 7px;
+    bottom: 12px;
     background-color: #333333;
-
-    border-radius: 1px;
-
+    border-radius: 50%;
     box-shadow:
-        -7px 7px 0 #333333,
-        0 7px 0 #333333;
-
+        -5px 5px 0 #333333,
+        0 5px 0 #333333;
     pointer-events: none;
 }
-
-
 /* 隐藏按钮原有图标 */
-
 #shelf-list .home-group-card__cover .home-group-card__menu-button svg,
 #shelf-list .home-group-card__cover .home-group-card__menu-button i {
     display: none !important;
 }
-
-
 /* 按钮交互反馈 */
-
 #shelf-list .home-group-card__cover .home-group-card__menu-button:active {
     opacity: 0.75;
 }
-
-
 /* ========================================
    平板及较宽屏幕
 ======================================== */
-
 @media (min-width: 600px) {
-
     #shelf-list .home-group-card__name {
         font-size: 13px;
     }
-
 }
-
-
 /* ========================================
    小屏手机
 ======================================== */
-
 @media (max-width: 360px) {
-
     #shelf-list .home-group-card__name {
         font-size: 11px;
     }
-
     #shelf-list .home-group-card__cover .home-group-card__menu-button {
-        width: 38px;
-        height: 38px;
-
-        min-width: 38px;
-        min-height: 38px;
+        width: 27px;
+        height: 27px;
+        min-width: 27px;
+        min-height: 27px;
     }
-
 }
