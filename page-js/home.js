@@ -1029,6 +1029,12 @@
 
     /* ==================================================
        十四、创建分组卡片
+       
+       修改内容：
+       1. 操作按钮移动到封面内部。
+       2. 封面成为按钮的定位参照。
+       3. 分组名称仍然位于封面外部。
+       4. 保留原有分组操作菜单。
     ================================================== */
 
     function createGroupCard(group, index) {
@@ -1058,24 +1064,45 @@
             );
         }
 
+        // 创建封面
         const cover = document.createElement("div");
 
         cover.className = "home-group-card__cover";
-        cover.setAttribute("aria-hidden", "true");
 
+        // 不能设置 aria-hidden="true"：
+        // 封面内部存在可交互的操作按钮。
+        cover.setAttribute("aria-label", groupName);
+
+        // 创建分组名称
         const name = document.createElement("h3");
 
         name.className = "home-group-card__name";
         name.textContent = groupName;
 
+        // 将操作按钮放入封面内部
+        if (groupId !== null) {
+            const menuButton = createMenuButton(
+                "group",
+                groupId,
+                groupName
+            );
+
+            menuButton.setAttribute(
+                "aria-label",
+                "分组更多操作"
+            );
+
+            menuButton.setAttribute(
+                "title",
+                "更多操作"
+            );
+
+            cover.appendChild(menuButton);
+        }
+
+        // 封面与名称分开
         card.appendChild(cover);
         card.appendChild(name);
-
-        if (groupId !== null) {
-            card.appendChild(
-                createMenuButton("group", groupId, groupName)
-            );
-        }
 
         return card;
     }
