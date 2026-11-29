@@ -16,6 +16,7 @@
 
     <title>写作软件 · 书架</title>
 
+
     <!-- ================================================
          一、公共样式
     ================================================ -->
@@ -25,14 +26,15 @@
     <link rel="stylesheet" href="./css/header.css">
     <link rel="stylesheet" href="./css/footer.css">
 
+
     <!-- ================================================
          二、首页基础样式
     ================================================ -->
 
     <link rel="stylesheet" href="./page-css/home.css">
 
-    <!-- 统一排序样式 -->
     <link rel="stylesheet" href="./mode/sort.css">
+
 
     <!-- ================================================
          三、首页显示模式
@@ -42,18 +44,124 @@
     <link rel="stylesheet" href="./mode/list.css">
     <link rel="stylesheet" href="./mode/settings.css">
 
+
     <!-- ================================================
          四、首页分组卡片外观
-         更新版本号，避免浏览器继续使用旧缓存
+         更新版本号，强制浏览器重新加载 CSS
     ================================================ -->
 
     <link
         rel="stylesheet"
-        href="./home-groups/group-cards.css?v=20261129-1"
+        href="./home-groups/group-cards.css?v=20261129-2"
     >
 
+
     <!-- ================================================
-         五、公共功能
+         五、分组卡片样式强制覆盖
+         确保折角尺寸和圆点样式生效
+    ================================================ -->
+
+    <style id="home-group-card-style-fix">
+
+        /* 分组操作按钮：白色小三角 */
+
+        #shelf-list .home-group-card .home-group-card__cover .home-group-card__menu-button {
+            position: absolute !important;
+
+            right: 0 !important;
+            bottom: 0 !important;
+            top: auto !important;
+            left: auto !important;
+
+            z-index: 20 !important;
+
+            display: block !important;
+
+            width: 30px !important;
+            height: 30px !important;
+
+            min-width: 30px !important;
+            min-height: 30px !important;
+
+            margin: 0 !important;
+            padding: 0 !important;
+
+            box-sizing: border-box !important;
+
+            background: #FFFFFF !important;
+
+            border: none !important;
+            border-radius: 0 !important;
+
+            clip-path: polygon(
+                100% 0,
+                100% 100%,
+                0 100%
+            ) !important;
+
+            box-shadow: none !important;
+
+            font-size: 0 !important;
+            color: transparent !important;
+
+            cursor: pointer !important;
+
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+        /* 三个黑色圆点 */
+
+        #shelf-list .home-group-card .home-group-card__cover .home-group-card__menu-button::before {
+            content: "" !important;
+
+            position: absolute !important;
+
+            width: 3px !important;
+            height: 3px !important;
+
+            right: 7px !important;
+            bottom: 12px !important;
+
+            background: #333333 !important;
+
+            border-radius: 50% !important;
+
+            box-shadow:
+                -5px 5px 0 #333333,
+                0 5px 0 #333333 !important;
+
+            pointer-events: none !important;
+        }
+
+
+        /* 隐藏按钮原有图标 */
+
+        #shelf-list .home-group-card .home-group-card__cover .home-group-card__menu-button svg,
+        #shelf-list .home-group-card .home-group-card__cover .home-group-card__menu-button i {
+            display: none !important;
+        }
+
+
+        /* 小屏手机 */
+
+        @media (max-width: 360px) {
+
+            #shelf-list .home-group-card .home-group-card__cover .home-group-card__menu-button {
+                width: 27px !important;
+                height: 27px !important;
+
+                min-width: 27px !important;
+                min-height: 27px !important;
+            }
+
+        }
+
+    </style>
+
+
+    <!-- ================================================
+         六、公共功能
     ================================================ -->
 
     <script src="./js/storage.js" defer></script>
@@ -61,55 +169,64 @@
     <script src="./js/navigation.js" defer></script>
     <script src="./js/components.js" defer></script>
 
+
     <!-- ================================================
-         六、书籍管理
+         七、书籍管理
     ================================================ -->
 
     <script src="./page-js/home-book-delete.js" defer></script>
 
+
     <!-- ================================================
-         七、分组管理
+         八、分组管理
     ================================================ -->
 
     <script src="./page-js/home-group-delete.js" defer></script>
 
+
     <!-- ================================================
-         八、书架设置弹窗
+         九、书架设置弹窗
     ================================================ -->
 
     <script src="./page-js/home-settings.js" defer></script>
 
+
     <!-- ================================================
-         九、统一排序
+         十、统一排序
     ================================================ -->
 
     <script src="./mode/js/sort.js" defer></script>
 
+
     <!-- ================================================
-         十、显示模式功能
+         十一、显示模式功能
     ================================================ -->
 
     <script src="./mode/js/grid.js" defer></script>
     <script src="./mode/js/list.js" defer></script>
     <script src="./mode/js/settings.js" defer></script>
 
+
     <!-- ================================================
-         十一、首页显示与管理
+         十二、首页显示与管理
     ================================================ -->
 
     <script src="./page-js/home.js" defer></script>
 
+
     <!-- ================================================
-         十二、分组页面
+         十三、分组页面
     ================================================ -->
 
     <script src="./page-js/home-group-view.js" defer></script>
 
 </head>
 
+
 <body>
 
 <div class="app" id="app">
+
 
     <!-- ================================================
          一、顶部导航栏
@@ -131,6 +248,7 @@
 
         </div>
 
+
         <div class="app-header__actions">
 
             <a
@@ -147,6 +265,7 @@
                     新建
                 </span>
             </a>
+
 
             <button
                 class="app-header__button app-header__button--settings"
@@ -231,6 +350,7 @@
             aria-label="书架"
         >
 
+
             <!-- 空书架状态 -->
 
             <section
@@ -245,6 +365,7 @@
                 >
                     卷帙未启
                 </h1>
+
 
                 <div
                     class="empty-state__divider"
@@ -261,9 +382,11 @@
 
                 </div>
 
+
                 <p class="empty-state__subtitle">
                     书架尚空，静候新篇。
                 </p>
+
 
                 <p class="empty-state__description">
                     此间尚无作品，不妨挥毫落墨，<br>
@@ -418,6 +541,7 @@
 
 
             <div class="home-settings__options">
+
 
                 <!-- 书架排序 -->
 
