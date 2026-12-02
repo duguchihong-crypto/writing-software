@@ -32,7 +32,7 @@ body {
 
 /* =========================
 顶部固定栏
-淡赤色 · 古典玉瓷风格
+浅赤色
 ========================= */
 
 .book-header {
@@ -40,6 +40,8 @@ body {
     top: 0;
     left: 0;
     right: 0;
+
+    width: 100%;
     height: 56px;
 
     display: flex;
@@ -68,20 +70,33 @@ body {
 /* 顶部按钮共同样式 */
 
 .book-header button {
+    appearance: none;
+    -webkit-appearance: none;
+
     width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+
     height: 40px;
+    min-height: 40px;
+    max-height: 40px;
+
+    aspect-ratio: 1 / 1;
+    flex: 0 0 40px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    flex-shrink: 0;
+    padding: 0;
+    margin: 0;
 
     border-radius: 50%;
 
     font-family: "Songti SC", "SimSun", serif;
     font-size: 23px;
     font-weight: 500;
+    line-height: 1;
 
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -292,7 +307,7 @@ body {
     padding: 11px 16px;
 
     border: none;
-    border-bottom: 1px solid rgba(33, 31, 28, 0.06);
+    border-bottom: 1px solid rgba(33, 31, 28, 0.08);
     border-radius: 0;
 
     background: #F0E9DA;
@@ -315,6 +330,7 @@ body {
 .outline-preface {
     min-height: 48px;
     padding-left: 16px;
+
     font-weight: 600;
 }
 
@@ -332,6 +348,8 @@ body {
     min-height: 50px;
 
     padding-left: 16px;
+
+    color: #81282E;
 
     font-size: 17px;
     font-weight: 700;
@@ -370,6 +388,8 @@ body {
 
     padding-left: 32px;
 
+    color: #287C77;
+
     font-size: 16px;
     font-weight: 600;
 }
@@ -396,11 +416,13 @@ body {
     justify-content: center;
 
     margin-left: 10px;
+    padding: 0;
 
     border: none;
     border-radius: 0;
 
-    color: #302B25;
+    background: transparent;
+    color: #A88A45;
 
     font-family: Arial, sans-serif;
     font-size: 19px;
@@ -702,6 +724,7 @@ body {
     left: 0;
     right: 0;
 
+    width: 100%;
     height: calc(68px + env(safe-area-inset-bottom, 0px));
 
     display: flex;
@@ -722,6 +745,9 @@ body {
 /* 目录、全书、书籍 */
 
 .footer-tab {
+    appearance: none;
+    -webkit-appearance: none;
+
     flex: 1;
 
     height: 48px;
