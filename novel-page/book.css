@@ -1,702 +1,601 @@
 /* =========================
-   小说页面整体
+小说页面整体
 ========================= */
 
 * {
     box-sizing: border-box;
-}
+    }
 
 html,
 body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+margin: 0;
+padding: 0;
+width: 100%;
+height: 100%;
+overflow: hidden;
 }
 
 body {
-    background: var(--theme-background, #F8F4E9);
-    color: var(--color-black, #211F1C);
-    font-family: inherit;
+background: var(–theme-background, #F8F4E9);
+color: var(–color-black, #211F1C);
+font-family: inherit;
 }
 
 .book-page {
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-    background: var(--theme-background, #F8F4E9);
+width: 100%;
+height: 100vh;
+height: 100dvh;
+overflow: hidden;
+background: var(–theme-background, #F8F4E9);
 }
 
 /* =========================
-   顶部固定栏
+顶部固定栏
 ========================= */
 
 .book-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 56px;
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+height: 56px;
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 14px;
+background: var(--color-red, #9E2428);
+border-bottom: 2px solid var(--color-yellow, #D6B15E);
+color: #fff;
+z-index: 100;
 
-    padding: 0 14px;
-
-    background: var(--color-red, #9E2428);
-    border-bottom: 2px solid var(--color-yellow, #D6B15E);
-
-    color: #fff;
-    z-index: 100;
 }
 
 .book-header button {
-    width: 42px;
-    height: 42px;
+width: 42px;
+height: 42px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+display: flex;
+align-items: center;
+justify-content: center;
+border: 1px solid rgba(255, 255, 255, 0.75);
+border-radius: 50%;
+background: transparent;
+color: #fff;
+font-size: 24px;
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
 
-    border: none;
-    background: transparent;
-
-    color: #fff;
-    font-size: 24px;
-
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
 }
 
 .header-back,
 .header-add {
-    flex-shrink: 0;
+flex-shrink: 0;
 }
 
 .header-title {
-    flex: 1;
-    min-width: 0;
+flex: 1;
+min-width: 0;
 
-    margin: 0;
-    padding: 0 8px;
+margin: 0;
+padding: 0 8px;
+text-align: center;
+font-family: "Songti SC", "SimSun", serif;
+font-size: 18px;
+font-weight: 600;
+overflow: hidden;
+white-space: nowrap;
+text-overflow: ellipsis;
 
-    text-align: center;
-
-    font-family: "Songti SC", "SimSun", serif;
-    font-size: 18px;
-    font-weight: 600;
-
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
 }
 
 /* =========================
-   新建菜单
+新建菜单
 ========================= */
 
 .create-menu {
-    position: fixed;
-    top: 62px;
-    right: 12px;
+position: fixed;
+top: 62px;
+right: 12px;
 
-    width: 125px;
-    padding: 6px;
+width: 125px;
+padding: 6px;
+display: flex;
+flex-direction: column;
+background: var(--color-white, #F8F4E9);
+border: 1px solid var(--color-yellow, #D6B15E);
+border-radius: 8px;
+box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+z-index: 200;
 
-    display: flex;
-    flex-direction: column;
-
-    background: var(--color-white, #F8F4E9);
-
-    border: 1px solid var(--color-yellow, #D6B15E);
-    border-radius: 8px;
-
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-
-    z-index: 200;
 }
 
 .create-menu button {
-    width: 100%;
-    padding: 12px;
+width: 100%;
+padding: 12px;
 
-    border: none;
-    border-radius: 6px;
+border: none;
+border-radius: 6px;
+background: transparent;
+color: var(--color-black, #211F1C);
+text-align: left;
+font-family: inherit;
+font-size: 15px;
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
 
-    background: transparent;
-
-    color: var(--color-black, #211F1C);
-
-    text-align: left;
-    font-family: inherit;
-    font-size: 15px;
-
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
 }
 
 .create-menu button:active {
-    background: rgba(214, 177, 94, 0.2);
+background: rgba(214, 177, 94, 0.2);
 }
 
 /* =========================
-   隐藏状态
+隐藏状态
 ========================= */
 
 .hidden {
-    display: none !important;
+display: none !important;
 }
 
 /* =========================
-   中间滚动区域
+中间滚动区域
 ========================= */
 
 .book-main {
-    position: fixed;
+position: fixed;
 
-    top: 56px;
-    left: 0;
-    right: 0;
+top: 56px;
+left: 0;
+right: 0;
+bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+width: 100%;
+min-height: 0;
+padding: 0;
+overflow-x: hidden;
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+overscroll-behavior-y: contain;
 
-    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
-
-    width: 100%;
-    min-height: 0;
-
-    padding: 16px;
-
-    overflow-x: hidden;
-    overflow-y: auto;
-
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain;
 }
 
 .book-panel {
-    width: 100%;
+width: 100%;
 }
 
 /* =========================
-   目录整体
+目录整体
 ========================= */
 
 .book-outline {
-    display: flex;
-    flex-direction: column;
+display: flex;
+flex-direction: column;
 
-    gap: 12px;
-    width: 100%;
+gap: 0;
+width: 100%;
+padding: 0;
+margin: 0;
+
 }
 
 /* =========================
-   序
+所有目录项目统一样式
+========================= */
+
+.outline-preface,
+.outline-volume,
+.outline-part,
+.outline-chapter {
+width: 100%;
+margin: 0;
+padding: 0;
+
+border: none;
+border-radius: 0;
+background: transparent;
+
+}
+
+/* 每一行统一淡色背景 */
+
+.outline-preface,
+.outline-heading,
+.outline-chapter:not(.outline-preface) {
+display: flex;
+align-items: center;
+
+width: 100%;
+min-height: 46px;
+margin: 0;
+padding: 11px 16px;
+border: none;
+border-bottom: 1px solid rgba(33, 31, 28, 0.06);
+border-radius: 0;
+background: rgba(214, 177, 94, 0.12);
+color: var(--color-black, #211F1C);
+font-family: "Songti SC", "SimSun", serif;
+font-size: 16px;
+font-weight: 500;
+text-align: left;
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
+
+}
+
+/* =========================
+序
 ========================= */
 
 .outline-preface {
-    width: 100%;
-    min-height: 48px;
-
-    display: flex;
-    align-items: center;
-
-    padding: 12px 14px;
-
-    border: 1px solid var(--color-yellow, #D6B15E);
-    border-radius: 7px;
-
-    background: rgba(214, 177, 94, 0.10);
-
-    color: var(--color-red, #9E2428);
-
-    font-family: "Songti SC", "SimSun", serif;
-    font-size: 16px;
-    font-weight: 600;
-
-    text-align: left;
-
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+min-height: 48px;
+font-weight: 600;
 }
 
 /* =========================
-   卷框体
+卷
 ========================= */
 
 .outline-volume {
-    width: 100%;
-
-    overflow: hidden;
-
-    border: 1.5px solid var(--color-red, #9E2428);
-    border-radius: 8px;
-
-    background: rgba(158, 36, 40, 0.035);
+width: 100%;
 }
 
+/* 卷标题 */
+
 .outline-volume > .outline-heading {
-    width: 100%;
-    min-height: 52px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 12px 14px;
-
-    border: none;
-    background: rgba(158, 36, 40, 0.07);
-
-    color: var(--color-red, #9E2428);
-
-    font-family: "Songti SC", "SimSun", serif;
-    font-size: 18px;
-    font-weight: 700;
-
-    text-align: left;
-
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+min-height: 50px;
+font-size: 17px;
+font-weight: 700;
 }
 
 /* =========================
-   篇容器
+篇
 ========================= */
 
 .outline-volume-content {
-    display: flex;
-    flex-direction: column;
+display: flex;
+flex-direction: column;
 
-    gap: 9px;
+width: 100%;
+padding: 0;
+margin: 0;
+gap: 0;
 
-    padding: 12px;
 }
 
 .outline-volume-content[hidden],
 .outline-part-content[hidden] {
-    display: none !important;
+display: none !important;
 }
-
-/* =========================
-   篇框体
-========================= */
 
 .outline-part {
-    width: 100%;
-
-    overflow: hidden;
-
-    border: 1px solid rgba(158, 36, 40, 0.30);
-    border-radius: 7px;
-
-    background: var(--color-white, #F8F4E9);
+width: 100%;
 }
 
+/* 篇标题 */
+
 .outline-part > .outline-heading {
-    width: 100%;
-    min-height: 46px;
+min-height: 46px;
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+padding-left: 32px;
+font-size: 16px;
+font-weight: 600;
 
-    padding: 10px 12px;
-
-    border: none;
-    background: rgba(214, 177, 94, 0.10);
-
-    color: var(--color-black, #211F1C);
-
-    font-family: "Songti SC", "SimSun", serif;
-    font-size: 16px;
-    font-weight: 600;
-
-    text-align: left;
-
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
 }
 
 /* =========================
-   折叠按钮文字
+折叠按钮文字
 ========================= */
 
 .outline-heading-title {
-    flex: 1;
-    min-width: 0;
+flex: 1;
+min-width: 0;
 
-    overflow-wrap: anywhere;
+overflow-wrap: anywhere;
+
 }
 
 .outline-fold-icon {
-    width: 28px;
-    height: 28px;
+width: 26px;
+height: 26px;
 
-    flex-shrink: 0;
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-left: 10px;
+border: none;
+border-radius: 0;
+color: var(--color-black, #211F1C);
+font-family: Arial, sans-serif;
+font-size: 19px;
+font-weight: 400;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-left: 10px;
-
-    border: 1px solid rgba(158, 36, 40, 0.25);
-    border-radius: 50%;
-
-    color: var(--color-red, #9E2428);
-
-    font-family: Arial, sans-serif;
-    font-size: 19px;
-    font-weight: 400;
 }
 
 /* =========================
-   章节列表
+章节列表
 ========================= */
 
 .outline-part-content {
-    display: flex;
-    flex-direction: column;
+display: flex;
+flex-direction: column;
 
-    padding: 5px 12px 8px;
+width: 100%;
+padding: 0;
+margin: 0;
+gap: 0;
+background: transparent;
 
-    background: rgba(158, 36, 40, 0.025);
 }
 
-.outline-chapter:not(.outline-preface) {
-    display: flex;
-    align-items: center;
+/* 篇内章节 */
 
-    width: 100%;
-    min-height: 43px;
-
-    padding: 9px 10px;
-
-    border: none;
-    border-bottom: 1px solid rgba(158, 36, 40, 0.10);
-
-    background: transparent;
-
-    color: var(--color-black, #211F1C);
-
-    text-align: left;
-    font-family: inherit;
-    font-size: 15px;
-
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+.outline-part-content .outline-chapter {
+min-height: 43px;
+padding-left: 48px;
 }
 
-.outline-chapter:not(.outline-preface):last-child {
-    border-bottom: none;
+/* 卷内直接章节 */
+
+.outline-volume > .outline-volume-direct-chapters {
+width: 100%;
 }
 
-.outline-chapter:active,
-.outline-preface:active {
-    color: var(--color-red, #9E2428);
-    background: rgba(214, 177, 94, 0.15);
+/* 目录点击反馈 */
+
+.outline-preface:active,
+.outline-heading:active,
+.outline-chapter:active {
+background: rgba(214, 177, 94, 0.25);
 }
 
 /* =========================
-   全书
+全书
+暂不开发，保留原有样式
 ========================= */
 
 .full-book-content {
-    width: 100%;
+width: 100%;
 }
 
 .full-preface,
 .full-volume {
-    margin-bottom: 32px;
+margin-bottom: 32px;
 }
 
 .full-volume-title {
-    margin: 28px 0 20px;
-
-    color: var(--color-red, #9E2428);
-
-    font-family: "Songti SC", "SimSun", serif;
-    font-size: 23px;
-    font-weight: 700;
-
-    text-align: center;
+margin: 28px 0 20px;
+color: var(–color-red, #9E2428);
+font-family: “Songti SC”, “SimSun”, serif;
+font-size: 23px;
+font-weight: 700;
+text-align: center;
 }
 
 .full-part-title {
-    margin: 24px 0 16px;
-
-    color: var(--color-black, #211F1C);
-
-    font-family: "Songti SC", "SimSun", serif;
-    font-size: 19px;
-    font-weight: 600;
+margin: 24px 0 16px;
+color: var(–color-black, #211F1C);
+font-family: “Songti SC”, “SimSun”, serif;
+font-size: 19px;
+font-weight: 600;
 }
 
 .full-chapter {
-    margin: 26px 0 34px;
+margin: 26px 0 34px;
 }
 
 .full-chapter-title {
-    margin: 0 0 18px;
-
-    color: var(--color-black, #211F1C);
-
-    font-family: "Songti SC", "SimSun", serif;
-    font-size: 19px;
-    font-weight: 600;
-
-    text-align: center;
+margin: 0 0 18px;
+color: var(–color-black, #211F1C);
+font-family: “Songti SC”, “SimSun”, serif;
+font-size: 19px;
+font-weight: 600;
+text-align: center;
 }
 
 .full-chapter-text {
-    color: var(--color-black, #211F1C);
-
-    font-family: "Songti SC", "SimSun", serif;
-    font-size: 16px;
-
-    line-height: 2;
-
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+color: var(–color-black, #211F1C);
+font-family: “Songti SC”, “SimSun”, serif;
+font-size: 16px;
+line-height: 2;
+white-space: pre-wrap;
+overflow-wrap: anywhere;
 }
 
 .full-empty-text {
-    color: #999;
-    text-align: center;
-    font-size: 14px;
+color: #999;
+text-align: center;
+font-size: 14px;
 }
 
 .full-edit-button {
-    display: block;
-
-    margin: 12px auto 0;
-    padding: 5px 12px;
-
-    border: 1px solid var(--color-yellow, #D6B15E);
-    border-radius: 5px;
-
-    background: transparent;
-    color: var(--color-red, #9E2428);
-
-    font-size: 13px;
+display: block;
+margin: 12px auto 0;
+padding: 5px 12px;
+border: 1px solid var(–color-yellow, #D6B15E);
+border-radius: 5px;
+background: transparent;
+color: var(–color-red, #9E2428);
+font-size: 13px;
 }
 
 /* =========================
-   书籍信息
+书籍信息
+暂不开发，保留原有样式
 ========================= */
 
 #book-info-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+display: flex;
+flex-direction: column;
+gap: 18px;
 }
 
 #book-info-panel h2 {
-    margin: 0;
-
-    color: var(--color-red, #9E2428);
-
-    font-family: "Songti SC", "SimSun", serif;
-    font-size: 21px;
+margin: 0;
+color: var(–color-red, #9E2428);
+font-family: “Songti SC”, “SimSun”, serif;
+font-size: 21px;
 }
 
 .book-info-cover {
-    width: 120px;
-    height: 180px;
-
-    overflow: hidden;
-
-    background: #eee;
-    border: 1px solid var(--color-yellow, #D6B15E);
-    border-radius: 5px;
+width: 120px;
+height: 180px;
+overflow: hidden;
+background: #eee;
+border: 1px solid var(–color-yellow, #D6B15E);
+border-radius: 5px;
 }
 
 #book-cover {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
+display: block;
+width: 100%;
+height: 100%;
+object-fit: cover;
 }
 
 .book-info-item {
-    display: flex;
-    flex-direction: column;
-
-    gap: 8px;
-    padding-bottom: 12px;
-
-    border-bottom: 1px solid rgba(158, 36, 40, 0.2);
+display: flex;
+flex-direction: column;
+gap: 8px;
+padding-bottom: 12px;
+border-bottom: 1px solid rgba(158, 36, 40, 0.2);
 }
 
 .book-info-item label {
-    color: var(--color-red, #9E2428);
-    font-size: 14px;
+color: var(–color-red, #9E2428);
+font-size: 14px;
 }
 
 .book-info-item input,
 .book-info-item textarea {
-    width: 100%;
-    padding: 11px;
-
-    border: 1px solid rgba(158, 36, 40, 0.2);
-    border-radius: 6px;
-
-    background: var(--color-white, #F8F4E9);
-    color: var(--color-black, #211F1C);
-
-    font-family: inherit;
-    font-size: 15px;
-
-    outline: none;
+width: 100%;
+padding: 11px;
+border: 1px solid rgba(158, 36, 40, 0.2);
+border-radius: 6px;
+background: var(–color-white, #F8F4E9);
+color: var(–color-black, #211F1C);
+font-family: inherit;
+font-size: 15px;
+outline: none;
 }
 
 .book-info-item input:focus,
 .book-info-item textarea:focus {
-    border-color: var(--color-yellow, #D6B15E);
+border-color: var(–color-yellow, #D6B15E);
 }
 
 .book-info-item textarea {
-    min-height: 120px;
-    line-height: 1.8;
-    resize: vertical;
+min-height: 120px;
+line-height: 1.8;
+resize: vertical;
 }
 
 /* =========================
-   正文编辑
+正文编辑
 ========================= */
 
 #chapter-editor-panel {
-    display: flex;
-    flex-direction: column;
-
-    gap: 14px;
-    min-height: 65vh;
+display: flex;
+flex-direction: column;
+gap: 14px;
+min-height: 65vh;
+padding: 16px;
 }
 
 #back-to-outline {
-    align-self: flex-start;
-
-    padding: 8px 12px;
-
-    border: none;
-    background: transparent;
-
-    color: var(--color-red, #9E2428);
-    font-size: 14px;
-
-    cursor: pointer;
+align-self: flex-start;
+padding: 8px 12px;
+border: none;
+background: transparent;
+color: var(–color-red, #9E2428);
+font-size: 14px;
+cursor: pointer;
 }
 
 #chapter-title {
-    width: 100%;
-    padding: 12px 0;
-
-    border: none;
-    border-bottom: 1px solid var(--color-yellow, #D6B15E);
-
-    background: transparent;
-    color: var(--color-black, #211F1C);
-
-    font-family: "Songti SC", "SimSun", serif;
-    font-size: 21px;
-
-    outline: none;
+width: 100%;
+padding: 12px 0;
+border: none;
+border-bottom: 1px solid var(–color-yellow, #D6B15E);
+background: transparent;
+color: var(–color-black, #211F1C);
+font-family: “Songti SC”, “SimSun”, serif;
+font-size: 21px;
+outline: none;
 }
 
 #chapter-content {
-    width: 100%;
-    min-height: 55vh;
-
-    padding: 12px 0;
-
-    border: none;
-    background: transparent;
-
-    color: var(--color-black, #211F1C);
-
-    font-family: "Songti SC", "SimSun", serif;
-    font-size: 16px;
-
-    line-height: 2;
-    resize: vertical;
-
-    outline: none;
+width: 100%;
+min-height: 55vh;
+padding: 12px 0;
+border: none;
+background: transparent;
+color: var(–color-black, #211F1C);
+font-family: “Songti SC”, “SimSun”, serif;
+font-size: 16px;
+line-height: 2;
+resize: vertical;
+outline: none;
 }
 
 #save-status {
-    color: #999;
-    font-size: 12px;
-    text-align: right;
+color: #999;
+font-size: 12px;
+text-align: right;
 }
 
 /* =========================
-   底部导航
+底部导航
 ========================= */
 
 .book-footer {
-    position: fixed;
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
 
-    bottom: 0;
-    left: 0;
-    right: 0;
+height: calc(58px + env(safe-area-inset-bottom, 0px));
+display: flex;
+align-items: flex-start;
+padding-bottom: env(safe-area-inset-bottom, 0px);
+background: var(--color-black, #211F1C);
+border-top: 1px solid var(--color-yellow, #D6B15E);
+z-index: 100;
 
-    height: calc(58px + env(safe-area-inset-bottom, 0px));
-
-    display: flex;
-    align-items: flex-start;
-
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-
-    background: var(--color-black, #211F1C);
-
-    border-top: 1px solid var(--color-yellow, #D6B15E);
-
-    z-index: 100;
 }
 
 .footer-tab {
-    flex: 1;
-    height: 58px;
+flex: 1;
+height: 58px;
 
-    border: none;
-    border-top: 2px solid transparent;
+border: none;
+border-top: 2px solid transparent;
+background: transparent;
+color: #C8BFAE;
+font-family: inherit;
+font-size: 15px;
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
 
-    background: transparent;
-
-    color: #C8BFAE;
-
-    font-family: inherit;
-    font-size: 15px;
-
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
 }
 
 .footer-tab.active {
-    color: var(--color-yellow, #D6B15E);
-    border-top-color: var(--color-yellow, #D6B15E);
-    font-weight: 600;
+color: var(–color-yellow, #D6B15E);
+border-top-color: var(–color-yellow, #D6B15E);
+font-weight: 600;
 }
 
 /* =========================
-   手机适配
+手机适配
 ========================= */
 
 @media (max-width: 380px) {
-    .book-header {
-        padding: 0 8px;
-    }
+.book-header {
+padding: 0 8px;
+}
 
-    .header-title {
-        font-size: 16px;
-    }
+.header-title {
+    font-size: 16px;
+}
 
-    .book-main {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
 }
