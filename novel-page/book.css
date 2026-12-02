@@ -1,5 +1,6 @@
 /* =========================
 小说页面整体
+古典 · 未来 · 国风
 ========================= */
 
 * {
@@ -18,7 +19,7 @@ overflow: hidden;
 body {
 background: var(–theme-background, #F8F4E9);
 color: var(–color-black, #211F1C);
-font-family: inherit;
+font-family: “Songti SC”, “SimSun”, serif;
 }
 
 .book-page {
@@ -31,6 +32,7 @@ background: var(–theme-background, #F8F4E9);
 
 /* =========================
 顶部固定栏
+淡赤色 · 古典玉瓷风格
 ========================= */
 
 .book-header {
@@ -44,34 +46,66 @@ display: flex;
 align-items: center;
 justify-content: space-between;
 padding: 0 14px;
-background: var(--color-red, #9E2428);
-border-bottom: 2px solid var(--color-yellow, #D6B15E);
-color: #fff;
+background: linear-gradient(
+    135deg,
+    #F3DEDC 0%,
+    #EFD5D3 50%,
+    #F5E3E0 100%
+);
+border-bottom: 1px solid #D9B3AE;
+box-shadow:
+    0 2px 8px rgba(100, 38, 42, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.65);
+color: #76272D;
 z-index: 100;
 
 }
 
+/* 顶部按钮共同样式 */
+
 .book-header button {
-width: 42px;
-height: 42px;
+width: 40px;
+height: 40px;
 
 display: flex;
 align-items: center;
 justify-content: center;
-border: 1px solid rgba(255, 255, 255, 0.75);
+flex-shrink: 0;
 border-radius: 50%;
-background: transparent;
-color: #fff;
-font-size: 24px;
+font-family: "Songti SC", "SimSun", serif;
+font-size: 23px;
+font-weight: 500;
 cursor: pointer;
 -webkit-tap-highlight-color: transparent;
+transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
 
 }
 
-.header-back,
-.header-add {
-flex-shrink: 0;
+/* 返回按钮
+深白色边框和箭头 · 淡白色背景
+*/
+
+.header-back {
+border: 1.5px solid #F8F5ED !important;
+
+background: #FBF9F3 !important;
+color: #F8F5ED !important;
+box-shadow:
+    inset 0 0 0 1px rgba(158, 36, 40, 0.08),
+    0 2px 5px rgba(90, 40, 40, 0.08);
+
 }
+
+/* 返回箭头颜色 */
+
+.header-back {
+color: #FFFDF7 !important;
+}
+
+/* 小说名字 */
 
 .header-title {
 flex: 1;
@@ -80,13 +114,43 @@ min-width: 0;
 margin: 0;
 padding: 0 8px;
 text-align: center;
+color: #81282E;
 font-family: "Songti SC", "SimSun", serif;
 font-size: 18px;
-font-weight: 600;
+font-weight: 700;
+letter-spacing: 1px;
+text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
 overflow: hidden;
 white-space: nowrap;
 text-overflow: ellipsis;
 
+}
+
+/* 新增按钮
+深青色边框和加号 · 淡青色背景
+*/
+
+.header-add {
+border: 1.5px solid #287C77 !important;
+
+background: #DDF0EA !important;
+color: #287C77 !important;
+box-shadow:
+    inset 0 0 0 1px rgba(40, 124, 119, 0.08),
+    0 2px 5px rgba(40, 124, 119, 0.10);
+
+}
+
+/* 按钮点击效果 */
+
+.header-back:active {
+background: #F0EDE4 !important;
+transform: scale(0.94);
+}
+
+.header-add:active {
+background: #CBE6DE !important;
+transform: scale(0.94);
 }
 
 /* =========================
@@ -102,10 +166,12 @@ width: 125px;
 padding: 6px;
 display: flex;
 flex-direction: column;
-background: var(--color-white, #F8F4E9);
-border: 1px solid var(--color-yellow, #D6B15E);
+background: #FBF8EF;
+border: 1px solid #D6B15E;
 border-radius: 8px;
-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+box-shadow:
+    0 5px 16px rgba(50, 35, 25, 0.13),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
 z-index: 200;
 
 }
@@ -117,9 +183,9 @@ padding: 12px;
 border: none;
 border-radius: 6px;
 background: transparent;
-color: var(--color-black, #211F1C);
+color: #302B25;
 text-align: left;
-font-family: inherit;
+font-family: "Songti SC", "SimSun", serif;
 font-size: 15px;
 cursor: pointer;
 -webkit-tap-highlight-color: transparent;
@@ -238,8 +304,6 @@ font-weight: 600;
 .outline-volume {
 width: 100%;
 }
-
-/* 卷标题 */
 
 .outline-volume > .outline-heading {
 min-height: 50px;
@@ -365,19 +429,23 @@ margin-bottom: 32px;
 
 .full-volume-title {
 margin: 28px 0 20px;
-color: var(–color-red, #9E2428);
-font-family: “Songti SC”, “SimSun”, serif;
+
+color: var(--color-red, #9E2428);
+font-family: "Songti SC", "SimSun", serif;
 font-size: 23px;
 font-weight: 700;
 text-align: center;
+
 }
 
 .full-part-title {
 margin: 24px 0 16px;
-color: var(–color-black, #211F1C);
-font-family: “Songti SC”, “SimSun”, serif;
+
+color: var(--color-black, #211F1C);
+font-family: "Songti SC", "SimSun", serif;
 font-size: 19px;
 font-weight: 600;
+
 }
 
 .full-chapter {
@@ -386,20 +454,24 @@ margin: 26px 0 34px;
 
 .full-chapter-title {
 margin: 0 0 18px;
-color: var(–color-black, #211F1C);
-font-family: “Songti SC”, “SimSun”, serif;
+
+color: var(--color-black, #211F1C);
+font-family: "Songti SC", "SimSun", serif;
 font-size: 19px;
 font-weight: 600;
 text-align: center;
+
 }
 
 .full-chapter-text {
 color: var(–color-black, #211F1C);
-font-family: “Songti SC”, “SimSun”, serif;
+
+font-family: "Songti SC", "SimSun", serif;
 font-size: 16px;
 line-height: 2;
 white-space: pre-wrap;
 overflow-wrap: anywhere;
+
 }
 
 .full-empty-text {
@@ -410,13 +482,15 @@ font-size: 14px;
 
 .full-edit-button {
 display: block;
+
 margin: 12px auto 0;
 padding: 5px 12px;
-border: 1px solid var(–color-yellow, #D6B15E);
+border: 1px solid var(--color-yellow, #D6B15E);
 border-radius: 5px;
 background: transparent;
-color: var(–color-red, #9E2428);
+color: var(--color-red, #9E2428);
 font-size: 13px;
+
 }
 
 /* =========================
@@ -432,18 +506,22 @@ gap: 18px;
 
 #book-info-panel h2 {
 margin: 0;
-color: var(–color-red, #9E2428);
-font-family: “Songti SC”, “SimSun”, serif;
+
+color: var(--color-red, #9E2428);
+font-family: "Songti SC", "SimSun", serif;
 font-size: 21px;
+
 }
 
 .book-info-cover {
 width: 120px;
 height: 180px;
+
 overflow: hidden;
 background: #eee;
-border: 1px solid var(–color-yellow, #D6B15E);
+border: 1px solid var(--color-yellow, #D6B15E);
 border-radius: 5px;
+
 }
 
 #book-cover {
@@ -456,9 +534,11 @@ object-fit: cover;
 .book-info-item {
 display: flex;
 flex-direction: column;
+
 gap: 8px;
 padding-bottom: 12px;
 border-bottom: 1px solid rgba(158, 36, 40, 0.2);
+
 }
 
 .book-info-item label {
@@ -470,13 +550,15 @@ font-size: 14px;
 .book-info-item textarea {
 width: 100%;
 padding: 11px;
+
 border: 1px solid rgba(158, 36, 40, 0.2);
 border-radius: 6px;
-background: var(–color-white, #F8F4E9);
-color: var(–color-black, #211F1C);
+background: var(--color-white, #F8F4E9);
+color: var(--color-black, #211F1C);
 font-family: inherit;
 font-size: 15px;
 outline: none;
+
 }
 
 .book-info-item input:focus,
@@ -497,45 +579,53 @@ resize: vertical;
 #chapter-editor-panel {
 display: flex;
 flex-direction: column;
+
 gap: 14px;
 min-height: 65vh;
 padding: 16px;
+
 }
 
 #back-to-outline {
 align-self: flex-start;
+
 padding: 8px 12px;
 border: none;
 background: transparent;
-color: var(–color-red, #9E2428);
+color: var(--color-red, #9E2428);
 font-size: 14px;
 cursor: pointer;
+
 }
 
 #chapter-title {
 width: 100%;
 padding: 12px 0;
+
 border: none;
-border-bottom: 1px solid var(–color-yellow, #D6B15E);
+border-bottom: 1px solid var(--color-yellow, #D6B15E);
 background: transparent;
-color: var(–color-black, #211F1C);
-font-family: “Songti SC”, “SimSun”, serif;
+color: var(--color-black, #211F1C);
+font-family: "Songti SC", "SimSun", serif;
 font-size: 21px;
 outline: none;
+
 }
 
 #chapter-content {
 width: 100%;
 min-height: 55vh;
 padding: 12px 0;
+
 border: none;
 background: transparent;
-color: var(–color-black, #211F1C);
-font-family: “Songti SC”, “SimSun”, serif;
+color: var(--color-black, #211F1C);
+font-family: "Songti SC", "SimSun", serif;
 font-size: 16px;
 line-height: 2;
 resize: vertical;
 outline: none;
+
 }
 
 #save-status {
