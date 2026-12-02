@@ -50,12 +50,7 @@ body {
 
     padding: 0 14px;
 
-    background: linear-gradient(
-        135deg,
-        #F3DEDC 0%,
-        #EFD5D3 50%,
-        #F5E3E0 100%
-    );
+border-bottom: 1px solid #D6A0A1;
 
     border-bottom: 1px solid #D9B3AE;
 
