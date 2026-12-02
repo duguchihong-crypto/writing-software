@@ -1,25 +1,9 @@
-/* =========================
+/* =================================
    小说页面整体
    古典 × 未来 × 国风
-========================= */
+================================= */
 * {
     box-sizing: border-box;
-}
-:root {
-    --book-red: #78252A;
-    --book-red-light: #F1DEDC;
-    --book-red-border: #D8B9B5;
-    --book-white: #FFFDF8;
-    --book-white-border: #F8F4EA;
-    --book-cyan: #176D68;
-    --book-cyan-light: #DCEFEB;
-    --book-cyan-border: #287D79;
-    --book-gold: #C5A56A;
-    --book-gold-light: #F0E7D2;
-    --book-text: #302B27;
-    --book-muted: #8C8175;
-    --book-row: #F3EBDD;
-    --book-row-active: #EADCC3;
 }
 html,
 body {
@@ -31,7 +15,7 @@ body {
 }
 body {
     background: var(--theme-background, #F8F4E9);
-    color: var(--book-text);
+    color: var(--color-black, #211F1C);
     font-family: inherit;
 }
 .book-page {
@@ -41,9 +25,9 @@ body {
     overflow: hidden;
     background: var(--theme-background, #F8F4E9);
 }
-/* =========================
+/* =================================
    顶部固定栏
-========================= */
+================================= */
 .book-header {
     position: fixed;
     top: 0;
@@ -54,12 +38,16 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 0 14px;
-    background: var(--book-red-light);
-    border-bottom: 1px solid var(--book-gold);
-    color: var(--book-red);
+    /* 淡赤色 */
+    background: #F1DEDC;
+    /* 古金色分隔线 */
+    border-bottom: 1px solid #C5A56A;
+    color: #78252A;
     z-index: 100;
 }
-/* 顶部按钮基础样式 */
+/* =================================
+   顶部按钮基础样式
+================================= */
 .book-header button {
     width: 40px;
     height: 40px;
@@ -77,17 +65,27 @@ body {
         background 0.2s ease,
         transform 0.2s ease;
 }
-/* 返回按钮：淡白背景 */
+/* 返回按钮
+   深白色边框与箭头
+   淡白色背景
+*/
 .book-header .header-back {
-    border: 1.5px solid var(--book-white-border);
-    background: var(--book-white);
-    color: var(--book-white-border);
+    border: 1.5px solid #E8E5DC;
+    background: #FFFDF8;
+    color: #E8E5DC;
 }
-/* 新建按钮：淡青背景 */
+/* 新建按钮
+   深青色边框与加号
+   淡青色背景
+*/
 .book-header .header-add {
-    border: 1.5px solid var(--book-cyan-border);
-    background: var(--book-cyan-light);
-    color: var(--book-cyan);
+    border: 1.5px solid #176D68;
+    background: #DCEFEB;
+    color: #176D68;
+}
+.header-back,
+.header-add {
+    flex-shrink: 0;
 }
 /* 按钮点击反馈 */
 .book-header .header-back:active {
@@ -98,13 +96,15 @@ body {
     background: #C6E4DF;
     transform: scale(0.94);
 }
-/* 小说名字 */
+/* =================================
+   小说名称
+================================= */
 .header-title {
     flex: 1;
     min-width: 0;
     margin: 0;
     padding: 0 10px;
-    color: var(--book-red);
+    color: #78252A;
     text-align: center;
     font-family:
         "Songti SC",
@@ -118,9 +118,9 @@ body {
     white-space: nowrap;
     text-overflow: ellipsis;
 }
-/* =========================
+/* =================================
    新建菜单
-========================= */
+================================= */
 .create-menu {
     position: fixed;
     top: 62px;
@@ -129,10 +129,10 @@ body {
     padding: 6px;
     display: flex;
     flex-direction: column;
-    background: var(--book-white);
-    border: 1px solid var(--book-gold);
+    background: #FFFDF8;
+    border: 1px solid #C5A56A;
     border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(48, 43, 39, 0.15);
+    box-shadow: 0 4px 16px rgba(80, 45, 35, 0.15);
     z-index: 200;
 }
 .create-menu button {
@@ -141,28 +141,25 @@ body {
     border: none;
     border-radius: 6px;
     background: transparent;
-    color: var(--book-text);
+    color: #332923;
     text-align: left;
-    font-family:
-        "Songti SC",
-        "SimSun",
-        serif;
+    font-family: inherit;
     font-size: 15px;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
 .create-menu button:active {
-    background: var(--book-row-active);
+    background: rgba(214, 177, 94, 0.2);
 }
-/* =========================
+/* =================================
    隐藏状态
-========================= */
+================================= */
 .hidden {
     display: none !important;
 }
-/* =========================
+/* =================================
    中间滚动区域
-========================= */
+================================= */
 .book-main {
     position: fixed;
     top: 56px;
@@ -180,9 +177,9 @@ body {
 .book-panel {
     width: 100%;
 }
-/* =========================
+/* =================================
    目录整体
-========================= */
+================================= */
 .book-outline {
     display: flex;
     flex-direction: column;
@@ -191,9 +188,9 @@ body {
     padding: 0;
     margin: 0;
 }
-/* =========================
-   所有目录项目基础样式
-========================= */
+/* =================================
+   目录项目基础样式
+================================= */
 .outline-preface,
 .outline-volume,
 .outline-part,
@@ -205,7 +202,9 @@ body {
     border-radius: 0;
     background: transparent;
 }
-/* 每一行统一背景 */
+/* =================================
+   目录统一行样式
+================================= */
 .outline-preface,
 .outline-heading,
 .outline-chapter:not(.outline-preface) {
@@ -216,10 +215,12 @@ body {
     margin: 0;
     padding: 11px 16px;
     border: none;
-    border-bottom: 1px solid rgba(120, 37, 42, 0.07);
+    border-bottom: 1px solid rgba(33, 31, 28, 0.07);
     border-radius: 0;
-    background: var(--book-row);
-    color: var(--book-text);
+    /* 所有目录项目统一淡色背景 */
+    background: #F0E8D8;
+    /* 统一深色文字 */
+    color: #332923;
     font-family:
         "Songti SC",
         "STSong",
@@ -231,16 +232,16 @@ body {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
-/* =========================
+/* =================================
    序
-========================= */
+================================= */
 .outline-preface {
     min-height: 48px;
     font-weight: 600;
 }
-/* =========================
+/* =================================
    卷
-========================= */
+================================= */
 .outline-volume {
     width: 100%;
 }
@@ -250,9 +251,9 @@ body {
     font-size: 17px;
     font-weight: 700;
 }
-/* =========================
+/* =================================
    篇
-========================= */
+================================= */
 .outline-volume-content {
     display: flex;
     flex-direction: column;
@@ -268,22 +269,23 @@ body {
 .outline-part {
     width: 100%;
 }
-/* 篇标题：只缩进文字 */
+/* 篇标题
+   只缩进文字，不缩进背景
+*/
 .outline-part > .outline-heading {
     min-height: 46px;
     padding-left: 32px;
     font-size: 16px;
     font-weight: 600;
 }
-/* =========================
+/* =================================
    折叠按钮文字
-========================= */
+================================= */
 .outline-heading-title {
     flex: 1;
     min-width: 0;
     overflow-wrap: anywhere;
 }
-/* 折叠符号 */
 .outline-fold-icon {
     width: 26px;
     height: 26px;
@@ -294,14 +296,14 @@ body {
     margin-left: 10px;
     border: none;
     border-radius: 0;
-    color: var(--book-red);
+    color: #78252A;
     font-family: Arial, sans-serif;
     font-size: 19px;
     font-weight: 400;
 }
-/* =========================
+/* =================================
    章节列表
-========================= */
+================================= */
 .outline-part-content {
     display: flex;
     flex-direction: column;
@@ -311,7 +313,9 @@ body {
     gap: 0;
     background: transparent;
 }
-/* 篇内章节：只缩进文字 */
+/* 篇内章节
+   只缩进文字，不缩进背景
+*/
 .outline-part-content .outline-chapter {
     min-height: 43px;
     padding-left: 48px;
@@ -320,16 +324,18 @@ body {
 .outline-volume > .outline-volume-direct-chapters {
     width: 100%;
 }
-/* 目录点击反馈 */
+/* =================================
+   目录点击反馈
+================================= */
 .outline-preface:active,
 .outline-heading:active,
 .outline-chapter:active {
-    background: var(--book-row-active);
+    background: #E7D9BD;
 }
-/* =========================
+/* =================================
    全书
-   暂不开发，保留原有样式
-========================= */
+   保留原有样式
+================================= */
 .full-book-content {
     width: 100%;
 }
@@ -339,9 +345,10 @@ body {
 }
 .full-volume-title {
     margin: 28px 0 20px;
-    color: var(--book-red);
+    color: var(--color-red, #9E2428);
     font-family:
         "Songti SC",
+        "STSong",
         "SimSun",
         serif;
     font-size: 23px;
@@ -350,9 +357,10 @@ body {
 }
 .full-part-title {
     margin: 24px 0 16px;
-    color: var(--book-text);
+    color: var(--color-black, #211F1C);
     font-family:
         "Songti SC",
+        "STSong",
         "SimSun",
         serif;
     font-size: 19px;
@@ -363,9 +371,10 @@ body {
 }
 .full-chapter-title {
     margin: 0 0 18px;
-    color: var(--book-text);
+    color: var(--color-black, #211F1C);
     font-family:
         "Songti SC",
+        "STSong",
         "SimSun",
         serif;
     font-size: 19px;
@@ -373,9 +382,10 @@ body {
     text-align: center;
 }
 .full-chapter-text {
-    color: var(--book-text);
+    color: var(--color-black, #211F1C);
     font-family:
         "Songti SC",
+        "STSong",
         "SimSun",
         serif;
     font-size: 16px;
@@ -384,7 +394,7 @@ body {
     overflow-wrap: anywhere;
 }
 .full-empty-text {
-    color: var(--book-muted);
+    color: #999;
     text-align: center;
     font-size: 14px;
 }
@@ -392,16 +402,16 @@ body {
     display: block;
     margin: 12px auto 0;
     padding: 5px 12px;
-    border: 1px solid var(--book-gold);
+    border: 1px solid var(--color-yellow, #D6B15E);
     border-radius: 5px;
     background: transparent;
-    color: var(--book-red);
+    color: var(--color-red, #9E2428);
     font-size: 13px;
 }
-/* =========================
+/* =================================
    书籍信息
-   暂不开发，保留原有样式
-========================= */
+   保留原有样式
+================================= */
 #book-info-panel {
     display: flex;
     flex-direction: column;
@@ -409,9 +419,10 @@ body {
 }
 #book-info-panel h2 {
     margin: 0;
-    color: var(--book-red);
+    color: var(--color-red, #9E2428);
     font-family:
         "Songti SC",
+        "STSong",
         "SimSun",
         serif;
     font-size: 21px;
@@ -421,7 +432,7 @@ body {
     height: 180px;
     overflow: hidden;
     background: #eee;
-    border: 1px solid var(--book-gold);
+    border: 1px solid var(--color-yellow, #D6B15E);
     border-radius: 5px;
 }
 #book-cover {
@@ -435,36 +446,36 @@ body {
     flex-direction: column;
     gap: 8px;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(120, 37, 42, 0.2);
+    border-bottom: 1px solid rgba(158, 36, 40, 0.2);
 }
 .book-info-item label {
-    color: var(--book-red);
+    color: var(--color-red, #9E2428);
     font-size: 14px;
 }
 .book-info-item input,
 .book-info-item textarea {
     width: 100%;
     padding: 11px;
-    border: 1px solid rgba(120, 37, 42, 0.2);
+    border: 1px solid rgba(158, 36, 40, 0.2);
     border-radius: 6px;
-    background: var(--book-white);
-    color: var(--book-text);
+    background: var(--color-white, #F8F4E9);
+    color: var(--color-black, #211F1C);
     font-family: inherit;
     font-size: 15px;
     outline: none;
 }
 .book-info-item input:focus,
 .book-info-item textarea:focus {
-    border-color: var(--book-gold);
+    border-color: var(--color-yellow, #D6B15E);
 }
 .book-info-item textarea {
     min-height: 120px;
     line-height: 1.8;
     resize: vertical;
 }
-/* =========================
+/* =================================
    正文编辑
-========================= */
+================================= */
 #chapter-editor-panel {
     display: flex;
     flex-direction: column;
@@ -477,7 +488,7 @@ body {
     padding: 8px 12px;
     border: none;
     background: transparent;
-    color: var(--book-red);
+    color: var(--color-red, #9E2428);
     font-size: 14px;
     cursor: pointer;
 }
@@ -485,11 +496,12 @@ body {
     width: 100%;
     padding: 12px 0;
     border: none;
-    border-bottom: 1px solid var(--book-gold);
+    border-bottom: 1px solid var(--color-yellow, #D6B15E);
     background: transparent;
-    color: var(--book-text);
+    color: var(--color-black, #211F1C);
     font-family:
         "Songti SC",
+        "STSong",
         "SimSun",
         serif;
     font-size: 21px;
@@ -501,9 +513,10 @@ body {
     padding: 12px 0;
     border: none;
     background: transparent;
-    color: var(--book-text);
+    color: var(--color-black, #211F1C);
     font-family:
         "Songti SC",
+        "STSong",
         "SimSun",
         serif;
     font-size: 16px;
@@ -512,13 +525,13 @@ body {
     outline: none;
 }
 #save-status {
-    color: var(--book-muted);
+    color: #999;
     font-size: 12px;
     text-align: right;
 }
-/* =========================
+/* =================================
    底部导航
-========================= */
+================================= */
 .book-footer {
     position: fixed;
     bottom: 0;
@@ -528,8 +541,8 @@ body {
     display: flex;
     align-items: flex-start;
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: #302B27;
-    border-top: 1px solid var(--book-gold);
+    background: #302A27;
+    border-top: 1px solid #C5A56A;
     z-index: 100;
 }
 .footer-tab {
@@ -538,20 +551,20 @@ body {
     border: none;
     border-top: 2px solid transparent;
     background: transparent;
-    color: #D0C6B7;
+    color: #C8BFAE;
     font-family: inherit;
     font-size: 15px;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
 .footer-tab.active {
-    color: #D8B978;
-    border-top-color: #D8B978;
+    color: #D6B15E;
+    border-top-color: #D6B15E;
     font-weight: 600;
 }
-/* =========================
+/* =================================
    手机适配
-========================= */
+================================= */
 @media (max-width: 380px) {
     .book-header {
         padding: 0 8px;
